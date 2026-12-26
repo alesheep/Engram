@@ -1,0 +1,94 @@
+<style>
+#lab11{margin-bottom:28px}#lab11 article{background:#102427;border:1px solid #2d494b;border-radius:16px;padding:14px;margin:12px 0;min-width:0}
+#lab11 h2{font-size:clamp(20px,3vw,30px);line-height:1.15}
+#lab11 p{max-width:76ch}#lab11 input,#lab11 select{max-width:100%;margin:6px 0}#lab11 button{margin:4px 2px}
+#lab11 textarea,#lab11 pre{width:100%;padding:12px;background:#08181c;color:#ecf5f0;border:1px solid #305054;border-radius:10px;font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+#lab11 output{display:block;color:#78f3cd;margin:10px 0;overflow-wrap:anywhere}
+#lab11 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#lab11 .seeds{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+#lab11 .seeds span{padding:5px;border-radius:5px;font:13px monospace}
+#lab11 [hidden]{display:none}
+@media(max-width:740px){#lab11 .pair{display:block}}
+</style>
+<section id="lab11"><div class="tag">11 / APPRENDIMENTO E SEMI</div>
+<h2>Quando scrivere nella memoria?</h2>
+<p>Confronto su 64 reti nuove, con mondi e affidabilità dei riscontri che cambiano indipendentemente. Il regolatore prudente ha imparato a penalizzare le aperture premature.</p>
+<article><label>Scenario <select id="scene11"><option value="misto">Mondi A, B e C</option><option value="noti">Solo mondi noti</option><option value="rapido">Cambi rapidi</option></select></label>
+<div id="metrics11"></div></article>
+<h2>Quanto resta di un’esperienza?</h2>
+<p>Scrivi una frase o carica una breve registrazione. Ogni blocco attiva uno fra 256 prototipi appresi. La memoria conserva gli indici e, separatamente, le correzioni necessarie per il richiamo esatto. Elaborazione locale in questa pagina.</p>
+<div class="pair"><article>
+<div class="tag">01 / INGRESSO</div>
+<select id="kind11" aria-label="Tipo di ingresso"><option value="t">Testo UTF-8</option><option value="a">Audio locale</option></select>
+<label>Blocco <select id="size11"></select></label>
+<div id="txt11"><textarea aria-label="Testo da memorizzare" id="input11" rows="4" maxlength="16000">Le esperienze modificano la memoria. La curiosità ci spinge a esplorare.</textarea></div>
+<div id="aud11" hidden><input type="file" id="clip11" accept="audio/*" aria-label="Registrazione"><p>Primi 4 secondi del primo canale, convertiti a PCM 16 bit, 16 kHz. Massimo 8 MB. Inizia con il volume basso.</p></div>
+<button id="write11">Memorizza</button><button id="empty11">Svuota ingresso</button>
+<output id="message11"></output>
+<small>Primi 24 indici attivati</small><div class="seeds" id="seeds11"></div>
+</article><article>
+<div class="tag">02 / RICHIAMO</div>
+<button id="loss11">Solo semi</button><button id="full11">Semi + correzioni</button>
+<output id="status11"></output><pre id="view11"></pre>
+<button id="stop11" hidden>Ferma audio</button>
+<small>Puoi svuotare l’ingresso e richiamare di nuovo il contenuto. La memoria di questa prova si perde chiudendo la pagina. I conteggi in RAM escludono il dizionario e la compressione del file.</small>
+</article></div>
+<hr><h2>Laboratorio · ENGRAM 10</h2></section>
+<script>
+(()=>{
+/*MEM11*/
+const [books,stats]=/*DATA11*/,el=k=>document.getElementById(k+'11');
+let mem,ctx,source;
+const num=x=>x.toLocaleString('it-IT',{maximumFractionDigits:2});
+function chart(){
+ const s=stats[el('scene').value];
+ el('metrics').innerHTML=Object.entries({congiunto:'Regola 10',primo:'Primo regolatore',appreso:'Regolatore prudente'}).map(([m,title])=>{
+ const [acc,w,early]=s[m];
+ return '<p><b>'+title+' · '+num(acc)+'%</b><br>'+num(w)+' aggiornamenti medi · '+early+'/64 aperture premature</p><div style="background:#284447;border-radius:6px;overflow:hidden"><div style="background:#78f3cd;height:6px;width:'+acc+'%"></div></div>';
+ }).join('');
+}
+function stop(){if(source){source.stop();source=null}el('stop').hidden=true}
+function change(){
+ const a=el('kind').value==='a';el('txt').hidden=a;el('aud').hidden=!a;
+ el('size').replaceChildren(...(a?[4,8,16]:[2,4,8]).map(n=>new Option(n+(a?' campioni':' byte'),n)));
+}
+async function audio(){ctx??=new AudioContext({sampleRate:16000});await ctx.resume();return ctx}
+function show(exact,play=true){
+ if(!mem)return;
+ stop();
+ const y=mem.read(exact);
+ el('status').textContent=exact?'Richiamo con correzioni':'Richiamo approssimato';
+ el('view').textContent=mem.a?y.length+' campioni · '+num(y.length/16000)+' s':new TextDecoder().decode(y);
+ if(mem.a&&play){
+  const b=ctx.createBuffer(1,y.length,16000);
+  b.copyToChannel(Float32Array.from(y,v=>v/32768),0);
+  source=ctx.createBufferSource();source.buffer=b;const g=ctx.createGain();g.gain.value=.35;
+  source.connect(g);g.connect(ctx.destination);ctx.resume();source.start();el('stop').hidden=false;
+ }
+}
+async function write(){
+ const k=el('kind').value,a=k==='a',n=+el('size').value;
+ let x;
+ if(a){
+  const f=el('clip').files[0];
+  if(!f||f.size>8000000)throw Error('Scegli una breve registrazione entro 8 MB.');
+  const device=await audio(),b=await device.decodeAudioData(await f.arrayBuffer());
+  x=Int16Array.from(b.getChannelData(0).subarray(0,64000),v=>Math.min(32767,Math.max(-32768,Math.round(v*32768))));
+ }else x=new TextEncoder().encode(el('input').value);
+ if(!x.length)throw Error('Inserisci del contenuto.');
+ const buf=Uint8Array.from(atob(books[k+n]),v=>v.charCodeAt(0));
+ const W=a?new Int16Array(buf.buffer):buf;
+ mem=memoria11(W,n,a,x);mem.a=a;
+ const exact=mem.read(true),approx=mem.read(false);
+ if(!x.every((v,i)=>v===exact[i]))throw Error('Verifica fallita.');
+ const similar=100*x.reduce((s,v,i)=>s+(v===approx[i]),0)/x.length;
+ el('message').textContent='Ingresso '+x.byteLength+' B · indici '+mem.ids.length+' B · indici e correzioni '+mem.bytes+' B · dizionario '+buf.byteLength+' B. Solo semi: '+num(similar)+'% '+(a?'campioni':'byte')+' identici. Con correzioni: 100%.';
+ el('seeds').innerHTML=[...mem.ids.slice(0,24)].map(i=>'<span style="background:hsl('+i*13+' 42% 25%)">'+i+'</span>').join('');
+ show(false,false);
+}
+el('scene').onchange=chart;el('kind').onchange=change;el('write').onclick=()=>write().catch(e=>el('message').textContent=e.message);
+el('empty').onclick=()=>{el('input').value='';el('clip').value='';el('view').textContent='';stop()};
+el('full').onclick=()=>show(true);el('loss').onclick=()=>show(false);el('stop').onclick=stop;
+change();chart();write();
+})();
+</script>

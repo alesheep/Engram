@@ -18,3 +18,17 @@ for m in ('accumulo','sempre','selettivo','congiunto'):
 files=[Path('dati/10-traccia'+tag+'.csv').read_text() for tag in ('-verifica','')]
 p10=Path('src/pannello10.html').read_text().replace('/*DATA10*/',json.dumps([files,report]))
 page.write_text(page.read_text().replace('Memoria plastica 09','Contesto e plasticità 10',1).replace('>09</span>','>10</span>',1).replace('>MEMORIA PLASTICA<','>CONTESTO<',1).replace('</header>','</header>'+p10,1))
+import base64
+books={f.stem:base64.b64encode(f.read_bytes()).decode() for f in Path('dati/semi11').glob('*.bin')}
+books=dict(sorted(books.items()))
+stats={}
+with open('dati/11-verifica.csv') as table:
+    records=list(csv.DictReader(table))
+for scenario in ('misto','noti','rapido'):
+    stats[scenario]={}
+    for model in ('appreso','congiunto','primo'):
+        group=[x for x in records if x['scenario']==scenario and x['mode']==model]
+        assert len(group)==64
+        stats[scenario][model]=[statistics.mean(100*int(x['hit'])/int(x['n']) for x in group),statistics.mean(int(x['writes']) for x in group),sum(int(x['early']) for x in group)]
+p11=Path('src/pannello11.html').read_text().replace('/*MEM11*/',Path('src/memoria11.js').read_text()).replace('/*DATA11*/',json.dumps([books,stats]))
+page.write_text(page.read_text().replace('Contesto e plasticità 10','Memoria e semi 11',1).replace('>10</span>','>11</span>',1).replace('>CONTESTO<','>SEMI<',1).replace('</header>','</header>'+p11,1))
