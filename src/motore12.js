@@ -30,9 +30,9 @@ function train(seed){
 }
 // Ogni corridoio è una sequenza di archi su un grafo a rami disgiunti.
 // Tutte le strade iniziano allo stesso bivio dopo il tratto comune.
-function world(r,long){
+function world(r,long,width){
  const m=long?int(r,72,93):int(r,18,59);
- const k=long?16:6,n=long?48:8;
+ const k=width||(long?16:6),n=long?48:8;
  const costs=new Uint8Array(k*n),caps=new Uint8Array(k*n),v=new Float64Array(k*n);
  const budget=int(r,4*n,8*n);
  for(let j=0;j<k;j++){
@@ -59,9 +59,9 @@ function truth(g){
  }
  return {best,price,values};
 }
-function pair(r,long){
+function pair(r,long,width){
  let a,first;
- do{a=world(r,long);first=truth(a)}while(first.best<0);
+ do{a=world(r,long,width);first=truth(a)}while(first.best<0);
  const b={...a,caps:a.caps.slice()},ix=first.best*a.n+int(r,0,a.n-1);
  b.caps[ix]=a.m-int(r,1,Math.min(a.m-1,15));
  return {a,b,ix,first,second:truth(b)};
