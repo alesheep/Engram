@@ -1,0 +1,81 @@
+<style>
+#lab10{margin:0 0 24px}#lab10 h2{font-size:clamp(21px,3vw,30px);line-height:1.16}
+#lab10 article{background:#102427;border:1px solid #2d494b;border-radius:16px;padding:15px;margin-bottom:12px}
+#lab10 p{max-width:80ch}#lab10 select{max-width:100%;margin:6px 0}
+#lab10 .controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#lab10 canvas,#lab10 input{display:block;width:100%;accent-color:#78f3cd}
+#lab10 canvas{height:112px;background:#08181c;border-radius:5px}
+#lab10 output{display:block;font:14px/1.6 monospace;color:#78f3cd;min-height:48px}
+#lab10 .stripe{display:flex;justify-content:space-between;font-size:14px;gap:4px;margin-top:8px}
+#lab10 .meter{height:7px;background:#294447;border-radius:5px;overflow:hidden}
+#lab10 .meter i{height:100%;display:block;background:#78f3cd}
+</style>
+<section id="lab10">
+<div class="tag">10 / RECUPERO E PLASTICITÀ</div>
+<h2>Quando serve una memoria nuova?</h2>
+<p>Due lettori hanno già imparato le regole A e B. Dopo ogni scelta la rete riceve un esito, sbagliato nel 5% dei casi in media. Il mondo C è nuovo. Solo chi osserva vede il nome del mondo.</p>
+<article>
+<div class="tag">01 / SEQUENZA REGISTRATA</div>
+<select id="trace10" aria-label="Traccia"><option>Verifica · seme 5001 · errori comuni</option><option>Prima prova · seme 4001 · errori separati</option></select>
+<p><b style="color:#78f3cd">● A</b>　<b style="color:#ffcb83">● B</b>　<b style="color:#beabff">● C</b>　<small>Bianco = aggiornamenti</small></p>
+<small>Prima fascia · mondo reale　/　Seconda · lettore usato</small>
+<canvas id="plot10" width="1600" height="224" aria-label="Mondo, lettore selezionato e scritture nel tempo"></canvas>
+<input type="range" min="1" id="step10" aria-label="Passo della sequenza">
+<output id="result10"></output>
+<div class="controls"><button id="play10">Riproduci</button><select id="speed10" aria-label="Velocità"><option value="1">1×</option><option value="5">5×</option><option value="25">25×</option></select><button id="jump10">Prima scrittura</button><button id="new10">Arrivo di C</button></div>
+<p id="explain10"></p>
+<small>Le due tracce mostrano semi diversi. Il confronto a parità di episodi si trova qui sotto.</small>
+</article><article>
+<div class="tag">02 / STESSE 64 RETI DI VERIFICA</div>
+<label>Misura <select id="metric10"><option value="all">Accuratezza complessiva</option><option value="C">Accuratezza su C</option><option value="early">Aperture premature</option><option value="updates">Aggiornamenti medi</option></select></label>
+<div id="bars10"></div><p id="legend10"></p>
+<button id="save10">Esporta traccia mostrata</button>
+</article><p>I pesi dei due lettori originali restano protetti nelle strategie con tre lettori. La regola che apre la terza memoria è programmata.</p>
+<hr><h2>Laboratorio · ENGRAM 09</h2>
+</section>
+<script>
+(()=>{
+const [files,report]=/*DATA10*/,el=id=>document.getElementById(id+'10');
+let rows,timer;
+const colors=['#78f3cd','#ffcb83','#beabff'];
+function draw(){
+ const i=+el('step').value-1,[t,c,h,ok,flip,a,b,w,joint]=rows[i];
+ const ctx=el('plot').getContext('2d'),dx=1600/rows.length;
+ ctx.clearRect(0,0,1600,224);
+ rows.forEach((v,k)=>{
+  for(let j=1;j<=2;j++){ctx.fillStyle=colors[v[j]];ctx.fillRect(k*dx,12+(j-1)*77,dx+.5,63)}
+  if(v[7]){ctx.fillStyle='#fff';ctx.fillRect(k*dx,169,dx+.5,36)}
+ });
+ ctx.fillStyle='#08181c';ctx.fillRect(i*dx-4,0,11,224);ctx.fillStyle='white';ctx.fillRect(i*dx,0,3,224);
+ el('result').textContent='Passo '+t+' / '+rows.length+' · Mondo '+'ABC'[c]+' · Lettore '+'ABC'[h]+' · '+(ok?'Scelta corretta':'Errore')+(flip?' · Riscontro invertito':'')+' · Aggiornamenti '+w;
+ el('explain').textContent=el('trace').selectedIndex?'Errori A e B nella finestra di 32 passi: '+a+' e '+b+'. La soglia è 9 per entrambi.':'Errori simultanei negli ultimi 48 passi: '+joint+'. La soglia è 12. Alla prima apertura vengono ripassati i 48 episodi.';
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Riproduci'}
+function go(n){stop();el('step').value=n;draw()}
+function load(){
+ rows=files[el('trace').selectedIndex].trim().split('\n').slice(1).map(l=>l.split(',').map(Number));
+ el('step').max=rows.length;el('jump').click();
+}
+el('step').oninput=()=>{stop();draw()};
+el('jump').onclick=()=>go(rows.find(r=>r[7])[0]);
+el('new').onclick=()=>go(rows.find(r=>r[1]===2)[0]);
+el('play').onclick=()=>{
+ if(timer)return stop();
+ if(+el('step').value===rows.length)go(1);
+ el('play').textContent='Pausa';
+ timer=setInterval(()=>{el('step').stepUp(+el('speed').value);draw();if(+el('step').value===rows.length)stop()},100);
+};
+el('trace').onchange=load;
+el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([files[el('trace').selectedIndex]],{type:'text/csv'}));a.download=el('trace').selectedIndex?'10-traccia.csv':'10-traccia-verifica.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+function bars(){
+ const k=el('metric').value,c=k==='early',u=k==='updates';
+ el('bars').innerHTML=Object.entries({accumulo:'Solo A e B',sempre:'Terzo sempre attivo',selettivo:'Errori separati',congiunto:'Errori comuni'}).map(([m,l])=>{
+ if(c&&['sempre','accumulo'].includes(m))return '';
+ const v=report[m][k];
+ return '<div class="stripe"><span>'+l+'</span><b>'+v.toLocaleString('it-IT',{maximumFractionDigits:2})+(c?' / 64':u?'':'%')+'</b></div><div class="meter"><i style="width:'+100*v/(c?64:u?1100:100)+'%"></i></div>';
+ }).join('');
+ el('legend').textContent=c?'Quante reti hanno aperto il terzo lettore prima di incontrare C.':u?'Numero medio di aggiornamenti nella sequenza completa. Scala da 0 a 1.100.':'Media delle accuratezze per seme nella sequenza A → B → A → C → A → C.';
+}
+el('metric').onchange=bars;load();bars();
+})();
+</script>

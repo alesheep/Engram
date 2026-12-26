@@ -7,3 +7,14 @@ page=Path('Engram.html')
 data=[Path('dati/09-'+k+'.csv').read_text() for k in ('trasferimento','plasticita')]
 p9=Path('src/pannello09.html').read_text().replace('/*CSV9*/',json.dumps(data))
 page.write_text(page.read_text().replace('Stato continuo 08','Memoria plastica 09',1).replace('>08</span>','>09</span>',1).replace('>STATO CONTINUO<','>MEMORIA PLASTICA<',1).replace('</header>','</header>'+p9,1))
+import csv,statistics
+rows=list(csv.DictReader(open('dati/10-verifica.csv')))
+report={}
+for m in ('accumulo','sempre','selettivo','congiunto'):
+    groups=[[r for r in rows if r['strategia']==m and r['scenario']=='ABACAC' and int(r['seed'])==s] for s in range(5001,5065)]
+    def total(g,k):return sum(int(r[k]) for r in g)
+    def accuracy(g):return 100*total(g,'corrette')/total(g,'n')
+    report[m]=dict(all=statistics.mean(map(accuracy,groups)),C=statistics.mean(accuracy([r for r in g if r['mondo']=='C']) for g in groups),early=sum(total(g[:3],'creazioni') for g in groups),updates=statistics.mean(total(g,'aggiornamenti') for g in groups))
+files=[Path('dati/10-traccia'+tag+'.csv').read_text() for tag in ('-verifica','')]
+p10=Path('src/pannello10.html').read_text().replace('/*DATA10*/',json.dumps([files,report]))
+page.write_text(page.read_text().replace('Memoria plastica 09','Contesto e plasticità 10',1).replace('>09</span>','>10</span>',1).replace('>MEMORIA PLASTICA<','>CONTESTO<',1).replace('</header>','</header>'+p10,1))
