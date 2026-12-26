@@ -76,3 +76,11 @@ Il [protocollo](09-protocollo.md) è stato registrato prima delle prove. Il [res
 ### 10 · Ipotesi da testare
 
 Alternare A → B → A senza etichetta esterna, con durate imprevedibili. Prima della decisione i due mondi producono le stesse osservazioni, quindi la rete dovrà usare gli esiti recenti. Dare al sistema il solo riscontro di successo o insuccesso e confrontare memoria degli errori recenti, aggiornamento indiscriminato e selettore informato. Inserire anche errori occasionali senza cambio di mondo. Misurare il tempo di riadattamento, i falsi cambi, le modifiche dei pesi e la capacità di tornare ad A dopo un riavvio. Se basta un singolo errore a cancellare una competenza, il meccanismo è troppo fragile.
+
+### 10 · Esito e decisione
+
+Ale ha richiamato il valore di conservare un’esperienza senza riscrivere i pesi ogni volta che torna utile. La [prova 10](10.md) separa il cambio di lettore dal cambiamento dei pesi. Le prime 64 reti hanno mostrato un errore nel modo di riconoscere la novità. La correzione su 64 nuove reti protegge meglio i pesi dalle aperture premature. Rimane il problema di chiudere in tempo la scrittura e di distinguere una novità persistente da una fonte di feedback poco affidabile.
+
+### 11 · Proposta
+
+Tenere nascosto il livello di affidabilità dei riscontri. Alternare cambi del mondo e cambi della qualità del feedback separatamente e insieme. Confrontare le soglie fisse della 10 con un regolatore che stimi il rumore recente, con budget di aggiornamenti comparabile. Misurare false aperture, scritture dopo il ritorno ad A, accuratezza e ritardo sul primo C. Un regolatore che eviti le scritture smettendo di apprendere fallisce lo scopo.
