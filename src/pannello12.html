@@ -1,0 +1,94 @@
+<style>
+#lab12{margin-bottom:26px}#lab12 .duo12{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+#lab12 article{background:#102427;border:1px solid #2d494b;border-radius:16px;padding:14px;min-width:0;margin:6px 0}
+#lab12 h2{font-size:clamp(21px,3vw,30px);line-height:1.15}#lab12 h3{margin:8px 0}
+#lab12 select{max-width:100%;margin:5px 0}#lab12 label{display:block}#lab12 input{display:block;width:100%;accent-color:#78f3cd}
+#lab12 button{margin:5px 1px}#lab12 svg{display:block;width:100%;background:#08181c;border-radius:10px;margin:10px 0}
+#lab12 .line12{display:flex;justify-content:space-between;font-size:13px;gap:4px;margin-top:8px}
+#lab12 .meter12{height:6px;background:#284447;border-radius:6px;overflow:hidden}#lab12 .meter12 i{display:block;height:100%}
+#lab12 output{display:block;color:#78f3cd;margin:10px 0;font-weight:600}#lab12 p{max-width:80ch}
+@media(max-width:750px){#lab12 .duo12{display:block}}
+</style>
+<section id="lab12">
+<div class="tag">12 / RAGIONAMENTO E DECISIONE</div>
+<h2>Un ponte cambia. Quanto bisogna ricalcolare?</h2>
+<p>Sei strade conducono a due rifugi. Il punto di osservazione è il bivio. Ogni numero indica la portata di un ponte. La rete cerca la via meno costosa entro l’energia disponibile.</p>
+<div class="duo12"><article>
+<div class="tag">01 / CAMBIO DI PIANO</div>
+<label>Mappa <select id="example12"></select></label>
+<button id="toggle12">Cambia il ponte</button>
+<svg viewBox="0 0 360 242" id="view12" role="img" aria-label="Sei vie, otto ponti per via e costo energetico a destra"></svg>
+<small><span style="color:#78f3cd">● Via scelta</span>　<span style="color:#ff9797">● Portata insufficiente</span>　<span style="color:#ffd290">□ Ponte variabile</span></small>
+<p><label>Carico <b id="mass12"></b> · Energia <b id="energy12"></b><input type="range" min="1" max="100" id="slider12"></label></p>
+<button id="reset12">Ripristina mappa</button>
+<output id="choice12"></output><small id="status12"></small>
+</article><article>
+<div class="tag">02 / TEMPI MISURATI</div>
+<h3>Quale metodo è più veloce?</h3>
+<label>Mappa <select id="size12"><option value="ampia">64 vie × 48 ponti</option><option value="estesa">16 vie × 48 ponti</option><option value="breve">6 vie × 8 ponti</option></select></label>
+<label>Misura <select id="phase12"><option value="second">Revisione</option><option value="first">Prima scelta</option><option value="total">Scelta + revisione</option></select></label>
+<label>Tempo <select id="stat12"><option value="50">Mediano</option><option value="95">95° percentile</option></select></label>
+<div id="bars12"></div>
+<p><small>Microsecondi, valori più bassi sono migliori. Mediana sui 32 semi di verifica. G e H conoscono la posizione del cambiamento. I e J la cercano. Queste misure sono registrate sul server, indipendenti dai comandi della mappa.</small></p>
+</article></div>
+<article><div class="tag">03 / TRASFERIMENTO</div>
+<h3>Due ponti reggono. Quale ha più margine?</h3>
+<p>Un secondo lettore impara da 64 esempi. Confronta la sua accuratezza su carichi nuovi quando cambia la precisione del messaggio.</p>
+<div id="transfer12"></div>
+<p><small>Il messaggio binario comunica soltanto il superamento della soglia. Con 8 bit si può trasmettere anche il grado di rischio stimato. Il termine «seme» qui indica una relazione numerica candidata.</small></p>
+<button id="download12">Esporta tempi della verifica</button></article>
+<hr><h2>Laboratorio · ENGRAM 11</h2>
+</section>
+<script>
+(()=>{
+const [examples,times,transfer,csv]=/*DATA12*/,el=k=>document.getElementById(k+'12');
+const labels={A:'A · Diretta',B:'B · Token espliciti',C:'C · Continua',D:'D · Continua con tagli',E:'E · Simboli senza lista',F:'F · Simboli con tagli',G:'G · Memoria continua',H:'H · Memoria discreta',I:'I · G con ricerca',J:'J · H con ricerca'};
+let changed=false;
+examples.forEach((v,i)=>el('example').add(new Option('Seme '+v.seed,i)));
+function map(){
+ const {g,w,ix,newCap}=examples[+el('example').value],m=+el('slider').value;
+ const caps=g.caps.slice();if(changed)caps[ix]=newCap;
+ let best=-1,real=-1,budget=g.budget+1,opt=budget,visits=0;
+ const sums=[];
+ for(let j=0;j<6;j++){
+  let valid=true,risk=-Infinity,cost=0,live=true;
+  for(let i=8*j;i<8*j+8;i++){
+   const z=w[0]*(m/100)+w[1]*(caps[i]/100)+w[2]*g.v[i]+w[3];
+   risk=Math.max(risk,z);valid=valid&&m<=caps[i];cost+=g.costs[i];
+   if(live)visits++;if(risk>0||cost>=budget)live=false;
+  }
+  if(risk<=0&&cost<budget){budget=cost;best=j}
+  if(valid&&cost<opt){opt=cost;real=j}
+  sums.push(cost);
+ }
+ let svg='<text x="12" y="16" font-size="10" fill="#b9ced3">VIA</text><text x="128" y="16" fill="#b9ced3" font-size="10">PORTATA</text><text x="316" y="16" fill="#b9ced3" font-size="10">COSTO</text>';
+ const name=j=>j<0?'fermo':(j<3?'A':'B')+(1+j%3);
+ for(let j=0;j<6;j++){
+  const y=40+34*j+(j>=3?7:0),c=best===j?'#78f3cd':'#90aeb2';
+  svg+='<path stroke="'+c+'" stroke-width="2" d="M31 '+y+'H316"/><text x="8" y="'+(y+4)+'" fill="'+c+'" font-size="14">'+name(j)+'</text><text x="320" y="'+(y+4)+'" fill="'+(sums[j]>g.budget?'#ff9797':c)+'" font-size="14">'+sums[j]+'</text>';
+  for(let k=0;k<8;k++){
+   const i=j*8+k,x=50+35*k,fail=caps[i]<m;
+   svg+='<rect x="'+(x-14)+'" y="'+(y-12)+'" rx="5" width="28" height="24" fill="'+(fail?'#612f3a':j===best?'#125244':'#20373c')+'" stroke="'+(i===ix?'#ffd290':j===best?c:'none')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+(fail?'#ffb6b6':'white')+'" font-size="12">'+caps[i]+'</text>';
+  }
+ }
+ el('view').innerHTML=svg;el('mass').textContent=m;el('energy').textContent=g.budget;
+ el('choice').textContent='Rete D: '+name(best)+' · Ottimo reale: '+name(real);
+ el('status').textContent='D valuta '+visits+' ponti su 48. Il ponte evidenziato ha portata '+caps[ix]+'. '+(best===real?'Scelta corretta.':'La stima della rete ha portato a un errore.');
+ el('toggle').textContent=changed?'Ripristina ponte':'Cambia il ponte';
+}
+function reset(){changed=false;el('slider').value=examples[+el('example').value].g.m;map()}
+function bar(title,v,max,unit,color){
+ return '<div class="line12"><span>'+title+'</span><b>'+v.toLocaleString('it-IT',{maximumFractionDigits:3})+unit+'</b></div><div class="meter12"><i style="width:'+100*v/max+'%;background:'+color+'"></i></div>';
+}
+function chart(){
+ const data=times[el('size').value],k=el('phase').value+el('stat').value,max=Math.max(...Object.values(data).map(v=>v[k]));
+ el('bars').innerHTML=Object.entries(labels).map(([m,title])=>bar(title,data[m][k]/1000,max/1000,' µs','GH'.includes(m)?'#78f3cd':'#86b4de')).join('');
+}
+el('transfer').innerHTML=Object.entries({binario:'Sì / no',q2:'2 bit',q4:'4 bit',q8:'8 bit',continuo:'Continuo',scambiato:'Messaggio fuori contesto'}).map(([m,title])=>bar(title,transfer[m],100,'%','#78f3cd')).join('');
+el('toggle').onclick=()=>{changed=!changed;map()};el('slider').oninput=map;
+el('reset').onclick=reset;el('example').onchange=reset;
+for(const k of ['size','phase','stat'])el(k).onchange=chart;
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='12-verifica.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el('example').value='2';reset();chart();
+})();
+</script>

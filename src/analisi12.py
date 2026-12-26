@@ -18,3 +18,8 @@ a=list(csv.DictReader(open('dati/12-trasferimento.csv')))
 for m in ('continuo','binario','q2','q4','q8','random','scambiato','ripasso'):
  s=[100*int(r['good'])/int(r['N']) for r in a if r['mode']==m]
  print(m,round(st.mean(s),3),round(2.04*st.stdev(s)/math.sqrt(len(s)),3))
+g=list(csv.DictReader(open('dati/12-router.csv')))
+off=[x for x in g if x['cut']=='off']
+for k in ['off','-4','-2','0']:
+ a=[x for x in g if x['cut']==k]
+ print('router',k,*[round(st.mean(int(r[key])/256 for r in a),5) for key in ['optimal','visits','gates']],geo(off,a,'p50ns'),geo(off,a,'p95ns'))

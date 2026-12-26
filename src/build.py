@@ -32,3 +32,18 @@ for scenario in ('misto','noti','rapido'):
         stats[scenario][model]=[statistics.mean(100*int(x['hit'])/int(x['n']) for x in group),statistics.mean(int(x['writes']) for x in group),sum(int(x['early']) for x in group)]
 p11=Path('src/pannello11.html').read_text().replace('/*MEM11*/',Path('src/memoria11.js').read_text()).replace('/*DATA11*/',json.dumps([books,stats]))
 page.write_text(page.read_text().replace('Contesto e plasticità 10','Memoria e semi 11',1).replace('>10</span>','>11</span>',1).replace('>CONTESTO<','>SEMI<',1).replace('</header>','</header>'+p11,1))
+examples=json.loads(Path('dati/12-esempi.json').read_text())
+raw=Path('dati/12-verifica.csv').read_text()
+records=list(csv.DictReader(raw.splitlines()))
+times={}
+for family in ('breve','estesa','ampia'):
+    times[family]={}
+    for model in 'ABCDEFGHIJ':
+        group=[x for x in records if x['family']==family and x['m']==model]
+        assert len(group)==32
+        times[family][model]={k:statistics.median(int(x[k]) for x in group) for k in list(group[0])[-6:]}
+with open('dati/12-trasferimento.csv') as table:
+    tr=list(csv.DictReader(table))
+acc={m:statistics.mean(100*int(x['good'])/int(x['N']) for x in tr if x['mode']==m) for m in sorted(set(x['mode'] for x in tr))}
+p12=Path('src/pannello12.html').read_text().replace('/*DATA12*/',json.dumps([examples,times,acc,raw]))
+page.write_text(page.read_text().replace('Memoria e semi 11','Ragionamento latente 12',1).replace('>11</span>','>12</span>',1).replace('>SEMI<','>DECISIONE<',1).replace('</header>','</header>'+p12,1))
