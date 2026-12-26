@@ -1,0 +1,86 @@
+<style>
+#lab13{margin-bottom:26px}#lab13 article{background:#102427;border:1px solid #2d494b;border-radius:16px;padding:14px;min-width:0;margin:6px 0}
+#lab13 .duo13{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+#lab13 h2{font-size:clamp(21px,3vw,30px);line-height:1.15}#lab13 p{max-width:79ch}
+#lab13 select{max-width:100%;margin:5px 0}#lab13 label{display:block}#lab13 button{margin:5px 1px}
+#lab13 input{display:block;width:100%;accent-color:#78f3cd}#lab13 canvas{display:block;width:100%;height:100px;background:#071317;border-radius:10px}
+#lab13 .routes13{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+#lab13 .routes13 span{font:13px monospace;border-radius:5px;color:#b9c9c7;background:#243e43;text-align:center;padding:6px 0}
+#lab13 .routes13 .read13{color:#8bf9d4;background:#125146}
+#lab13 .routes13 .pick13{outline:2px solid #ffd290}
+#lab13 .row13{display:flex;justify-content:space-between;font-size:14px;gap:6px;margin-top:12px}
+#lab13 .m13{height:8px;background:#294447;border-radius:5px;overflow:hidden}#lab13 .m13 i{display:block;height:100%}
+#lab13 output{display:block;color:#78f3cd;font-weight:600;margin:9px 0}
+@media(max-width:750px){#lab13 .duo13{display:block}}
+</style>
+<section id="lab13"><div class="tag">13 / ESPERIENZA</div>
+<h2>Quando un ricordo smette di essere utile?</h2>
+<p>Ogni segmento può appartenere a più vie. Al passo 513 cambiano i collegamenti. L’agente continua a ricevere costi e portate, senza sapere che la mappa è cambiata.</p>
+<div class="duo13"><article>
+<div class="tag">01 / MEMORIA IN AZIONE · SEME 16001</div>
+<label>Strategia <select id="mode13"><option value="esperto">Memoria invariata</option><option value="verifica">Controllo ogni 8 passi</option><option value="revisione">Controllo e aggiornamento</option><option value="ripasso">Controllo e ripasso</option></select></label>
+<div id="roads13" class="routes13"></div>
+<small><span style="color:#78f3cd">Verde</span> · via rivalutata　<span style="color:#ffd290">Bordo</span> · scelta</small>
+<output id="choice13"></output>
+<p id="info13"></p>
+<canvas id="chart13" width="1000" height="200" aria-label="Vie con informazioni obsolete nel tempo, da 0 a 32"></canvas>
+<small>Altezza arancione · vie obsolete su 32</small>
+<label>Passo <b id="num13"></b> / 1.024<input id="step13" min="1" max="1024" value="520" type="range"></label>
+<button id="play13">Riproduci</button><button id="shift13">Cambio mappa</button><button id="check13">Passo 520</button>
+<select id="speed13" aria-label="Velocità"><option value="1">1×</option><option value="8">8×</option><option value="32">32×</option></select>
+</article><article>
+<div class="tag">02 / STORIA DELL’AGENTE</div>
+<p>Sullo stesso mondo stabile, quanta esperienza serve per scegliere come chi controlla ogni via?</p>
+<select aria-label="Esperienze passate" id="past13"><option value="vuoto">Nessuna esperienza</option><option value="breve">64 esperienze</option><option value="medio">256 esperienze</option><option value="esperto" selected>1.024 esperienze</option><option value="mescolato">1.024 rimescolate</option><option value="completo">Ricalcolo completo</option></select>
+<div id="bars13"></div>
+<p>Medie su 32 mondi. Anche il ricalcolo completo può sbagliare perché usa il neurone della 12 per stimare il rischio.</p>
+<div class="tag">03 / UNA DOMANDA NUOVA</div>
+<p>Due segmenti servono lo stesso numero di vie. Quale chiusura coinvolgerebbe più persone?</p>
+<select id="map13" aria-label="Mappa di trasferimento"><option value="originale">Mappa conosciuta</option><option value="cambiata">Collegamenti modificati</option><option value="altra">Mappa estranea</option></select>
+<div id="scores13"></div>
+<small>32 altri semi, 512 confronti per seme. Mezzo punto per ogni pareggio del modello.</small>
+</article></div>
+<p>La traccia registrata mostra un caso individuale. Le barre riportano le medie di due esperimenti diversi.</p>
+<button id="download13">Esporta la traccia CSV</button>
+<hr><h2>Laboratorio · ENGRAM 12</h2></section>
+<script>
+(()=>{
+const [csv,history,transfer]=/*DATA13*/,el=k=>document.getElementById(k+'13');
+const tracks={};
+for(const line of csv.trim().split('\n').slice(1)){
+ const [m,...p]=line.split(',');(tracks[m]??=[]).push(p.map(Number));
+}
+let timer;
+function show(){
+ const a=tracks[el('mode').value],i=+el('step').value-1,[t,q,old,y,f,g,mask]=a[i];
+ const name=v=>v<0?'fermo':'via '+(v+1);
+ el('num').textContent=t;
+ el('choice').textContent='Agente: '+name(y)+' · Ricalcolo: '+name(f);
+ el('info').textContent='Ottimo reale: '+name(g)+'. Rivalutate '+q+' vie su 32. Dati obsoleti su '+old+' vie. '+(t<513?'Mappa iniziale.':'Collegamenti cambiati.');
+ el('roads').innerHTML=Array.from({length:32},(_,j)=>'<span class="'+((mask>>>j)&1?'read13 ':'')+(j===y?'pick13':'')+'">'+(j+1)+'</span>').join('');
+ const c=el('chart').getContext('2d');
+ c.clearRect(0,0,1000,200);c.fillStyle='#ffae73';
+ for(const [k,row] of a.entries())c.fillRect(k*1000/1024,180-row[2]*5,1.2,row[2]*5);
+ c.fillStyle='#86b4de';c.fillRect(500,0,3,200);c.fillStyle='#fff';c.fillRect(i*1000/1024,0,4,200);
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Riproduci'}
+function go(n){stop();el('step').value=n;show()}
+el('step').oninput=()=>go(el('step').value);el('mode').onchange=show;el('shift').onclick=()=>go(513);el('check').onclick=()=>go(520);
+el('play').onclick=()=>{
+ if(timer)return stop();if(+el('step').value===1024)go(1);
+ el('play').textContent='Pausa';
+ timer=setInterval(()=>{el('step').stepUp(+el('speed').value);show();if(+el('step').value===1024)stop()},100);
+};
+function bar(label,v,color='#78f3cd'){
+ return '<div class="row13"><span>'+label+'</span><b>'+v.toLocaleString('it-IT',{maximumFractionDigits:2})+'%</b></div><div class="m13"><i style="background:'+color+';width:'+v+'%"></i></div>';
+}
+function charts(){
+ const [same,real,reuse]=history[el('past').value],t=transfer[el('map').value];
+ el('bars').innerHTML=bar('Accordo col ricalcolo',same)+bar('Scelte ottimali',real,'#86b4de')+bar('Ispezioni evitate',reuse,'#ffd290');
+ el('scores').innerHTML=bar('Memoria originale',t['1024'])+bar('Dopo revisione',t.revision,'#86b4de')+bar('Memoria mescolata',t.mix,'#ffd290');
+}
+el('past').onchange=charts;el('map').onchange=charts;
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='13-traccia-ripasso.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+show();charts();
+})();
+</script>

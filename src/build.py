@@ -47,3 +47,15 @@ with open('dati/12-trasferimento.csv') as table:
 acc={m:statistics.mean(100*int(x['good'])/int(x['N']) for x in tr if x['mode']==m) for m in sorted(set(x['mode'] for x in tr))}
 p12=Path('src/pannello12.html').read_text().replace('/*DATA12*/',json.dumps([examples,times,acc,raw]))
 page.write_text(page.read_text().replace('Memoria e semi 11','Ragionamento latente 12',1).replace('>11</span>','>12</span>',1).replace('>SEMI<','>DECISIONE<',1).replace('</header>','</header>'+p12,1))
+with open('dati/13-decisioni.csv') as table:
+    rec=[x for x in csv.DictReader(table) if x['scenario']=='stabile']
+hist={}
+for k in sorted({x['mode'] for x in rec}):
+    group=[x for x in rec if x['mode']==k]
+    hist[k]=[100*(1-sum(int(x[f]) for x in group)/sum(int(x['n']) for x in group)/den) for f,den in [('different',1),('wrong',1),('queries',32)]]
+with open('dati/13-trasferimento.csv') as table:
+    rec=list(csv.DictReader(table))
+transfer={m:{k:statistics.mean(100*float(r['punti'])/int(r['n']) for r in rec if r['mappa']==m and r['memoria']==k) for k in ('1024','revision','mix')} for m in ('originale','cambiata','altra')}
+trace=Path('dati/13-traccia-ripasso.csv').read_text()
+p13=Path('src/pannello13.html').read_text().replace('/*DATA13*/',json.dumps([trace,hist,transfer]))
+page.write_text(page.read_text().replace('Ragionamento latente 12','Esperienza 13',1).replace('>12</span>','>13</span>',1).replace('>DECISIONE<','>ESPERIENZA<',1).replace('</header>','</header>'+p13,1))
