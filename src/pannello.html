@@ -1,0 +1,73 @@
+<style>
+#lab8{margin-bottom:26px}#lab8 h2{font-size:clamp(20px,3vw,28px);line-height:1.13}
+#lab8 .cols8{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#lab8 article{min-width:0;background:#102427;border:1px solid #2d494b;border-radius:18px;padding:16px}
+#lab8 label{display:block;margin:14px 0}#lab8 input,#lab8 select{width:100%;margin-top:5px;accent-color:#78f3cd}
+#lab8 svg{display:block;width:100%;max-height:345px;background:#08181c;border-radius:14px}
+#lab8 output{display:block;font:14px monospace;line-height:1.7;color:#78f3cd}
+#lab8 summary{padding:16px 0;cursor:pointer}#lab8 p{max-width:76ch}#lab8 small{color:#bdcdca}
+@media(max-width:740px){#lab8 .cols8{grid-template-columns:1fr}}
+</style>
+<section id="lab8">
+<div class="tag">08 / STATO CONTINUO</div>
+<h2>Dove finirà il punto?</h2>
+<p>Otto sensori mescolano una posizione e sei disturbi. La rete riceve la lettura una sola volta. Poi aggiorna tre numeri a ogni movimento. Durante la prova non vede la traiettoria corretta.</p>
+<div class="cols8"><article>
+<div class="tag">01 / PERCORSO</div>
+<p><span style="color:#ffcb83">● Realtà</span>　<span style="color:#78f3cd">○ Rete</span>　<small>+ partenza</small></p>
+<svg id="map8" viewBox="-150 -150 300 300" role="img" aria-label="Traiettorie reale e prevista"></svg>
+<p><output id="out8"></output></p>
+<small>I cerchi concentrici indicano una buona previsione. La scala si adatta alla traiettoria. I tre valori z sono lo stato finale prima della lettura.</small>
+</article><article>
+<div class="tag">02 / INTERVENTO</div>
+<label>Esperienza <b id="num8"></b><input type="range" min="1" max="256" id="case8" value="15"></label>
+<label>Passaggi visibili <b id="count8"></b> / 8<input type="range" min="0" max="8" value="8" id="steps8"></label>
+<label>Stato interno<select id="mode8"><option value="0">Continuo</option><option value="swap">Sostituisci al passo 4</option><option value="rev">Inverti gli otto movimenti</option><option value="16">16 livelli per componente</option><option value="256">256 livelli per componente</option><option value="-64">Arrotonda senza taglio</option><option value="init">Prima di imparare</option></select></label>
+<label>Seme della rete <b id="sn8"></b><input id="seed8" type="range" min="4001" max="4064" value="4001"></label>
+<button id="play8">Riproduci</button> <button id="reset8">Ripristina</button>
+<p id="info8"></p><small>La rete ha imparato su 0–2 movimenti. Trascina il cursore oltre il secondo per osservare la generalizzazione. Gli esempi interattivi sono separati dal campione statistico.</small>
+</article></div>
+<details open><summary>Risultati · 64 reti × 256 prove a otto passaggi</summary>
+<article><div class="tag">ERRORE MEDIO PER COORDINATA · RMSE ↓</div><div id="chart8"></div>
+<p>Con lo scambio, la previsione segue il donatore. Il solo taglio a ±2 spiega quasi tutto l’errore a 256 livelli. Nessuna rete è stata riaddestrata per la quantizzazione.</p>
+<button id="csv8">Esporta CSV · 256 righe</button></article></details>
+<p>Questa rete apprende trasformazioni numeriche con una struttura predisposta. Il test misura memoria di lavoro e composizione, senza attribuire alla rete pensiero cosciente o linguaggio spontaneo.</p>
+<hr><h2>Archivio interattivo · ENGRAM 07</h2></section>
+<script>
+(()=>{
+/*ENGINE*/
+const $=s=>document.getElementById(s+'8'),csv=/*DATA*/;
+let w,seed,timer;
+function draw(){
+ const n=+$('steps').value,id=+$('case').value,mode=$('mode').value,s=+$('seed').value;
+ if(seed!==s){seed=s;w=E8.train(s)}
+ $('num').textContent=id;$('count').textContent=n;$('sn').textContent=s;
+ const r=E8.rng(700000+id),e=E8.example(r,8),u=E8.example(r,0).u;
+ const truth=E8.truth(e.u,e.a),weights=mode==='init'?E8.train(seed,0):w;
+ const donor=E8.infer(w,{a:e.a,u});
+ const f=E8.infer(weights,mode==='rev'?{u:e.u,a:e.a.slice().reverse()}:e,+mode||0,mode==='swap'?donor.states:null);
+ const y=f.states.map(z=>E8.mat(weights,24,z,2)),k=132/Math.max(1,...truth.flat().map(Math.abs),...y.flatMap(p=>Array.from(p,Math.abs)));
+ let html='<path stroke="#30474c" d="M-145 0H145M0 -145V145"/>';
+ for(const [points,c,b] of [[truth,'#ffcb83',false],[y,'#78f3cd',true]]){
+ const pts=points.slice(0,n+1).map(([x,y])=>[x*k,-y*k]);
+ html+='<polyline stroke="'+c+'" stroke-width="1.7" fill="none" '+(b?'stroke-dasharray="4 4"':'')+' points="'+pts.join(' ')+'"/>';
+ pts.forEach(([x,y],i)=>html+='<circle cx="'+x+'" cy="'+y+'" r="'+((b?5:2)+(i===n?2:0))+'" stroke="'+c+'" stroke-width="1.6" fill="'+(b?'none':c)+'"/>');
+ }
+ $('map').innerHTML=html+'<text fill="#fff" x="'+(truth[0][0]*k-6)+'" y="'+(-truth[0][1]*k+6)+'" font-size="19">+</text>';
+ const err=p=>Math.hypot(y[n][0]-p[0],y[n][1]-p[1])/Math.SQRT2;
+ $('out').textContent='RMSE '+err(truth[n]).toPrecision(3)+' · z ['+Array.from(f.states[n],x=>x.toFixed(2)).join(', ')+']';
+ $('info').textContent=mode==='swap'?(n<4?'Lo scambio avverrà al quarto movimento.':'Errore rispetto al donatore '+err(E8.truth(u,e.a)[n]).toPrecision(3)):'Le linee collegano le letture di ogni passo. La rete riceve supervisione solo alla fine di ogni sequenza di addestramento.';
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Riproduci'}
+for(const i of ['case','steps','mode','seed'])$(i).oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(timer)return stop();$('steps').value=0;draw();$('play').textContent='Pausa';timer=setInterval(()=>{$('steps').stepUp();draw();if(+$('steps').value===8)stop()},700)};
+$('reset').onclick=()=>{stop();$('steps').value=8;$('case').value=15;$('seed').value=4001;$('mode').value=0;draw()};
+const [keys,...rows]=csv.trim().split('\n').map(l=>l.split(','));
+for(const [key,name] of Object.entries({rete:'Continuo',griglia:'Griglia 1/64',taglio:'Solo taglio',q256:'256 livelli',q16:'16 livelli',inverso:'Ordine inverso',iniziale:'Senza apprendimento',scambio:'Stato scambiato',donatore:'Confronto col donatore'})){
+ const val=rows.filter(x=>+x[1]===8).reduce((a,x)=>a+Number(x[keys.indexOf(key)]),0)/64;
+ $('chart').innerHTML+='<div style="margin-top:9px">'+name+'<b style="float:right">'+val.toFixed(5)+'</b></div><div style="background:#263f43"><div style="height:5px;background:#78f3cd;width:'+val*100+'%"></div></div>';
+}
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Engram08.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+draw();
+})();
+</script>

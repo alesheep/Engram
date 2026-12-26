@@ -1,0 +1,61 @@
+# Quaderno di ricerca · ENGRAM
+
+## Da dove siamo partiti
+
+Una conversazione sulla sicurezza collettiva, sul rapporto fra ottimismo tecnologico e precauzioni private e sulla responsabilità di chi sviluppa IA ha fatto emergere una domanda più concreta. Quali meccanismi potrebbero produrre capacità nuove e come distinguerle dalle aspettative di chi le osserva? Le ipotesi su tecnologie riservate, rischi futuri e accelerazione ricorsiva restano fuori dai risultati sperimentali.
+
+Ale ha proposto di spostare l’attenzione dal numero dei parametri a ciò che ogni parametro permette di imparare. Tra le alternative discusse figurano generazione per diffusione, elaborazione latente e comunicazione fra reti senza testo. Sono questioni distinte. La 08 isola il calcolo interno. Non misura velocità rispetto agli LLM e non implementa diffusione. Un aggiornamento ricorrente rimane sequenziale anche quando non produce parole.
+
+L’immagine di partenza è quella di due copie dello stesso sistema che prendono strade diverse grazie alle esperienze. La base conserva competenze iniziali. Una parte plastica apprende dalle conseguenze. Un ricordo utile deve poter essere consolidato durante il riposo e corretto se il mondo cambia. L’idea di memoria incancellabile entra in tensione con la revisione delle credenze. Una possibile soluzione è conservare la storia degli eventi distinguendola dalla previsione attuale.
+
+## Come leggere le prove
+
+I risultati 01–07 sono ricostruiti dai monitor e dalle esportazioni disponibili. I conteggi dei contatti 02 e le medie 07 sono stati ricontrollati dai CSV. I cicli storici completi non sono stati tutti rieseguiti. Le pagine contengono anche risultati precomputati. Cambiare un parametro della simulazione interattiva non rigenera automaticamente quelle tabelle. La 08 è stata addestrata ed eseguita in questa fase.
+
+### 01 · Plasticità e interferenza
+
+[Apri 01](../archivio/01.html). Due regole successive A e B su segnali sintetici permettono di misurare il prezzo dell’adattamento. Nella variante plastica il nucleo casuale di 24 unità tanh alimenta 25 coefficienti modificabili. Su 100 semi, accuratezze finali A/B del modello statico 97,85% / 11,89%, del plastico 37,48% / 96,83%, con ripasso di 16 memorie 93,45% / 94,93%. Il ripasso aggiunge aggiornamenti. Da qui la necessità di pareggiare il lavoro svolto nella 06. Il riposo è un’ipotesi di consolidamento tramite ripresentazione di esempi.
+
+### 02 · Il problema delle esperienze evitate
+
+[Apri 02](../archivio/02.html). Due organismi in 2D incontrano oggetti durante luce, crepuscolo e buio. L’oggetto viola ha conseguenze dipendenti dalla fase. Per la prova breve usare seme 42, 18.000 passi, inversione al passo 9.000, ricerca energia e stress attivi, segnale spento. Contare i contatti escludendo la riga evento di inversione.
+
+| CSV in dati/02 | Riposo | Contatti | Viola al buio dopo il cambio |
+|---|---|---:|---:|
+| Engram-42-18000.csv | Ripasso | 388 | 9 |
+| Engram-42-18000 (1).csv | Spento | 410 | 22 |
+| Engram-42-18000 (2).csv | Simulazione interna | 381 | 0 |
+
+Il file Engram-42-90611311.csv conserva solo 5.000 righe finali di una corsa lunga senza inversione registrata nel campione. Non possiamo dedurne l’apprendimento iniziale. Nella serie storica di 100 semi, errore medio assoluto sull’intero insieme delle situazioni 2,621 / 2,904 / 3,946 per ripasso, spento e simulazione. Mancata rivisita 33% / 22% / 88%. Il controllo con simulazione esclusa dalla pianificazione scende al 42%. La rete che evita sistematicamente un oggetto può mostrare pochissimi errori osservati e continuare a sbagliarsi su quell’oggetto. Un sogno qui è un evento sintetico. Stress e autoconservazione sono meccanismi programmati, senza evidenza di esperienze soggettive.
+
+### 03 · Curiosità e revisione
+
+[Apri 03](../archivio/03.html). Separare conoscenza, certezza e desiderio di esplorare permette di chiedere quando una vecchia convinzione meriti una nuova prova. Su 200 semi di verifica 101–300, nel confronto storico con ripasso e simulazione, errore 3,849 → 0,053 e mancate rivisite 82,5% → 0%. Contatti dannosi 32,10 → 39,17. La curiosità ha un costo. L’analogia proposta da Ale con il pregiudizio suggerisce una domanda sulla selezione delle evidenze. Questa simulazione non misura fenomeni sociali umani.
+
+### 04 · Scarsità e comunicazione
+
+[Apri 04](../archivio/04.html). Stagioni, risorse limitate, oggetti dall’esito probabilistico, fatica, costo dell’apprendimento e segnali fra organismi. Serie storica su semi 501–700, 11 configurazioni. Crisi annuali della coppia 4,505 contro 10,465 disabilitando la soglia protettiva. Curiosità fissa 4,37 e casuale 4,48. Segnale spento 4,285 e rimescolato 5,265. Il confronto non stabilisce un vantaggio della curiosità adattiva o della comunicazione. La distinzione tra protezione programmata e autoconservazione appresa rimane centrale.
+
+### 05 · Anticipare il futuro
+
+[Apri 05](../archivio/05.html). Memoria temporale, previsione e scorte su cinque anni simulati. Il calendario è fornito. Su semi 1001–1200, crisi 1,536 con politica fissa e 1,121 con previsione. La riserva massima scende a circa 0,57 con costi maggiori. Nel cambio di regime al quarto anno il confronto storico passa da 2,32 a 0,775. Bisogna misurare sia le crisi sia il costo della protezione e in futuro togliere il calendario esplicito.
+
+### 06 · Una rete con una storia
+
+[Apri 06](../archivio/06.html). Il progetto torna dalla complessità ambientale alla struttura del cervello. Pesi salvabili e ripristinabili, rete standard, struttura fattorizzata e correzione locale. Nella prova storica di persistenza, ripristino a 18.273 passi e prosecuzione per altri 18.000. Su semi 2001–2200 e 8 combinazioni note su 12, errore sulle nuove 5,65 contro 1,06 con struttura U + V × luce. Invertendo U, 12,18 contro 13,12. I ruoli sono predisposti. A 240 aggiornamenti il ripasso abbassa l’errore sul passato da 9,566 a 3,463 e aumenta quello sul nuovo da circa zero a 2,191. La persistenza si verifica riaprendo uno stato salvato e confrontando la prosecuzione con una copia mai fermata.
+
+### 07 · Segni, significati e convenzioni
+
+[Apri 07](../archivio/07.html). A riceve otto misure miscelate. B deve riconoscere una delle due proprietà, scelta dopo l’emissione. Quattro valori per proprietà, 12 coppie studiate su 16. Due posizioni con quattro segni ciascuna oppure un blocco di capacità nominale equivalente. Semi 3001–3300, 360 aggiornamenti salvo il controllo lungo da 1.440. Per ripetere una prova scegliere seme e variante e rivedere l’apprendimento.
+
+Nel [CSV](../dati/07.csv) la media sulle combinazioni nuove è 75,12% con due posizioni, 42,96% con blocco unico, 47,25% con A congelato, 24,79% con stimoli rimescolati e 43,13% col blocco lungo. Solo 101/300 coppie a due posizioni sono regolari e perfette. Messaggio costante o scambiato 25%, ricevente estraneo 25,79%. La sonda interna passa dal 63,42% al 75,25%. Il codice può essere locale alla coppia. L’alfabeto e i due spazi sono imposti. Questa è la ragione per cui nella 08 si elimina la scelta di un segno.
+
+### 08 · Trasformare uno stato
+
+[Protocollo, analisi e limiti](08.md). Si passa dalla comunicazione fra due reti alla memoria di lavoro di una sola. Il compito cambia, quindi non esiste una graduatoria diretta fra la percentuale della 07 e l’errore della 08. La nuova rete è un banco di prova isolato. I pesi delle versioni precedenti non vengono ereditati.
+
+## 09 · Proposta da verificare
+
+Congelare la rete e usare lo stesso stato per un nuovo compito, per esempio scegliere quale di due rifugi è più vicino dopo una sequenza. Fornire al nuovo lettore solo lo stato e le posizioni dei rifugi. Confrontare con lettori identici su stato casuale, sensori grezzi, stato scambiato e coordinate vere. Pareggiare esempi, dimensioni ove possibile e aggiornamenti. Tenere separati semi e traiettorie di verifica. Usare classi bilanciate, riportare accuratezza e differenze appaiate per seme. Se il vantaggio scompare su nuovi disturbi o sul nuovo compito, ridimensionare l’ipotesi di concetto riutilizzabile.
+
+Successivamente confrontare a parità di budget un canale continuo e uno discreto addestrati entrambi da zero, togliere la struttura bilineare, provare due organismi che apprendono canali propri, quindi reinserire memoria persistente e riposo nel vivario. Misurare separatamente previsione, trasferimento, consumo, oblio e comportamento senza ricompensa esplicita di sopravvivenza. Un buon punteggio da solo non basta a stabilire intenzionalità, coscienza o autonomia morale.
