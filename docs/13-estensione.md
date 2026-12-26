@@ -1,0 +1,5 @@
+# Ipotesi esplorativa dopo la prima prova
+
+Nel mondo stabile il criterio è superato. Dopo lo scambio dei collegamenti, l'aggiornamento ogni otto passi riduce le divergenze dal 4,89% al 4,46% rispetto alla sola verifica. Vogliamo provare a ripassare le osservazioni più recenti, mantenendo identico il calendario delle ispezioni complete.
+
+Usare nuovi semi 16001–16032 e le stesse mappe per tutte le strategie. Conservare fino a 16 transizioni fra verifiche complete. Una transizione con una variazione del costo di una via superiore alla somma di tutte le variazioni assolute rilevate dai sensori è incompatibile con una topologia fissa. Scartarla e svuotare il buffer, senza ricevere indicazioni sul cambio. Ad ogni verifica applicare l'aggiornamento corrente e ripassare fino a quattro transizioni recenti. Confrontare con lo stesso filtro senza ripasso e con quattro ripetizioni dell'ultima transizione, oltre ai controlli iniziali. Contare costi di aggiornamento, divergenze, accuratezza e tempo. Verificare se il guadagno eventuale vale il lavoro aggiuntivo. Dato che l'ipotesi nasce dai risultati iniziali questa rimane un'analisi esplorativa.
