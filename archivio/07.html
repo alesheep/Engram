@@ -1,0 +1,862 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENGRAM · Semiotica 07</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;background:#071317;color:#ecf5f0;padding:16px;font:15px/1.45 system-ui;--mint:#78f3cd;--line:#253d40}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin:4px 0 16px}h1{font-size:20px;letter-spacing:4px;margin:0}small,.tag{font:12px monospace;letter-spacing:1px;color:#a6c5c6}.tag{color:var(--mint)}main{display:grid;grid-template-columns: minmax(0,2fr) minmax(290px,1fr);gap:14px}article,details{background:#102125;border:1px solid var(--line);border-radius:16px;overflow:hidden}canvas{width:100%;display:block}button,select,input{font:inherit;background:#182f33;color:inherit;padding:9px;border-radius:10px;border:1px solid #335155;cursor:pointer;min-height:42px}button:hover,select:hover{border-color:var(--mint)}button.on,#play{background:var(--mint);color:#08231e;font-weight:650}nav,.pad{padding:13px}nav{justify-content:flex-start}#rates{display:flex;gap:4px;flex:1}#rates button{flex:1;padding:6px;font-size:14px}#agents{display:grid;gap:10px}h2{font-size:16px;margin:0}p{margin:7px 0;color:#bed3d1}progress{width:100%;height:9px;display:block;margin:7px 0;accent-color:var(--mint)}.legend{font-size:13px;padding:8px 13px;border-bottom:1px solid var(--line);color:#cadada}#log{font:13px/1.85 monospace}hr{border:0;border-bottom:1px solid var(--line)}details{padding:13px;margin:12px 0}summary{cursor:pointer;font-weight:bold}input[type=number]{width:82px}label{display:flex;align-items:center;gap:7px}input[type=checkbox]{width:20px;min-height:24px;accent-color:var(--mint)}.settings{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.dim{font-size:13px;color:#abcdc9}b{font-variant-numeric:tabular-nums}#info{color:#d5eee3}#clock{font:13px monospace}#events{margin-top:12px}#step{min-width:58px}#speed{font:13px monospace}#stage{background:#091c24}
+@media(max-width:840px){main{display:block}#agents{grid-template-columns:1fr 1fr;margin-top:10px}#rates{flex-basis:100%}body{padding:9px}nav{padding:9px;gap:5px}nav button{font-size:14px;padding:7px}.pad{padding:10px}#agents article{font-size:13px}#agents .row{gap:2px}.tag,small{font-size:11px}}
+main{grid-template-columns:1.24fr 1fr}#agents{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;font-size:13px}.lab{display:grid;gap:12px;align-content:start}.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools select{min-width:0;flex:1;padding:6px;font-size:14px}.metric{margin:12px 0 2px}.metric b{font: bold 16px monospace}#trace{margin-top:8px}#trace canvas{background:#0b191f;border-radius:8px}.box{padding:10px;border-radius:10px;background:#0a1a1f;color:#c5dada}.tab{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{color:#abd2c8;font-size:12px}#grid button{font:14px monospace;padding:6px;min-width:60px}#grid td{padding:4px 1px}#grid button.active{border:2px solid #fff}.tag{font-weight:bold}nav button{font-size:14px}#rates{flex-basis:100%}#clock{font-size:12px}button:disabled{opacity:.5}#log{min-height:110px}input{accent-color:#78f3cd}#chartnote{font-size:12px;color:#b1ccce}details p{max-width:90ch}.row strong{color:var(--mint)}#agents article{padding:10px}#agents p{margin:4px 0}#agents h2{font-size:14px}#phase{font-size:14px}#readout{margin:8px 0}#log{line-height:1.55}.lab section{min-width:0}main>*{min-width:0}#go{background:#78f3cd;color:#07271f;font-weight:bold}
+@media(max-width:840px){main{display:flex;flex-direction:column;gap:10px}header{margin-bottom:10px}h1{font-size:16px;letter-spacing:2px}.lab{display:block}.lab article{margin-bottom:9px}#agents article{font-size:12px}#agents{margin-top:7px}.tools select{font-size:13px}#log{min-height:0}#grid button{min-width:52px}td,th{font-size:12px}#phase{font-size:13px}}
+</style>
+<header><h1>ENGRAM <span style="color:#78f3cd">07</span></h1><span class="tag">SEMIOTICA</span><span id="clock"></span></header><style>
+#lab07{margin-bottom:18px}#lab07 h2{font-size:21px;line-height:1.25}#lab07 p{max-width:84ch}#lab07 select{max-width:100%}.twins7{display:grid;grid-template-columns:1fr 1fr;gap:14px}.twins7>*{min-width:0}.board7{display:grid;grid-template-columns:28px repeat(4,1fr);align-items:center;text-align:center;gap:5px;margin:10px 0}.board7 button{padding:5px 0;letter-spacing:3px;font-size:19px;color:#c7e4f9;font-family:system-ui}.board7 button.new7{color:#ffd47d;border:1px dashed #e2b760;background:#2c2d27}.board7 button.mark7{box-shadow:0 0 0 2px #7cefcf}.board7 span{font:13px monospace;color:#9ebfbc}.meter7{display:flex;gap:8px;align-items:end;justify-content:center;height:56px}.bar7{width:24px;border-radius:4px 4px 0 0;background:#83dcce}.pill7{display:inline-block;padding:6px 10px;background:#1a3539;border-radius:8px}#answer7{font-size:16px;margin:10px 0}#page7 input[type=range]{width:100%;margin:0;padding:0;min-height:26px}#lab07 .sim7{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#lab07 .result7{font-size:14px}#train7{color:#071719;background:#7ff3cb}#inspect7{font-size:13px;color:#b9d1db}#lab07 .tab{margin-bottom:10px}
+@media(max-width:750px){.twins7{display:block}.twins7>article{margin:8px 0}#lab07 h2{font-size:18px}#lab07 button{font-size:13px}#lab07 .board7 button{font-size:18px}#lab07 td,#lab07 th{font-size:11px;padding:7px 3px}}
+</style>
+<section id="lab07">
+<div id="page7" class="twins7">
+<article class="pad">
+<div class="tag">01 / EMISSIONE</div><h2>Un codice senza parole</h2>
+<p>A vede otto valori numerici. Deve mandare due segni prima di sapere quale proprietà B dovrà riconoscere. Tocca una cella per leggere il messaggio.</p>
+<div class="sim7"><button id="egood7">Codice regolare</button><button id="ebad7">Codice ambiguo</button></div>
+<div class="settings"><label>Seme <input id="seed7" type="number" min="1" max="999999" value="3002"></label><select aria-label="Variante sperimentale" id="variant7"><option>Due posizioni</option><option>Blocco unico</option><option>A congelato</option><option>Stimoli rimescolati</option><option>Blocco · 4×</option></select></div>
+<div class="row"><small id="round7"></small><button id="train7">Rivedi apprendimento</button></div>
+<input id="steps7" type="range" min="0" max="360" step="20" value="360" aria-label="Aggiornamenti">
+<div class="board7" id="board7"></div><div class="dim">Righe = proprietà R · colonne = proprietà C.<br><b style="color:#ffd47d">Bordo tratteggiato</b> = combinazione mai usata in addestramento. I glifi sono solo una legenda per l’osservatore.</div>
+</article>
+<article class="pad">
+<div class="tag">02 / INTERVENTO</div><h2>Che cosa riceve B?</h2>
+<div id="inspect7"></div>
+<div class="row"><div style="width:48%"><div id="a07" class="meter7"></div><center>●　▲　■　◆</center></div><div style="width:48%"><div id="a17" class="meter7"></div><center>●　▲　■　◆</center></div></div>
+<p class="dim">Le barre sono le probabilità interne di A prima della scelta di ciascun segno. Cambia il messaggio e osserva se B modifica solo una risposta.</p>
+<div class="sim7"><select id="p07" aria-label="Segno 1"></select><select id="p17" aria-label="Segno 2"></select><button id="undo7">Originale</button></div>
+<div id="answer7" class="box"></div>
+<div class="row"><b>Risultato della coppia</b></div><div id="pair7"></div>
+<canvas id="curve7" width="680" height="135" aria-label="Ricompensa attesa durante l'addestramento"></canvas><div class="dim">Ricompensa attesa sui 12 casi di addestramento · scala 0–100%. Per il test si usano le scelte più probabili.</div>
+</article></div>
+<details open><summary>03 / Prove controllate · 300 semi per configurazione</summary>
+<div id="sum7"></div>
+<div class="sim7"><button id="export7">CSV · 1.500 prove</button><button id="repeat7">Replica tutte</button><small id="progress7"></small></div>
+<p class="dim">Le medie includono anche le coppie che non imparano. I due esempi selezionati sopra illustrano esiti opposti. La replica usa gli stessi semi e può richiedere tempo sul telefono.</p>
+</details>
+<details><summary>04 / Protocollo e limiti scientifici</summary>
+<p>Questa prova è indipendente dal vivario 06, che conserva i suoi salvataggi sotto. Riproduci la singola coppia con seme, variante e numero di aggiornamenti. I risultati della campagna sono incorporati nel file.</p>
+<p><b>Compito.</b> Sedici stimoli contengono due proprietà con quattro valori ciascuna. Ogni ingresso è la somma di due vettori ortogonali di una base di Hadamard con permutazioni e segni casuali. A vede otto numeri reali, mai gli indici R e C. L’ambiente premia B se sceglie l’alternativa corretta tra quattro. A non conosce la domanda. Ogni combinazione compare con entrambe le domande. Il seme esclude una cella per riga e per colonna prima dell’addestramento.</p>
+<p><b>Apprendimento.</b> Due teste lineari softmax di A scelgono fra quattro simboli. B somma i punteggi delle due posizioni per la domanda ricevuta e applica softmax. Insieme ottimizzano per gradiente la ricompensa attesa, calcolata esattamente sui 16 messaggi, sui 12 stimoli visibili e sulle due domande equiprobabili. Il passo è 2 sulla somma delle ricompense dei 12 casi. Non si assegna alcun dizionario. La struttura del compito, la ricompensa e il canale sono imposti. Le reti non imparano tramite dialogo libero.</p>
+<p><b>Controlli.</b> Blocco unico lascia invariato A, mentre B ha una voce per ogni coppia di simboli (128 pesi anziché 64). Quindi cambiano sia la struttura sia i parametri. Blocco 4× usa 1.440 aggiornamenti anziché 360. A congelato conserva l’emettitore iniziale. Stimoli rimescolati rompe il legame sistematico tra ingresso e proprietà. Silenzio usa sempre lo stesso messaggio. Scambio media su tutti i messaggi dei quattro casi esclusi. B estraneo è il ricevente del seme seguente nella stessa variante, con ritorno al primo seme.</p>
+<p><b>Composizione.</b> Un codice è regolare se, ammettendo lo scambio delle posizioni, ogni proprietà corrisponde biunivocamente a un segno su tutte le 16 celle. Per il criterio rigoroso B deve anche rispondere correttamente a tutte le domande. Per ricombinare si sceglie l’ordine dei tratti sui soli esempi noti. Per ogni cella esclusa si uniscono segni da tre celle della stessa riga e tre della stessa colonna, con nove ricombinazioni. Si conta il successo solo se entrambe le risposte sono esatte.</p>
+<p><b>Rappresentazione interna.</b> Un osservatore esterno raggruppa le otto probabilità di A per valore di ciascuna proprietà nei 12 casi noti. Nei quattro nuovi assegna la proprietà del centroide più vicino in distanza euclidea. Questo test supervisionato misura la leggibilità dei tratti prima e dopo l’addestramento. Il segnale presente già all’inizio proviene anche da come sono costruiti gli stimoli. I confronti riguardano il compito sintetico e non provano coscienza, sintassi aperta o accelerazione rispetto a un LLM.</p>
+</details>
+</section>
+<div class="row"><h2>Vivario 06 · memoria persistente</h2><button id="toggle7">Mostra vivario</button></div>
+<div id="legacy7" hidden>
+
+<article class="pad" style="margin-bottom:12px">
+<div class="row"><h2>Memoria persistente</h2><span class="tag" id="netname"></span></div>
+<div class="tools"><button id="keep">Salva qui</button><button id="load6">Riprendi</button><button id="download6">Esporta JSON</button><button id="open6">Importa JSON</button><input type="file" id="file6" accept=".json,application/json" hidden></div>
+<div id="status6" role="status" class="dim"></div>
+<details><summary>Conservare la stessa esperienza</summary><p>Salva qui mette in pausa e aggiorna uno slot locale di questo browser. Riprendi sostituisce la sessione corrente. Prima di chiudere, usa Esporta JSON per avere una copia trasferibile sul Mac. Il salvataggio è manuale. Un file HTML aperto localmente può avere accesso limitato alla memoria del browser.</p><p>La sessione conserva pesi, ricordi, scorte, orologio, generatori casuali e cronologia del mondo. La ripresa avviene in pausa. Non include lo stato dei confronti separati. Importa solo i salvataggi che hai generato con questa versione.</p></details>
+</article>
+<main><div>
+<article><div class="row pad"><b id="phase"></b><span id="speed"></span></div>
+<div id="world" class="box row"></div><canvas id="stage" width="1440" height="920" aria-label="Organismi A e B nel mondo 2D"></canvas>
+<div class="legend"><b style="color:#bc8aff">●</b> Viola variabile　<b style="color:#5cbafa">●</b> Azzurra +10　<b style="color:#ff789a">●</b> Rosa −12　● Perla +18 / −14</div>
+<nav><button id="play">Ⅱ Pausa</button><button id="step">Passo</button><button id="next">Contatto</button><button id="cycle">Ciclo</button><div id="rates"></div></nav>
+<div class="row pad" style="padding-top:0"><button id="swap">Inverti viola</button><button id="finish">Vai a 20 cicli</button><button id="again">↻ Ripeti</button></div>
+</article><div id="agents"></div><article class="pad" id="future" style="margin-top:12px">
+<div class="row"><h2>Memoria e futuro</h2><span id="fAgent" class="tag"></span></div>
+<div class="row" style="margin:10px 0"><button id="year">+ 1 anno</button><button id="five">Vai a 5 anni</button><button id="exportF">CSV memoria</button></div>
+<div id="fNow" class="box"></div>
+<p class="dim">Ultimi 40 cicli · <b style="color:#76eec8">riserva</b> e <b style="color:#ffc474">obiettivo</b></p>
+<canvas id="reserve" width="900" height="180" style="background:#08191d;border-radius:8px"></canvas>
+<p class="dim">Rigenerazione · <b style="color:#76eec8">osservata</b> e <b style="color:#91aeff">prevista</b> prima del ciclo</p>
+<canvas id="rain" width="900" height="150" style="background:#08191d;border-radius:8px"></canvas>
+<p id="timeframe" class="dim"></p>
+<div id="look"></div>
+<p class="dim">Ogni colonna rappresenta un ciclo futuro. Blu = saldo nominale previsto positivo, rosa = deficit. L’agente selezionato nel monitor usa solo la propria esperienza passata.</p>
+</article>
+
+<div class="box dim" id="info"></div><div class="box" style="margin-top:8px" id="radio"></div>
+</div>
+<div class="lab"><article class="pad"><div class="row"><h2>Codice interno</h2><span id="nwhich" class="tag"></span></div>
+<div class="tools"><select id="model6" aria-label="Motore"><option value="hybrid">06 · Ibrido</option><option value="semi">06 · Due tratti</option><option value="mlp">06 · Rete standard</option><option value="table">05 · Tabella</option></select><button id="start6">Riparti</button></div>
+<div id="hidden6" style="display:flex;gap:4px;height:58px;background:linear-gradient(transparent 49%,#639196 50%,transparent 51%)"></div>
+<div id="values6" class="box dim"></div><p class="dim">Ogni barra mostra l’attivazione di un neurone, da −1 a +1. Cambia organismo, sfera o luce nel monitor. Riparti azzera la prova corrente con i parametri selezionati.</p></article>
+<article class="pad">
+<div class="row"><h2>Stato cognitivo</h2><span class="tag" id="badge"></span></div>
+<div class="tools"><select id="who" aria-label="Organismo"><option value="0">Agente A</option><option value="1">Agente B</option></select>
+<select id="obj" aria-label="Sfera"><option>Viola</option><option>Azzurra</option><option>Rosa</option><option>Perla</option></select>
+<select id="when" aria-label="Luce"><option>Luce</option><option>Crepuscolo</option><option selected>Buio</option></select></div>
+<div id="trace"></div><div class="row" id="chartnote"></div>
+<div class="box dim" id="readout"></div>
+</article>
+<article class="pad"><div class="row"><h2>Mappa delle previsioni</h2><span class="tag" id="mae"></span></div><div id="grid"></div><div class="dim">Tocca una cella per seguirla. Il colore indica il segno della previsione. MAE = errore medio sui dodici casi per l’agente selezionato.</div></article>
+</div></main><details open><summary>Laboratorio 06 · i tratti si ricombinano?</summary>
+<p>La rete vede tre componenti RGB normalizzate e la luce. In modalità Due tratti ricava dal colore un valore di base U e una sensibilità V. Combina i due in U + V × luce. Luce vale +1, 0 o −1. Nell’ibrido si aggiunge una correzione locale per colore e contesto. I ruoli U e V sono progettati. I valori sono appresi. È una prova di composizione numerica, non una dimostrazione di significati autonomi.</p>
+<div class="tools"><button id="run6">Ripeti 200 semi</button><button id="speed6">Misura velocità</button><button id="data6" disabled>CSV prove</button></div>
+<div class="dim" id="bench6"></div><div id="results6"></div>
+<p>Nel test isolato si addestrano le reti da zero sugli stessi 8 casi per 150 passaggi e si valutano le 4 combinazioni escluse, una per colore. La perla vale sempre +6. La tabella memorizza i casi visti e predice zero sugli altri. Il mondo lineare usa per la viola +16, 0, −16. Nella variante a U diventa +16, −16, +16. Le uscite sono libere, quindi un’estrapolazione può superare i limiti dell’ambiente.</p>
+<p>Nel vivario le reti ripartono da zero, senza usare il test isolato. Ogni sessione dura 20 cicli con inversione al decimo, impostazioni iniziali e strategie 05. L’errore è la media assoluta su tutte le combinazioni, campionata a fine ciclo. I contatti e le sequenze di addestramento possono divergere tra motori. Le crisi sono esaurimenti, seguiti dal ripristino a 50. I confronti 04 e 05 restano sul motore storico.</p>
+<h3>Oblio a parità di aggiornamenti</h3>
+<p>Rete a due tratti, semi 2001–2200. Dopo 100 passaggi sui 12 casi, invertiamo la viola. Su 120 incontri con la nuova regola il secondo aggiornamento ripete il caso corrente oppure ripesca un vecchio caso tra i 9 invariati. Totale 240 aggiornamenti in entrambi i gruppi. Qui la perla è fissa a +6, i campioni sono controllati e non c’è affaticamento.</p>
+<div id="oblio"></div><button id="repeatF">Ripeti prova di oblio</button>
+<details><summary>Come cambiano i pesi</summary><p>La versione standard usa quattro ingressi, 12 neuroni tanh e un’uscita. Due tratti usa tre ingressi, 12 neuroni e due uscite ricombinate con la luce. Entrambe hanno 72 parametri, compresi i bias interni. I pesi iniziali sono identici tra gli agenti dello stesso tipo. Dopo il contatto la retropropagazione modifica anche lo strato interno. La fatica attenua gli aggiornamenti, il ripasso usa un passo più piccolo. La modalità ibrida riduce il passo della rete e corregge separatamente gli errori residui con 12 pesi locali. La selettività regola il passo in base alla certezza. La memoria episodica e la scelta delle azioni utilizzano ancora categorie esplicite. Il CSV cicli mantiene i coefficienti locali storici, il JSON include anche la rete completa.</p></details>
+</details>
+
+<article class="pad" id="events"><div class="row"><h2>Diario recente</h2><button id="csv">CSV contatti</button><button id="cycles">CSV cicli</button></div><div id="log"></div></article>
+<details open><summary>Regole della prossima prova</summary><div class="settings">
+<label>Strategia <select id="policy"><option value="plan">Previsione</option><option value="none">Senza riserva</option><option value="fixed">Soglia fissa</option><option value="full">Accumulo massimo</option><option value="offset">Sfasata</option></select></label>
+<label>Orizzonte <input id="horizon" type="number" min="1" max="20" value="10"></label><label>Capacità <input type="number" id="capacity" min="1" max="200" value="100"></label><label>Soglia fissa <input type="number" id="fixed" min="0" max="200" value="40"></label>
+<label><input type="checkbox" id="shift">Sposta il clima dopo 3 anni</label>
+<label>Seme <input type="number" id="seed" value="42" min="1" max="999999"></label>
+<label>Riposo <select id="sleep"><option value="replay">Ripasso</option><option value="dream" selected>Ripasso + simulazioni</option><option value="off">Nessun ripasso</option></select></label>
+<label>Segnale <select id="comm"><option value="off">Spento</option><option value="on" selected>Latente</option><option value="noise">Codici casuali</option></select></label>
+<label><input id="survive" type="checkbox" checked>Ricerca di energia</label><label><input id="stress" type="checkbox" checked>Stress</label>
+<label><input id="plastic" type="checkbox" checked>Plasticità selettiva</label><label><input id="auto" type="checkbox" checked>Inversione al passo 9.000</label>
+<label>Peso base <input type="number" id="gain" min="0" max="50" value="16"></label>
+<label>Dimezzamento certezza (cicli) <input type="number" id="half" min="1" max="50" value="5"></label>
+<label>Scorte / sito <input id="cap" type="number" min="1" max="8" value="3"></label>
+<label>Costo × <input id="cost" type="number" min="0" max="5" value="1"></label>
+<label><input id="adapt" type="checkbox" checked>Curiosità appresa</label><label><input id="finite" type="checkbox" checked>Scorte finite</label><label><input id="seasons" type="checkbox" checked>Stagioni</label><label><input id="random" type="checkbox" checked>Perle probabilistiche</label><label><input id="wait" type="checkbox" checked>Soglia di attesa</label><label><input id="fatigue" type="checkbox" checked>Fatica</label></div><button id="go">Applica e riparti in pausa</button>
+<p class="dim">Ripeti riavvia le regole attive. Inverti viola cambia subito il mondo, anche con inversione automatica attiva.</p></details>
+<details open><summary>La domanda di ENGRAM</summary>
+<p><b>Quali esperienze meritano di modificare i pesi di un agente, e come possiamo verificare che la modifica sia ancora utile quando cambia il mondo?</b></p>
+<table><tr><th>Filone</th><th>Prova decisiva</th></tr>
+<tr><td>Plasticità e riposo</td><td>Stessi episodi, uguale numero di aggiornamenti. Quanto ricorda del vecchio compito?</td></tr>
+<tr><td>Curiosità e dubbio</td><td>Misurare anche le previsioni sulle situazioni evitate.</td></tr>
+<tr><td>Memoria temporale</td><td>Confrontare il momento dei depositi con una soglia fissa e una memoria sfasata.</td></tr>
+<tr><td>Comunicazione</td><td>Con informazioni diverse, i messaggi migliorano le scelte rispetto a silenzio e codici casuali?</td></tr>
+</table>
+<p>Qui il tempo è fornito dal simulatore. Il saldo futuro è stimato. Accumulare è una regola assegnata. Per parlare di strategia appresa bisognerà lasciare all’agente la scelta di depositare o prelevare ed esaminarla in ambienti mai visti.</p>
+</details>
+<details><summary>Archivio · esperimento 05 · serve davvero prevedere?</summary>
+<p>Ipotesi di partenza: un’esperienza diventa conoscenza utile se cambia una scelta prima della conseguenza. Misuriamo separatamente quanto l’agente anticipa la scarsità, quanto conserva e quante crisi evita. Confronta la previsione con una riserva fissa, con il massimo accumulo e con la stessa memoria spostata di mezzo anno.</p>
+<div class="settings"><label>Primo seme <input type="number" id="fseed" min="1" max="999999" value="1001"></label><label>Numero <input type="number" id="fn" min="1" max="200" value="20"></label>
+<button id="frun">Ripeti confronto</button><button id="fsave" disabled>CSV confronto</button></div>
+<p class="dim">Protocollo fisso sui valori iniziali di 05. Cinque anni per prova, primo anno di osservazione escluso dalle medie. Il secondo scenario sposta il clima di dieci cicli dal quarto anno. Le modifiche della prova manuale non alterano questi controlli.</p>
+<div id="ftables"></div>
+<p class="dim">Crisi e perdite di conservazione per coppia all’anno. Riserva media per agente all’ingresso nell’ultimo quarto del calendario. Errore di rigenerazione a un ciclo in punti percentuali. La posizione nel calendario resta invariata anche quando cambia il clima.</p>
+</details>
+<details><summary>Come funziona il nuovo motore</summary>
+<p>Un orologio fornisce il periodo di 20 cicli e quattro blocchi da cinque. Il modello non riceve le probabilità stagionali future. Osserva i tentativi riusciti di rigenerazione prima del limite di capienza, anche nei siti pieni. Ogni agente stima, per ciascun blocco, questa frazione e il proprio saldo energetico nominale, esclusi i trasferimenti dalla riserva e i riavvii. Aggiorna la media a ogni ciclo con peso iniziale 1/n e poi 0,1. L’orologio è assegnato, i valori sono appresi.</p>
+<p>La previsione di rigenerazione è un indicatore diagnostico. La decisione usa la previsione del saldo personale. Si sommano i saldi dei prossimi cicli e si prende il massimo deficit cumulato più cinque punti, entro la capacità. Primo anno con obiettivo fisso per le modalità previsione e sfasata. In modalità sfasata si leggono le associazioni di mezzo anno prima. Gli altri controlli raccolgono gli stessi dati senza usarli per decidere.</p>
+<p>Quando un incontro positivo porta l’energia oltre 72, si può mettere da parte solo la quota del guadagno sopra tale soglia. Rendimento 90%, perdita del 4% della riserva a ogni fine ciclo. Una discesa sotto 20 attiva il prelievo fino a 45, se possibile. Le unità sono convenzionali. La strategia è programmata e non prova che l’agente abbia inventato il risparmio. Anche un accumulo indiscriminato potrebbe funzionare meglio.</p>
+<p>La traccia temporale e il CSV dedicato conservano gli ultimi 2.000 cicli per agente. Il tempo è interno alla sessione. Salva prima di chiudere per poter riprendere la prova. Se premi Ripeti riparti dalle stesse condizioni. Per confrontare con il vecchio mondo usa Senza riserva. Il laboratorio 04 resta disponibile sotto.</p></details>
+<details><summary>Archivio 04 · confronto automatico · 20 cicli</summary>
+<p>Undici configurazioni sugli stessi semi. Il protocollo fisso parte dai valori predefiniti e modifica un fattore per riga. Il peso fisso vale 16. Peso casuale sorteggia ogni ciclo tra gli stessi tre livelli disponibili nella prova completa. Le impostazioni della prova manuale non cambiano il confronto.</p>
+<div class="settings"><label>Primo seme <input type="number" id="from" min="1" max="999999" value="501"></label><label>Numero <input type="number" min="1" max="500" id="many" value="200"></label><button id="batch">Esegui confronto</button><button id="savebatch" disabled>CSV prove</button></div>
+<div id="result"></div><p class="dim">Medie su 20 cicli. Crisi = esaurimenti energetici per coppia. Energia media per agente, contatti dannosi per coppia e MAE su 24 previsioni a fine di ogni ciclo. Il CSV comprende anche risultati per stagione. Il confronto è separato dalla prova sopra.</p>
+</details>
+<details><summary>Archivio 04 · stagioni · osservazioni sui semi 501–700</summary>
+<p>Configurazione completa, 200 coppie. Attesa = quota dei passi di veglia senza una meta, anche quando le risorse sono esaurite. Crisi = media per coppia in cinque cicli. Peso zero = quota dei cicli con esplorazione aggiuntiva sospesa.</p>
+<table><tr><th>Stagione</th><th>Attesa</th><th>Crisi</th><th>Peso zero</th></tr>
+<tr><td>Primavera</td><td>0,55%</td><td>0,100</td><td>36,05%</td></tr>
+<tr><td>Estate</td><td>13,78%</td><td>0,170</td><td>46,40%</td></tr>
+<tr><td>Autunno</td><td>7,06%</td><td>0,715</td><td>47,05%</td></tr>
+<tr><td>Inverno</td><td>45,70%</td><td>3,520</td><td>42,50%</td></tr></table>
+<p class="dim">Risultati di riferimento, indipendenti dalla sessione. La crescita dell’attesa è compatibile con la scarsità di risorse. Non dimostra pianificazione del futuro.</p></details>
+<details><summary>Regole di base ereditate da ENGRAM 04</summary>
+<p><b>Mondo.</b> Un anno dura 20 cicli, cinque per stagione. Ogni ciclo ha 250 passi per luce, crepuscolo e buio, poi 150 di riposo. I punti sotto ogni sfera indicano le unità ancora disponibili. Anche le fonti dannose si esauriscono. Ogni 100 passi ogni sito recupera un’unità con probabilità 46%, 27%, 39% o 14% secondo la stagione. Senza stagioni resta la primavera. Il primo arrivo consuma l’unità, la priorità alterna ogni passo. Le traiettorie sono riproducibili con lo stesso seme e gli stessi comandi. I due agenti vedono quali siti sono disponibili.</p>
+<p><b>Perla.</b> L’esito è ignoto agli agenti. La sfera bianca dà +18 con probabilità del 70%, 45%, 60% o 25%, altrimenti −14. Togliendo la probabilità dà sempre +18. Il monitor confronta la previsione con il valore atteso. L’agente apprende solo dai singoli esiti. La viola vale +16, 0, −16 secondo la luce. Inverti scambia giorno e buio. L’inversione automatica arriva dopo il campione al passo 9.000. Le stagioni e il tempo trascorso nella prova cambiano insieme. Il confronto con primavera fissa varia anche l’abbondanza media.</p>
+<p><b>Bilancio.</b> Da 65 punti iniziali si spendono 0,036 punti per passo di veglia anche se si attende. Il tetto è 100. A zero si riparte da 50 conservando quanto appreso. Non c’è morte definitiva. Se nessuna meta supera 7 punti di utilità l’agente può attendere e riprovare ogni 25 passi. Disattivando la soglia attende solo se manca una meta ammissibile. Il costo di apprendimento moltiplica 0,35 più l’errore assoluto diviso 20 (quest’ultima parte al massimo 1), o 0,10 per ripasso. La fatica cresce con errore e ripasso, limita l’aggiornamento dei pesi e la spinta a esplorare, diminuisce a riposo.</p>
+<p><b>Curiosità.</b> Ogni agente stima la resa di tre pesi, 0, base e 1,6 volte la base. Prova ognuno una volta, poi sceglie la stima migliore con il 20% di sorteggi. La stima viene corretta del 32% dello scarto ogni ciclo, usando effetti nominali meno spese e 20 punti di penalità per esaurimento. Non è previsto un premio per i risultati futuri. Peso zero mantiene novità ed esplorazione casuale. Il grafico mostra la spinta prima del peso individuale e della fatica. Il peso indicato è quello del ciclo in corso o appena iniziato.</p>
+<p><b>Canale latente.</b> Un piccolo autoencoder 3→2→3 condiviso si addestra a ricostruire previsione, effetto e certezza. Passano due coordinate continue. Colore e luce sono forniti come indirizzo. Il ricevente combina la previsione decodificata con la propria per 1.800 passi e dà più peso al messaggio quando è incerto. Il controllo casuale ripesca un codice tra i 64 precedenti. Il canale non rappresenta una lingua spontanea e la condivisione dei pesi è progettata. Il costo di addestramento del canale non è incluso.</p>
+<p><b>Controlli.</b> Passo e Contatto fermano il tempo. Se nessun contatto avviene entro due cicli la ricerca si arresta. MAX riduce la frequenza visiva. I CSV coprono gli ultimi 5.000 eventi e 10.000 cicli. Salvali prima di riavviare o chiudere. Nel CSV, il bilancio nominale esclude il tetto e i riavvii. Le contese contano le mete svuotate prima dell’arrivo. I valori stagionali del confronto rappresentano i quattro blocchi cronologici anche a primavera fissa.</p>
+<p><b>Conoscenza</b> è l’effetto previsto in punti energia. Zero iniziale può indicare assenza di esperienze. <b>Certezza</b> è un indice euristico, non una probabilità calibrata. Cresce con le conferme e decade nel tempo. <b>Curiosità</b> è una spinta prima del moltiplicatore decisionale. Combina incertezza (0,23), tempo dall’ultimo contatto (0,12) e allerta per il colore (0,90), modulati da energia e stress. Gli stati sono separati ma interagiscono. A peso zero la spinta viene solo osservata. Restano la casualità e il premio di novità di ENGRAM 02.</p>
+<p>Una sorpresa sopra 10 punti in un contesto già visitato abbassa la certezza sul colore e attiva un’allerta che si attenua nel tempo. La modalità selettiva modifica un solo peso locale con passo adattivo e scarta dal ripasso gli episodi contraddetti della stessa coppia colore-luce. La modalità condivisa usa anche tre pesi di colore. Il motore mantiene 48 episodi per agente. Il ripasso privilegia gli errori grandi. Le simulazioni interne stimano una sequenza di due incontri. I valori nella mappa sono stime individuali, prima dei messaggi.</p>
+</details>
+</div><script>
+'use strict';
+const colors=['#bc8aff','#5cbafa','#ff789a','#f7f0db'],names=['viola','azzurra','rosa','perla'],light=['Luce','Crepuscolo','Buio','Riposo'],spots=[[125,110,0],[374,78,1],[598,130,2],[570,357,0],[325,374,2],[105,315,1],[340,218,3],[618,235,3]],inks=['#7ff4c9','#ffca72'];
+function rng(seed){let f=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);f.state=()=>seed;return f}
+const sign=v=>(v>0?'+':'')+v.toFixed(1),clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+
+const seasons=['Primavera','Estate','Autunno','Inverno'];
+// Fixed RGB normalization. No class ID or observed reward in forward inputs.
+const senses=Array.from({length:12},(_,j)=>[...[0,1,2].map(k=>(parseInt(colors[Math.floor(j/3)].slice(1+2*k,3+2*k),16)-[190,160,197][k])/65),1-j%3]);
+function cortex(seed,type){
+ let r=rng(seed^197147);for(let i=0;i<8;i++)r();
+ let factor=type==='semi'||type==='hybrid',n=12,d=factor?3:4;
+ return {factor,n,d,w:Array.from({length:n*6},(_,i)=>(r()-.5)*(i%6<=d?1.6:.16)),updates:0}
+}
+function forward(b,x,view=null){
+ let u=0,v=0,w=b.w;
+ for(let k=0;k<72;k+=6){
+ let h=Math.tanh(w[k]*x[0]+w[k+1]*x[1]+w[k+2]*x[2]+w[k+3]+(b.factor?0:w[k+4]*x[3]));
+ if(view)view.h.push(h);
+ u+=w[k+5]*h;
+ if(b.factor)v+=w[k+4]*h
+ }
+ if(view){view.u=20*u;view.v=20*v}
+ return 20*(u+v*x[3])
+}
+function update(b,x,diff,eta,locked=false){
+ let w=b.w,dy=eta*clamp(diff/20,-2,2);
+ for(let k=0;k<72;k+=6){
+ let h=Math.tanh(w[k]*x[0]+w[k+1]*x[1]+w[k+2]*x[2]+w[k+3]+(b.factor?0:w[k+4]*x[3]));
+ let dz=dy*(w[k+5]+(b.factor?w[k+4]*x[3]:0))*(1-h*h);
+ if(!locked){for(let q=0;q<3;q++)w[k+q]+=dz*x[q];w[k+3]+=dz;if(!b.factor)w[k+4]+=dz*x[3]}
+ w[k+5]+=dy*h;if(b.factor)w[k+4]+=dy*h*x[3];
+ }
+ b.updates++
+}
+function sensorTest(seed,kind,nonlinear=false){
+ let random=rng(seed^19107);for(let z=0;z<12;z++)random();let b=cortex(seed,kind),held=[0,1,2,3].map(c=>c*3+Math.floor(random()*3)),train=senses.map((_,j)=>j).filter(j=>!held.includes(j));
+ let target=j=>j<3?(nonlinear?[16,-16,16][j]:16*(1-j)):j<6?10:j<9?-12:6;
+ for(let epoch=0;kind!=='table'&&epoch<150;epoch++){
+ for(let i=7;i>0;i--){let m=Math.floor(random()*(i+1));[train[i],train[m]]=[train[m],train[i]]}
+ for(let j of train)update(b,senses[j],target(j)-forward(b,senses[j]),.028)
+ }
+ let err=(j)=>Math.abs(target(j)-(kind==='table'?0:forward(b,senses[j])));
+ return [held.reduce((s,j)=>s+err(j),0)/4,kind==='table'?0:train.reduce((s,j)=>s+err(j),0)/8,err(held[0])]
+}
+const defaults06={wait:true,cap:3,cost:1,finite:true,seasons:true,random:true,fatigue:true,sleep:'dream',energy:true,stress:true,selective:true,auto:true,gain:16,half:5,adapt:true,comm:'on',policy:'plan',shift:false,fixed:40,capacity:100,horizon:10};
+function life(seed,brain,locked=false){
+ let w=engine({...defaults06,brain,seed,locked}),early=0,late=0;
+ for(let k=1;k<=18000;k++){w.tick();if(k%900===0){if(k<=9000)early+=w.error()/10;else late+=w.error()/10}if(k===9000)w.flip()}
+ return [early,late,w.agents.reduce((s,a)=>s+a.zero,0),w.stats.harm,w.error()]
+}
+
+function engine(cfg,live=false,state=null){
+let t=0,agents,rev=false,logs=[],rows=[],count=0,harm=0,visits=0,first=null,flips=0,marker=-1;
+const phase=()=>Math.min(3,Math.floor(t%900/250));
+
+let stock=spots.map(()=>cfg.cap),weather=rng(cfg.seed^378163),luck=rng(cfg.seed^123789),season=()=>cfg.seasons?(Math.floor(Math.max(0,t-1)/4500)+(cfg.shift&&t>54000?2:0))%4:0;
+const prob=()=>cfg.random?[.7,.45,.6,.25][season()]:1;
+const truth=j=>j<3?(1-j)*16*(rev?-1:1):j<6?10:j<9?-12:32*prob()-14;
+let sprouts=0,day=0;
+function think(a){
+ // Learn only from the completed cycle. Clock period supplied, seasonal labels hidden.
+ let bucket=Math.floor((day%20)/5),o=a.future;
+ const actual=sprouts/72, balance=o.flow, hit=o.memory[bucket];
+ const prev=day?o.pred[0]:null;
+ const row=[day+1,'AB'[a.i],bucket,actual,prev?prev[0]:'',balance,prev?prev[1]:'',o.target,o.bank,o.saved,o.drawn,o.fees,a.zero-o.zeros,a.e,o.baseline??'',a.zero];
+ o.list.push(row);if(o.list.length>2000)o.list.shift();
+ o.zeros=a.zero;o.flow=o.drawn=o.saved=o.fees=0;
+ hit.n++;let lr=1/Math.min(hit.n,10);
+ hit.food+=(actual-hit.food)*lr;hit.net+=(balance-hit.net)*lr;
+ o.baseline=((o.baseline||0)*day+actual)/(day+1);
+ o.mean+= (balance-o.mean)/(day+1);
+ o.pred=Array.from({length:cfg.horizon||5},(_,i)=>{
+ let key=Math.floor(((day+1+i+(cfg.policy==='offset'?10:0))%20)/5),m=o.memory[key];
+ let f=day<19||!m.n?0:Math.min(1,m.n/5);
+ return [o.baseline+f*(m.food-o.baseline),o.mean+f*(m.net-o.mean)]
+ });
+ let sum=0,worst=0;
+ for(let [rain,b] of o.pred){sum+=b;worst=Math.max(worst,-sum)}
+ o.target=cfg.policy==='none'||!cfg.policy?0:cfg.policy==='full'?cfg.capacity:cfg.policy==='fixed'||day<19?Math.min(cfg.capacity,cfg.fixed):clamp(worst+5,0,cfg.capacity);
+}
+function rescue(a){
+ let f=a.future;
+ if(f.bank>0&&a.e<20){let pay=Math.min(45-a.e,f.bank);a.e+=pay;f.bank-=pay;f.drawn+=pay}
+ if(a.e<=0){a.e=50;a.zero++;a.reward-=20;log('AB'[a.i]+' · energia esaurita')}
+}
+let collisions=0,net=0,spent=0,totalE=0,empty=0;
+function debit(a,amount){net-=amount;a.reward-=amount;a.future.flow-=amount;a.e-=amount;rescue(a)}
+function arm(a,finish){
+ if(finish){let k=a.arm;a.trials[k]++;a.q[k]+=.32*(a.reward-a.q[k])}
+ a.reward=0;
+ let options=[0,1,2].filter(k=>!a.trials[k]),un=options.length?options[Math.floor(a.band()*options.length)]:-1;
+ a.arm=cfg.adapt?(un>=0?un:a.band()<.2?Math.floor(a.band()*3):a.q.indexOf(Math.max(...a.q))):1;
+ if(cfg.shuffle)a.arm=Math.floor(a.band()*3);a.gain=cfg.gain*[0,1,1.6][a.arm]
+}
+// Codice condiviso. L'encoder vede solo dati del mittente, il decoder solo due numeri.
+let init=rng(182),enc=Array.from({length:6},()=>init()-.5),dec=Array.from({length:6},()=>init()-.5),pool=[],lastZ=[],sent=0,used=0,rec=0;
+function send(a,j,v){
+ let x=[predict(a,j)/20,v/20,confidence(a,j)],z=[0,1].map(k=>Math.tanh(x.reduce((s,u,i)=>s+u*enc[3*k+i],0)));
+ function decode(y){return x.map((_,i)=>dec[i*2]*y[0]+dec[i*2+1]*y[1])}
+ let err=decode(z).map((u,i)=>x[i]-u);
+ rec+=err.reduce((s,u)=>s+Math.abs(u),0)/3;sent++;
+ let msg=cfg.comm==='noise'?(pool.length?pool[Math.floor(a.noise()*pool.length)]:[0,0]):z;
+ lastZ=msg;pool.push(z);if(pool.length>64)pool.shift();
+ agents[1-a.i].msg[j]={v:clamp(20*decode(msg)[0],-20,20),t};
+ for(let k=0;k<2;k++){
+ let grad=err.reduce((s,u,i)=>s+u*dec[2*i+k],0)*(1-z[k]*z[k]);
+ for(let i=0;i<3;i++){enc[3*k+i]+=.08*grad*x[i];dec[2*i+k]+=.08*z[k]*err[i]}
+ }
+}
+function log(s){if(live){logs.unshift([t,s]);logs.length=Math.min(5,logs.length)}}
+function record(row){if(live){while(row.length<17)row.push('');rows[count++%5000]=row}}
+function flip(){
+ rev=!rev;marker=t;flips++;log('Viola '+(rev?'invertita':'normale'));record([t,'-',light[phase()],'inversione','','','',+rev,'','',''])
+}
+function confidence(a,j){
+ return a.cert[j]*Math.pow(.5,(t-a.time[j])/(900*cfg.half))
+}
+function drive(a,j){
+ let age=a.seen[j]?Math.min(1,(t-a.time[j])/3600):1;
+ return clamp((.23*(1-confidence(a,j))+.12*age+.9*a.alert[Math.floor(j/3)])*(.3+.7*a.e/100)*(cfg.stress?1-.3*a.s:1),0,1)
+}
+function inspect(a,j){return [predict(a,j),confidence(a,j),drive(a,j)]}
+function error(){
+ let sum=0;
+ for(let a of agents)for(let j=0;j<12;j++)sum+=Math.abs(predict(a,j)-truth(j));
+ return sum/24
+}
+function reset(){
+agents=[0,1].map(i=>({i,brain:cfg.brain&&cfg.brain!=="table"?cortex(cfg.seed,cfg.brain):null,future:{bank:0,flow:0,zeros:0,drawn:0,fees:0,mean:0,list:[],saved:0,pred:[],target:!cfg.policy||cfg.policy==='none'?0:cfg.policy==='full'?cfg.capacity:Math.min(cfg.capacity,cfg.fixed),memory:Array.from({length:4},()=>({n:0,food:0,net:0}))},wait:0,band:rng(cfg.seed^33917^i),trials:[0,0,0],q:[0,0,0],fat:0,cost:0,met:0,cert:Array(12).fill(0),time:Array(12).fill(0),alert:[0,0,0,0],x:275+i*170,y:220,e:65,s:0,w:Array(16).fill(0),seen:Array(12).fill(0),msg:[],plan:Array(12).fill(0),mem:[],r:rng(cfg.seed+12345*i),rr:rng(cfg.seed+54321+i),noise:rng(cfg.seed+203+i),target:-1,last:-1,err:0,n:0,zero:0,trail:[],pulse:0,desc:'In esplorazione',replays:0}));
+ log('Inizio della prova · seme '+cfg.seed);agents.forEach(a=>{arm(a,false);choose(a)})
+}
+const predict=(a,j)=>a.brain?forward(a.brain,senses[j])+(cfg.brain==='hybrid'?a.w[j]:0):a.w[j]+a.w[12+Math.floor(j/3)];
+function learn(a,j,v,replay=false){
+ let d=v-predict(a,j);
+ let cost=cfg.cost*(replay?.10:.35+Math.min(1,Math.abs(d)/20));
+ a.cost+=cost;spent+=cost;debit(a,cost);
+ if(cfg.fatigue)a.fat=Math.min(1,a.fat+(replay?.003:.047+.003*Math.abs(d)));
+ d*=1-.48*a.fat;
+ if(a.brain){
+ let lr=(replay?.012:.028)*(cfg.selective?.55+.65*(1-confidence(a,j)):1);
+ if(cfg.brain==='hybrid'){
+ let old=forward(a.brain,senses[j]);
+ update(a.brain,senses[j],d,lr*.35,cfg.locked);
+ let residual=d-(forward(a.brain,senses[j])-old);
+ a.w[j]+=(j>=9?.10:replay?.20:.56)*residual
+ }else update(a.brain,senses[j],d,lr,cfg.locked);
+ return
+ }
+ if(cfg.selective){
+ let gain=replay?.18:clamp(.42+.33*Math.min(1,Math.abs(d)/18)-.2*confidence(a,j),.2,.75);
+ a.w[j]+=(j>=9 ? .25 : 1)*gain*d;return
+ }
+ a.w[j]+=.28*d;a.w[12+Math.floor(j/3)]+=.08*d}
+function choose(a){
+ let best=cfg.wait?7:-Infinity;a.target=-1;
+ spots.forEach(([x,y,c],i)=>{
+ let r=a.r(),j=3*c+phase();if(!stock[i]||i===a.last)return;
+ let v=predict(a,j),m=a.msg[j];if(m&&t-m.t<1800){v+=(m.v-v)*.5*(1-confidence(a,j));used++}
+ let score=18*r+11/Math.sqrt(1+a.seen[j])-.014*Math.hypot(x-a.x,y-a.y);
+ if(cfg.energy)score+=(v+.22*a.plan[j])*(1.3-a.e/150);
+ if(cfg.stress)score+=a.s*Math.min(v,0);
+ score+=a.gain*drive(a,j)*(1-.4*a.fat);if(score>best){best=score;a.target=i}
+ })
+}
+function rest(a){
+ if(cfg.sleep==='off'||!a.mem.length)return;
+ let ep=a.mem[Math.floor(a.rr()*a.mem.length)],alt=a.mem[Math.floor(a.rr()*a.mem.length)];
+ if(alt.importance>ep.importance)ep=alt;
+ learn(a,ep.j,ep.v,true);a.replays++;a.desc='Ripasso · '+names[Math.floor(ep.j/3)];
+ if(cfg.sleep==='dream'){
+ let j=Math.floor(a.rr()*12),v=predict(a,j),future=predict(a,3*Math.floor(j/3)+(j+1)%3);
+ a.plan[j]=clamp(a.e+v+.6*future,0,100)-a.e;
+ a.desc='Simula · '+names[Math.floor(j/3)]+' '+sign(a.plan[j])
+ }
+}
+function tick(){
+ t++;let p=phase(),u=t%900;
+ if(t%100===0)for(let i=0;i<stock.length;i++){
+ let chance=[.46,.27,.39,.14][season()];
+ if(weather()<chance){sprouts++;stock[i]=Math.min(cfg.cap,stock[i]+1)}
+ }
+ if(u===0){
+ for(let a of agents){
+ let f=a.future,fee=f.bank*.04;f.bank-=fee;f.fees+=fee;
+ think(a);arm(a,true)
+ }
+ sprouts=0;day++;
+ }
+ if([0,250,500,750].includes(u))log(light[p]+' · ciclo '+(1+Math.floor(t/900)));
+ if(!stock.some(Boolean))empty++;
+ for(let i=0;i<2;i++){
+ let a=agents[(i+t)%2];totalE+=a.e;
+ if(t%30===0)for(let k=0;k<4;k++)a.alert[k]*=.96;a.s*=.994;if(a.pulse)a.pulse--;
+ if(p===3){a.fat=Math.max(0,a.fat-.005);if(u===750){a.desc='Riposo';a.trail=[]}if(t%5===0)rest(a);continue}
+ if(u===0)a.desc='Risveglio';if(u===0||u===250||u===500)choose(a);
+ debit(a,.036);
+ if(a.target<0){a.wait++;if(t%25===0)choose(a);continue}
+ if(!stock[a.target]){collisions++;choose(a);continue}
+ let [x,y,c]=spots[a.target],dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy);
+ a.angle=Math.atan2(dy,dx);
+ if(t%3===0){a.trail.push([a.x,a.y]);if(a.trail.length>24)a.trail.shift()}
+ if(d>29){a.x+=3.8*dx/d;a.y+=3.8*dy/d}
+ else{
+ if(cfg.finite)stock[a.target]--;
+ let j=3*c+p,v=c===3?(luck()<prob()?18:-14):truth(j),pre=predict(a,j),err=Math.abs(v-pre);
+ a.met+=+(c===3);net+=v;a.reward+=v;a.future.flow+=v;
+ let f=a.future,put=Math.min(Math.max(0,f.target-f.bank),Math.max(0,Math.min(v,a.e+v-72))*.9);
+ f.bank+=put;f.saved+=put;f.fees+=put/9;
+ a.e=Math.min(100,a.e+v-put/.9);rescue(a);a.s=clamp(a.s+Math.max(0,-v)/20,0,1);a.n++;a.err+=err;
+ a.desc=names[c]+' '+sign(pre)+' → '+sign(v);log('AB'[a.i]+' · '+a.desc);a.pulse=18;
+ if(v<0)harm++;
+ if(rev&&j===2){visits++;first??=t}
+ const old=confidence(a,j),urge=drive(a,j);
+ if(a.seen[j]&&err>10){
+ a.alert[c]=1;
+ if(cfg.selective&&j<9)a.mem=a.mem.filter(m=>m.j!==j);
+ for(let k=3*c;k<3*c+3;k++)a.cert[k]*=.22;
+ log('AB'[a.i]+' · dubbio su '+names[c])
+ }
+ a.mem.push({j,v,importance:err+Math.abs(v)*.25});if(a.mem.length>48)a.mem.shift();
+ a.seen[j]++;learn(a,j,v);
+ a.cert[j]=a.seen[j]===1?.4:err>10?.16:Math.min(.995,old+.55*(1-old)*Math.exp(-err/12));
+ a.time[j]=t;
+ if(cfg.comm!=='off')send(a,j,v);
+ record([t,'AB'[a.i],light[p],names[c],pre.toFixed(4),v,a.e.toFixed(2),rev?1:0,old.toFixed(5),urge.toFixed(5),err.toFixed(4),seasons[season()],stock[a.target],a.fat,a.gain,...lastZ]);
+ a.last=a.target;choose(a)
+ }
+ if(a.e<=0){a.e=50;a.zero++;log('AB'[a.i]+' · energia esaurita')}
+ }
+}
+
+function snapshot(){
+ return {t,rev,logs,rows,count,harm,visits,first,flips,marker,stock,weather:weather.state(),luck:luck.state(),sprouts,day,collisions,net,spent,totalE,empty,enc,dec,pool,lastZ,sent,used,rec,agents:agents.map(a=>({...a,band:a.band.state(),r:a.r.state(),rr:a.rr.state(),noise:a.noise.state()}))}
+}
+if(state){
+ ({t,rev,logs,rows,count,harm,visits,first,flips,marker,stock,sprouts,day,collisions,net,spent,totalE,empty,enc,dec,pool,lastZ,sent,used,rec,agents}=state);
+ weather=rng(state.weather);luck=rng(state.luck);
+ for(let a of agents)for(let k of ['band','r','rr','noise'])a[k]=rng(a[k])
+}else reset();
+return {snapshot,season,truth,stock,get z(){return lastZ},tick,flip,error,inspect,phase,agents,logs,rows,get t(){return t},get rev(){return rev},get marker(){return marker},get count(){return count},get stats(){return {harm,visits,first,flips,spent,net,collisions,empty,sent,used,rec,totalE}}}
+}
+
+function trial(cfg){
+ let w=engine(cfg),e=0,bySeason=[],zeros=0;
+ for(let k=1;k<=18000;k++){
+ w.tick();if(k%900===0)e+=w.error();
+ if(k%4500===0){let z=w.agents[0].zero+w.agents[1].zero;bySeason.push(z-zeros);zeros=z}if(k===9000&&cfg.auto)w.flip()
+ }
+ let s=w.stats,[a,b]=w.agents;
+ return [a.zero+b.zero,s.totalE/36000,s.net,s.harm,e/20,s.collisions,s.spent,a.met+b.met,s.used,s.rec/Math.max(1,s.sent),...a.trials,...b.trials,s.empty,a.wait+b.wait,...bySeason]
+}
+
+const modes=['none','fixed','full','offset','plan'],labels=['Senza riserva','Soglia fissa','Accumulo massimo','Sfasata','Previsione'];
+function futureTest(seed,policy,shift=false,fixed=40,capacity=100,horizon=10){
+ let c={seed,policy,shift,fixed,capacity,horizon,wait:true,cap:3,cost:1,finite:true,seasons:true,random:true,fatigue:true,sleep:'dream',energy:true,stress:true,selective:true,auto:true,gain:16,half:5,adapt:true,comm:'on'};
+ let w=engine(c);
+ for(let i=1;i<=90000;i++){w.tick();if(i===9000)w.flip()}
+ let data=w.agents.flatMap(a=>a.future.list.slice(20));
+ const sum=(f,d=data)=>d.reduce((s,r)=>s+f(r),0),avg=(f,d=data)=>sum(f,d)/d.length;
+ return [sum(r=>r[12])/4,avg(r=>r[8]),sum(r=>r[11])/4,avg(r=>Math.abs(r[3]-r[4]))*100,avg(r=>Math.abs(r[3]-r[14]))*100,avg(r=>Math.abs(r[5]-r[6])),avg(r=>r[8],data.filter(r=>r[0]%20===15)),avg(r=>r[7]),...Array.from({length:4},(_,i)=>sum(r=>r[12],data.filter(r=>Math.floor((r[0]-1)/20)===i+1))),avg(r=>r[7],data.filter(r=>r[2]===2)),avg(r=>r[7],data.filter(r=>r[2]===0))]
+}
+const $=id=>document.getElementById(id),g=$('stage').getContext('2d');
+let w,cfg,history03,cycles,run=true,rate=1,acc=0,clock=0,measured=0,frames=0;
+function number(id){let e=$(id);return + (e.value=clamp(Math.round(+e.value),+e.min,+e.max))}
+function settings(){return {brain:$('model6').value,locked:false,policy:$('policy').value,shift:$('shift').checked,capacity:number('capacity'),fixed:number('fixed'),horizon:number('horizon'),seed:number('seed'),sleep:$('sleep').value,comm:$('comm').value,energy:$('survive').checked,stress:$('stress').checked,selective:$('plastic').checked,gain:number('gain'),half:number('half'),auto:$('auto').checked,cap:number('cap'),cost:number('cost'),adapt:$('adapt').checked,finite:$('finite').checked,seasons:$('seasons').checked,random:$('random').checked,wait:$('wait').checked,fatigue:$('fatigue').checked}}
+function reset(c){if(w)status6('Nuova sessione. Il salvataggio precedente resta disponibile finché non salvi di nuovo.');cfg=c;w=engine(c,true);history03=[];cycles=[];acc=clock=frames=measured=0;sample();draw()}
+function sample(){
+ let h=w.agents.flatMap(a=>a.seen.flatMap((_,j)=>w.inspect(a,j)));
+ history03.push(h);if(history03.length>601)history03.shift();
+ if(w.t&&w.t%900===0)cycles[(w.t/900-1)%10000]=[w.t,+w.rev,w.error(),w.stats.harm,w.season(),...w.stock,...w.agents.flatMap(a=>[a.n,a.zero,a.e,a.gain,a.fat,a.cost,a.wait,...a.q,...a.w]),...h]
+}
+function tick(){w.tick();if(w.t%30===0)sample();if(w.t===9000&&cfg.auto)w.flip()}
+function stop(){run=false;acc=0;draw()}
+function actual(j){return w.truth(j)}
+function panel(){
+ let i=$('who').selectedIndex,j=3*$('obj').selectedIndex+$('when').selectedIndex,a=w.agents[i],v=w.inspect(a,j);
+ visual6(a,j);drawFuture(i);$('badge').textContent='AB'[i]+' · '+a.seen[j]+' contatti';
+ let fmt=(x,k)=>k?Math.round(x*100)+'%':sign(x);
+ for(let k=0;k<3;k++){
+ let c=$('graph'+k),ctx=c.getContext('2d'),n=history03.length,idx=i*36+j*3+k;
+ $('val'+k).textContent=fmt(v[k],k);
+ ctx.clearRect(0,0,800,102);
+ const X=l=>4+792*l/Math.max(30,n-1),Y=y=>95-88*(k?y:clamp(.5+y/64,0,1));
+ ctx.fillStyle='#32454a';ctx.fillRect(0,50,800,2);
+ let marker=n-1-(Math.floor(w.t/30)*30-w.marker)/30;
+ if(w.marker>=0&&marker>=0){ctx.fillStyle='#ff81ac';ctx.fillRect(X(marker),0,3,102)}
+ ctx.strokeStyle=['#7ff4c9','#7bbdff','#ffca72'][k];ctx.lineWidth=4;ctx.beginPath();
+ history03.forEach((s,l)=>ctx.lineTo(X(l),Y(s[idx])));ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(X(n-1),Y(history03[n-1][idx]),5,0,7);ctx.fill()
+ }
+ $('chartnote').textContent='Passi '+Math.max(0,Math.floor(w.t/30)*30-18000)+' – '+w.t+' · campioni ogni 30 passi';
+ $('readout').textContent='Valore atteso '+sign(actual(j))+' · errore '+Math.abs(v[0]-actual(j)).toFixed(2)+' · '+(a.seen[j]?'ultimo contatto '+(w.t-a.time[j])+' passi fa':'mai incontrata');
+ let total=0;for(let l=0;l<12;l++){
+ let z=w.inspect(a,l)[0],btn=$('cell'+l);total+=Math.abs(z-actual(l));btn.textContent=sign(z);btn.className=l===j?'active':'';btn.style.color=z>0?'#78f3cd':z<0?'#ff9bb9':'#ddd'
+ }
+ $('mae').textContent='MAE '+(total/12).toFixed(3);
+}
+$('trace').innerHTML=['Conoscenza · punti ±32','Certezza','Curiosità'].map((name,k)=>'<div class="row metric"><span>'+name+'</span><b id="val'+k+'" style="color:'+['#7ff4c9','#7bbdff','#ffca72'][k]+'"></b></div><canvas id="graph'+k+'" width="800" height="102"></canvas>').join('');
+$('grid').innerHTML='<table><tr><th>Sfera</th><th>Luce</th><th>Crep.</th><th>Buio</th></tr>'+names.map((name,i)=>'<tr><td>'+name+'</td>'+[0,1,2].map(j=>'<td><button id="cell'+(3*i+j)+'"></button></td>').join('')+'</tr>').join('')+'</table>';
+for(let l=0;l<12;l++)$('cell'+l).onclick=()=>{$('obj').selectedIndex=Math.floor(l/3);$('when').selectedIndex=l%3;panel()};
+for(let id of ['obj','when','who'])$(id).onchange=panel;
+function circle(x,y,r,col,stroke=0){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(stroke){g.strokeStyle=col;g.lineWidth=stroke;g.stroke()}else{g.fillStyle=col;g.fill()}}
+function line(x,y,X,Y,col){g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+function draw(){
+ let {t,agents,rev,logs}=w,p=w.phase();g.setTransform(2,0,0,2,0,0);
+ let bg=g.createRadialGradient(320,180,4,320,180,470);bg.addColorStop(0,['#215356','#40374e','#112645','#292346'][p]);bg.addColorStop(1,'#06151e');g.fillStyle=bg;g.fillRect(0,0,720,460);
+ for(let i=12;i<720;i+=24)for(let j=12;j<460;j+=24)circle(i,j,1.1,'#ffffff28');
+ g.font='bold 20px system-ui';g.textAlign='center';
+ for(let [i,[x,y,c]] of spots.entries()){
+ if(cfg.finite)for(let k=0;k<cfg.cap;k++)circle(x+(k-(cfg.cap-1)/2)*9,y+36,3.4,k<w.stock[i]?colors[c]:'#526870');
+ if(!w.stock[i]){circle(x,y,16,'#a8c9cd55',2);continue}
+ let col=colors[c],sz=c?15:19;
+ circle(x,y,sz+10,col+'20');circle(x,y,sz+6,col+'66',1.4);
+ let grad=g.createRadialGradient(x-6,y-8,1,x,y,sz);grad.addColorStop(0,'#fff');grad.addColorStop(.4,col);grad.addColorStop(1,col+'88');circle(x,y,sz,grad);
+ }
+ if(cfg.comm!=='off'&&agents.some(a=>a.pulse)){let [a,b]=agents;line(a.x,a.y,b.x,b.y,'#efefffa0')}
+ for(let a of agents){
+ let col=inks[a.i],{x,y}=a,[X,Y,c]=spots[a.target]||[x,y,0];
+ if(p!==3&&a.target>=0){g.setLineDash([6,8]);line(x,y,X,Y,col+'88');g.setLineDash([])}
+ a.trail.forEach(([u,v],i)=>{circle(u,v,i*.26,col+'44')});
+ if(a.pulse)circle(x,y,45-a.pulse,col+'88',2);
+ circle(x,y,24,'#061c28');circle(x,y,23,col+'55',3);
+ g.beginPath();g.arc(x,y,23,-Math.PI/2,Math.PI*2*a.e/100-Math.PI/2);g.strokeStyle=col;g.lineWidth=4;g.stroke();
+ circle(x,y,17,col);g.fillStyle='#061c28';g.fillText('AB'[a.i],x,y+7);
+ if(p===3){g.fillStyle=col;g.fillText('z Z',x+26,y-28)}else circle(x+Math.cos(a.angle||0)*27,y+Math.sin(a.angle||0)*27,4,col)
+ }
+ $('clock').textContent='Cicli '+Math.floor(t/900)+' · '+t+' passi';
+ $('phase').textContent=light[p]+' · '+(p===3?900-t%900:250-t%250)+' passi residui';
+ $('speed').textContent=run?(rate===0?'MAX':rate+'×')+' · '+Math.round(measured)+' p/s':'In pausa';
+ $('agents').innerHTML=agents.map((a,i)=>'<article class="pad"><h2 style="color:'+inks[i]+'">Organismo '+'AB'[i]+'</h2><p>Energia '+Math.ceil(a.e)+'%</p><progress max="100" value="'+a.e+'" style="accent-color:'+inks[i]+'"></progress><p>'+(p===3?'In riposo':a.target<0?'In attesa':'Verso '+names[spots[a.target][2]])+'</p><div class="dim">'+(p===3?'Attività':'Previsto → reale')+'</div><b>'+a.desc+'</b><hr>Contatti '+a.n+'<br>Errore medio '+(a.n?(a.err/a.n).toFixed(2):'—')+'<br>Stress '+Math.round(100*a.s)+'%<br>Esaurimenti '+a.zero+'<br>Ripassi '+a.replays+'<br>Fatica '+Math.round(100*a.fat)+'%<br>Costo '+a.cost.toFixed(1)+'<br><b>Peso '+a.gain.toFixed(1)+'</b><br>Scelte 0 / base / alta<br>'+a.trials.join(' · ')+'</article>').join('');
+ $('log').innerHTML=logs.map(([time,s])=>'<div><span class="tag">'+time+'</span>　'+s+'</div>').join('');
+ panel();
+ $('world').innerHTML='<strong>'+seasons[w.season()]+'</strong><span>Scorte '+(cfg.finite?w.stock.reduce((x,y)=>x+y,0)+' / '+8*cfg.cap:'∞')+'</span><span>Contese '+w.stats.collisions+'</span>';
+ $('radio').innerHTML='<div class="row"><small>CANALE · '+({on:'LATENTE',off:'SPENTO',noise:'CASUALE'})[cfg.comm]+'</small><small>'+w.stats.sent+' invii</small></div>'+w.z.map((z,i)=>'<div class="row"><b>Z'+(i+1)+'</b><span style="flex:1;background:#1a3039;height:8px"><span style="display:block;height:8px;background:#a299ff;width:'+50*Math.abs(z)+'%;margin-left:'+(50+50*Math.min(0,z))+'%"></span></span>'+sign(z)+'</div>').join('');
+ $('info').textContent='Seme '+cfg.seed+' · '+(cfg.selective?'selettiva':'condivisa')+(cfg.adapt?' · adattiva ':' · fissa ')+cfg.gain+' · certezza ×½ in '+cfg.half+' cicli · '+({off:'senza ripasso',dream:'ripasso + simulazioni',replay:'ripasso'})[cfg.sleep]+' · viola '+(rev?'invertita':'normale')+(cfg.auto&&t<9000?' · cambio a 9.000':'')+' · danni '+w.stats.harm;
+ $('play').textContent=run?'Ⅱ Pausa':'▶ Avvia';$('finish').disabled=t>=18000
+}
+$('play').onclick=()=>{run=!run;acc=0;draw()};
+$('step').onclick=()=>{tick();stop()};
+$('cycle').onclick=()=>{do{tick()}while(w.t%900);stop()};
+$('next').onclick=()=>{let before=w.agents[0].n+w.agents[1].n;let limit=w.t+1800;do{tick()}while(w.t<limit&&w.agents[0].n+w.agents[1].n===before);stop()};
+$('again').onclick=()=>{run=false;reset(cfg)};
+$('go').onclick=()=>{run=false;reset(settings())};
+$('finish').onclick=()=>{while(w.t<18000)tick();stop()};
+$('swap').onclick=()=>{w.flip();draw()};
+function save(name,heads,data,conf={}){
+ let s=[heads.concat(Object.keys(conf)).join(','),...data.map(r=>r.concat(Object.values(conf)).join(','))].join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='Engram07-'+name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+const ring=(r,n)=>n>r.length?r.slice(n%r.length).concat(r.slice(0,n%r.length)):r;
+$('csv').onclick=()=>save('contatti-'+cfg.seed+'-'+w.t,'passo,agente,fase,oggetto,previsione,effetto,energia,inversione,certezza,curiosita,errore,stagione,scorta,fatica,peso,z1,z2'.split(','),ring(w.rows,w.count),cfg);
+$('cycles').onclick=()=>save('cicli-'+cfg.seed+'-'+w.t,['passo','inversione_pre_auto','mae','danni_cumulati','stagione_0_3',...spots.map((_,i)=>'scorta'+i),...['A','B'].flatMap(id=>['contatti','esaurimenti','energia','peso_successivo','fatica','costo','attesa','q0','q1','q2',...Array.from({length:16},(_,i)=>'w'+i)].map(k=>id+'_'+k)),...['A','B'].flatMap(id=>names.flatMap(n=>light.slice(0,3).flatMap(l=>['previsione','certezza','curiosita'].map(k=>[id,n,l,k].join('_')))))],ring(cycles,Math.floor(w.t/900)),cfg);
+const presets=['Completa','Peso fisso','Peso zero','Canale spento','Codici casuali','Senza soglia','Senza fatica','Imparare gratis','Scorte infinite','Primavera fissa','Peso casuale'];
+const options=[{},{adapt:false},{adapt:false,gain:0},{comm:'off'},{comm:'noise'},{wait:false},{fatigue:false},{cost:0},{finite:false},{seasons:false},{shuffle:true}];
+function report(a,title){
+ $('result').innerHTML='<p class="dim">'+title+'</p><div class="tab"><table><tr><th>Configurazione</th><th>Crisi</th><th>Energia</th><th>Danni</th><th>MAE</th></tr>'+a.map(([b,e,x,d,m],i)=>'<tr><td>'+presets[i]+'</td><td>'+(Math.round(b*100)/100).toFixed(2)+'</td><td>'+e.toFixed(1)+'</td><td>'+d.toFixed(1)+'</td><td>'+m.toFixed(2)+'</td></tr>').join('')+'</table></div>'
+}
+report([[4.505, 65.29843959846804, 329.4963066368919, 82.72, 2.9791100241863466, 65.05, 345.41369336350937, 113.535, 1741.5, 0.19229856875773282, 8.62, 4.74, 6.64, 8.58, 4.645, 6.775, 0.035, 5013.97, 0.1, 0.17, 0.715, 3.52], [4.37, 65.13289432874922, 342.38754024325294, 84.135, 2.894326333633347, 68.285, 348.452459757181, 115.53, 1750.32, 0.19226638044283426, 0.0, 20.0, 0.0, 0.0, 20.0, 0.0, 0.42, 4798.88, 0.12, 0.16, 0.735, 3.355], [4.545, 65.80757963220407, 343.45354721759554, 75.695, 3.296182817000711, 62.53, 335.42645278293077, 106.905, 1680.07, 0.19341824108257324, 0.0, 20.0, 0.0, 0.0, 20.0, 0.0, 1.92, 5517.77, 0.12, 0.105, 0.645, 3.675], [4.285, 65.3389407691382, 340.4736399104537, 80.225, 3.2358436249042275, 62.53, 342.7263600900319, 113.525, 0.0, 0.0, 8.66, 4.55, 6.79, 8.635, 4.575, 6.79, 0.0, 5360.895, 0.1, 0.115, 0.65, 3.42], [5.265, 63.51085852741454, 244.64872958203017, 87.51, 2.97289945782565, 65.125, 347.12127041827097, 113.685, 1773.645, 0.19129993653083993, 8.49, 4.925, 6.585, 8.275, 4.945, 6.78, 1.095, 4860.095, 0.13, 0.37, 0.965, 3.8], [10.465, 61.110327313059926, -32.071259160799045, 113.895, 2.5710852792665055, 76.55, 358.5012591609043, 113.42, 1669.905, 0.18635437765313692, 7.715, 5.29, 6.995, 7.71, 5.205, 7.085, 965.835, 1965.665, 0.12, 1.985, 1.635, 6.725], [4.16, 66.41214227002078, 383.223994630938, 79.775, 2.5957315202555007, 65.73, 336.5660053696073, 113.88, 1706.52, 0.19113547190854324, 8.35, 4.86, 6.79, 8.96, 4.56, 6.48, 0.0, 5137.595, 0.105, 0.15, 0.615, 3.29], [2.76, 70.84097133499873, 654.8700000008697, 84.545, 2.9025772581253584, 65.345, 0.0, 113.715, 1785.89, 0.19154273460320292, 8.65, 4.77, 6.58, 8.345, 4.825, 6.83, 0.245, 4954.675, 0.035, 0.04, 0.315, 2.37], [0.165, 82.29661015334852, 1481.2017355288397, 101.44, 3.640053158933134, 0.0, 442.6082644711181, 183.62, 2367.64, 0.15192677131920518, 9.89, 3.745, 6.365, 9.54, 3.985, 6.475, 0.0, 10.09, 0.08, 0.02, 0.03, 0.035], [0.16, 85.91634525304215, 1737.4216227649897, 75.87, 2.730301930788985, 49.825, 397.8283772349109, 159.03, 2142.705, 0.1691801896569902, 8.665, 4.56, 6.775, 7.88, 4.3, 7.82, 0.0, 440.49, 0.1, 0.0, 0.05, 0.01], [4.48, 65.15316232490602, 317.4343070182095, 83.19, 2.948900139711079, 66.305, 346.055692982174, 113.885, 1744.04, 0.19236212479746967, 6.83, 6.65, 6.52, 6.845, 6.595, 6.56, 1.1, 4979.395, 0.125, 0.17, 0.76, 3.425]],'Verifica inclusa · semi 501–700 · 2.200 simulazioni');
+let results=[],busy=false;
+$('batch').onclick=async()=>{
+ if(busy){busy=false;return}
+ stop();busy=true;let n=number('many'),from=number('from');
+ results=[];$('batch').textContent='Interrompi';$('savebatch').disabled=true;
+ let sums=presets.map(()=>Array(22).fill(0));
+ for(let k=0;k<n&&busy;k++){
+ for(let i=0;i<options.length;i++){
+ let c={seed:from+k,wait:true,cap:3,cost:1,finite:true,seasons:true,random:true,fatigue:true,sleep:'dream',energy:true,stress:true,selective:true,auto:true,gain:16,half:5,adapt:true,comm:'on',shuffle:false,...options[i]};
+ let x=trial(c);results.push([presets[i],...Object.values(c),...x]);x.forEach((v,j)=>sums[i][j]+=v)
+ }
+ report(sums.map(r=>r.map(v=>v/(k+1))),'Semi '+from+'–'+(from+k)+' · '+(k+1)+'/'+n);
+ await new Promise(resolve=>setTimeout(resolve,0))
+ }
+ busy=false;$('batch').textContent='Esegui confronto';$('savebatch').disabled=false
+}
+$('savebatch').onclick=()=>save('confronto','motore,seme,attesa,capacita,costo,finite,stagioni,casuale,fatica,riposo,energia,stress,selettiva,inversione,peso,dimezzamento,adattiva,segnale,peso_casuale,crisi,energia_media,bilancio_nominale,danni,mae,contese,costi,perle,letture,errore_codifica,A_zero,A_base,A_alta,B_zero,B_base,B_alta,passi_vuoto,attese,crisi_primavera,crisi_estate,crisi_autunno,crisi_inverno'.split(','),results);
+for(let v of [.1,.5,1,4,16,0]){
+ let b=document.createElement('button');b.textContent=v?v+'×':'MAX';if(v===1)b.className='on';
+ b.onclick=()=>{for(let x of $('rates').children)x.className='';b.className='on';rate=v;run=true;acc=0;draw()};$('rates').append(b)
+}
+function drawFuture(i){
+ const a=w.agents[i],f=a.future,data=f.list.slice(-40),n=Math.floor(w.t/900);
+ $('fAgent').textContent='AB'[i]+' · '+labels[modes.indexOf(cfg.policy)];
+ $('five').disabled=n>=100;
+ $('fNow').innerHTML='Riserva <b>'+f.bank.toFixed(1)+' / '+cfg.capacity+'</b> · Obiettivo <b>'+f.target.toFixed(1)+'</b><br><span class="dim">'+(n<20?'Primo anno · raccolta delle esperienze':'Anno '+(1+Math.floor(n/20))+' · ciclo '+(n%20+1))+' · '+(cfg.shift?'cambio dopo 3 anni':'clima regolare')+'</span>';
+ function graph(id,indices,max,col){
+ let c=$(id),q=c.getContext('2d'),h=c.height;
+ q.clearRect(0,0,900,h);q.font='20px monospace';q.fillStyle='#9ac0c0';q.fillText(id==='rain'?'100%':max,3,22);q.fillText('0',3,h-6);
+ let pos=l=>64+828*l/Math.max(19,data.length-1);
+ data.forEach((r,l)=>{if((r[0]-1)%5===0){q.fillStyle=r[0]%20===1?'#739698':'#23464b';q.fillRect(pos(l),0,2,h)}});
+ indices.forEach((key,b)=>{q.beginPath();q.strokeStyle=b?col:'#76eec8';q.lineWidth=4;
+ let pt=null;data.forEach((r,l)=>{if(r[key]==='')return;pt=[pos(l),h-7-(h-14)*r[key]/max];q.lineTo(...pt)});q.stroke();
+ if(pt){q.fillStyle=q.strokeStyle;q.beginPath();q.arc(...pt,5,0,7);q.fill()}})
+ }
+ graph('reserve',[8,7],cfg.capacity,'#ffc474');graph('rain',[3,4],1,'#91aeff');
+ $('timeframe').textContent=n?'Cicli '+data[0][0]+'–'+n+' · linee verticali ogni 5 cicli':'Avanza di un ciclo per registrare il primo campione.';
+ $('look').innerHTML=f.pred.length?'<div class="row"><b>Prossimi '+cfg.horizon+' cicli</b><span>Saldo '+sign(f.pred.reduce((s,r)=>s+r[1],0))+'</span></div><div style="display:flex;gap:3px;height:68px;background:linear-gradient(transparent 49%,#70959b 50%,transparent 51%)">'+f.pred.map(([rain,v],k)=>'<div title="Ciclo +'+(k+1)+' · '+sign(v)+'" style="flex:1;background:'+(v<0?'#ff8dab':'#91aeff')+';height:'+clamp(Math.abs(v)*.52,1,34)+'px;margin-top:'+(v<0?34:34-clamp(v*.52,1,34))+'px"></div>').join('')+'</div>':'';
+}
+$('year').onclick=()=>{for(let k=0;k<18000;k++)tick();stop()};
+$('five').onclick=()=>{while(w.t<90000)tick();stop()};
+$('exportF').onclick=()=>save('memoria-'+cfg.seed+'-'+w.t,'ciclo,agente,blocco_calendario,rigenerazione,previsione_1,saldo,previsione_saldo_1,obiettivo,riserva,depositi,prelievi,perdite,crisi,energia,media_storica,crisi_cumulate'.split(','),w.agents.flatMap(a=>a.future.list),cfg);
+function tables(means,title){
+ $('ftables').innerHTML='<div class="tag">'+title+'</div>'+means.map((rows,i)=>'<h3>'+(i?'Cambio dal quarto anno':'Clima regolare')+'</h3><div class="tab"><table><tr><th>Strategia</th><th>Crisi</th><th>Perdite</th><th>Riserva</th><th>Errore</th></tr>'+rows.map((r,l)=>'<tr><td>'+labels[l]+'</td><td>'+r[0].toFixed(2)+'</td><td>'+r[2].toFixed(1)+'</td><td>'+r[6].toFixed(1)+'</td><td>'+r[3].toFixed(1)+'</td></tr>').join('')+'</table></div><p class="dim">Crisi con previsione negli anni 2, 3, 4 e 5 · '+rows[4].slice(8,12).map(v=>v.toFixed(2)).join(' / ')+'</p>').join('')
+}
+tables([[[2.83875, 0.0, 0.0, 4.3511405526536295, 11.446326658553392, 24.921825841207404, 0.0, 0.0, 3.31, 2.745, 2.71, 2.59, 0.0, 0.0], [1.53625, 30.344782266092537, 66.71208544594487, 4.3511405526536295, 11.446326658553392, 24.988756612778637, 37.803847395369715, 40.0, 1.985, 1.55, 1.355, 1.255, 40.0, 40.0], [0.57, 76.45849115431261, 161.90523633834388, 4.3511405526536295, 11.446326658553392, 24.736172723310805, 92.4162544691101, 100.0, 1.025, 0.635, 0.34, 0.28, 100.0, 100.0], [1.25125, 51.3246996732016, 108.64224137577638, 10.327558401263673, 11.446326658553392, 31.785621684935055, 51.7921027847124, 35.15328938964354, 1.73, 1.295, 1.005, 0.975, 5.5071486687798314, 54.4780956304975], [1.12125, 30.03912258050336, 71.37027689647812, 4.3511405526536295, 11.446326658553392, 24.81835346794466, 72.17491795342136, 34.90108695504592, 1.665, 1.035, 0.84, 0.945, 51.21738373485441, 5.730036320849685]], [[2.89, 0.0, 0.0, 5.8956118353286, 11.469719369513761, 26.469972877059657, 0.0, 0.0, 3.31, 2.745, 3.09, 2.415, 0.0, 0.0], [1.61, 29.866497956141405, 67.302981022424, 5.8956118353286, 11.469719369513761, 26.407655105810573, 37.937452338106816, 40.0, 1.985, 1.55, 1.755, 1.15, 40.0, 40.0], [0.73875, 73.85451177363585, 160.47313040334518, 5.8956118353286, 11.469719369513761, 26.120460639821232, 92.5381135851952, 100.0, 1.025, 0.635, 0.935, 0.36, 100.0, 100.0], [1.35625, 40.81938466825077, 91.38793809407615, 7.9409208823038036, 11.469719369513761, 28.724879049593223, 37.818732543193484, 35.259308286136516, 1.73, 1.295, 1.235, 1.165, 7.743870372945777, 47.55295805186285], [1.44875, 33.18946468992799, 75.9000063053086, 5.8956118353286, 11.469719369513761, 26.43897078361109, 61.812349810483695, 32.06157185138972, 1.665, 1.035, 2.32, 0.775, 44.151964520251056, 6.507745090063749]]],'Verifica inclusa · semi 1001–1200');
+let fdata=[],calculating=false;
+$('frun').onclick=async()=>{
+ if(calculating){calculating=false;return}
+ stop();let start=number('fseed'),n=number('fn');calculating=true;fdata=[];$('frun').textContent='Ferma';$('fsave').disabled=true;
+ let sums=[0,1].map(()=>modes.map(()=>Array(14).fill(0)));
+ for(let k=0;k<n&&calculating;k++){
+ for(let j=0;j<2;j++)for(let m=0;m<5;m++){
+ let r=futureTest(start+k,modes[m],!!j);fdata.push([start+k,j,modes[m],...r]);
+ r.forEach((x,l)=>sums[j][m][l]+=x);
+ }
+ tables(sums.map(x=>x.map(r=>r.map(y=>y/(k+1)))),'Semi '+start+'–'+(start+k)+' · '+(k+1)+'/'+n);
+ await new Promise(resolve=>setTimeout(resolve,1))
+ }
+ calculating=false;$('frun').textContent='Ripeti confronto';$('fsave').disabled=false
+}
+$('fsave').onclick=()=>save('confronto-futuro','seme,cambio,strategia,crisi_annue,riserva_media,perdite_annue,mae_pp,mae_media_pp,mae_saldo,scorta_fine_blocco3,target_medio,crisi2,crisi3,crisi4,crisi5,target_blocco3,target_blocco1'.split(','),fdata)
+;
+const models6=['table','mlp','semi','hybrid'],titles6=['05 · Tabella','06 · Standard','06 · Due tratti','06 · Ibrido'],key6='engram06-save-1';
+function visual6(a,j){
+ let b=a.brain,view={h:[]},l=senses[j][3];
+ $('nwhich').textContent='AB'[a.i]+' · '+names[Math.floor(j/3)]+' · '+light[j%3];
+ $('netname').textContent=titles6[models6.indexOf(cfg.brain)];
+ if(b)forward(b,senses[j],view);
+ $('hidden6').innerHTML=view.h.map((x,k)=>'<span title="H'+(k+1)+' · '+x.toFixed(3)+'" style="flex:1;background:'+(x<0?'#ff8daa':'#79e5c4')+';height:'+Math.max(1,28*Math.abs(x))+'px;margin-top:'+(29-28*Math.max(0,x))+'px"></span>').join('');
+ $('values6').textContent=b?(b.factor?'U '+sign(view.u)+' · V '+sign(view.v)+' × '+l+(cfg.brain==='hybrid'?' · locale '+sign(a.w[j]):''):'Strato nascosto continuo')+' → '+sign(w.inspect(a,j)[0])+' · '+b.updates+' aggiornamenti':'Tabella locale senza strato nascosto';
+}
+const status6=txt=>$('status6').textContent=txt;
+function pack6(){
+ stop();
+ return JSON.stringify({format:'engram06.1',cfg,state:w.snapshot(),traces:history03,cycles})
+}
+function read6(txt){
+ let packet=JSON.parse(txt,(k,v)=>{
+ if(['__proto__','prototype','constructor'].includes(k)||typeof v==='string'&&/[<>]/.test(v)||typeof v==='number'&&!Number.isFinite(v))throw Error();
+ return v});
+ let {cfg:c,state:s,traces:r,cycles:y}=packet;
+ if(packet.format!=='engram06.1'||!models6.includes(c.brain)||!modes.includes(c.policy)||!Array.isArray(r)||!Array.isArray(y)||s.agents.length!==2||!Number.isSafeInteger(s.t)||s.t<0||s.stock.length!==8||s.day!==Math.floor(s.t/900)||c.cap<1||c.cap>8||!Number.isInteger(c.cap)||c.horizon<1||c.horizon>20)throw Error();
+ for(let a of s.agents)if(a.w.length!==16||(c.brain!=='table'&&a.brain.w.length!==72)||a.target>=8||a.target< -1)throw Error();
+ let test=engine(c,true,s);
+ if(!Number.isFinite(test.error()))throw Error();
+ let old=[cfg,w,history03,cycles];
+ try{
+ cfg=c;w=test;history03=r;cycles=y;stop();
+ for(let k in cfg){let e=$(({energy:'survive',brain:'model6',selective:'plastic'})[k]||k);if(e){if(e.type==='checkbox')e.checked=cfg[k];else e.value=cfg[k]}}
+ status6('Ripresa verificata al passo '+s.t+'. Premi Avvia per continuare.')
+ }catch(err){[cfg,w,history03,cycles]=old;draw();throw err}
+}
+$('keep').onclick=()=>{try{localStorage.setItem(key6,pack6());status6('Salvato qui al passo '+w.t+'. Per cambiare dispositivo esporta il JSON.')}catch{status6('Spazio locale non disponibile. Esporta JSON.')}};
+$('load6').onclick=()=>{try{read6(localStorage.getItem(key6))}catch{status6('Nessuna sessione locale valida. Puoi importare il JSON.')}};
+$('download6').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack6()],{type:'application/json'}));a.download='Engram07-'+cfg.seed+'-'+w.t+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+$('open6').onclick=()=>$('file6').click();
+$('file6').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>80000000)throw Error();read6(await f.text())}catch{status6('File non valido o incompatibile.')}e.target.value=''};
+$('start6').onclick=()=>{run=false;reset(settings())};
+try{status6(localStorage.getItem(key6)?'Salvataggio disponibile. Premi Riprendi.':'Prima di chiudere, salva o esporta il JSON.')}catch{status6('Per conservare la sessione esporta il JSON.')}
+function speed06(n=200000){
+ let nets=['mlp','semi'].map(type=>cortex(42,type)),sum=0;
+ function time(i){
+ let start=performance.now();for(let j=0;j<n;j++)sum+=forward(nets[i],senses[j%12]);
+ return (performance.now()-start)*1e6/n
+ }
+ let times=[[],[]];for(let z=0;z<12;z++)for(let i of [z%2,1-z%2]){
+ let dt=time(i);if(z>=3)times[i].push(dt)}
+ return [...times.map(x=>x.sort((a,b)=>a-b)[4]),sum]
+}
+function report6(d,txt){
+ $('results6').innerHTML='<p class="tag">'+txt+'</p><h3>Errore sui casi mai visti</h3><div class="tab"><table><tr><th>Predittore</th><th>Lineare</th><th>A U</th></tr>'+d.probes.map((r,i)=>'<tr><td>'+titles6[i]+'</td><td>'+r[0].toFixed(2)+'</td><td>'+r[3].toFixed(2)+'</td></tr>').join('')+'</table></div><h3>Vivario · 20 cicli</h3><div class="tab"><table><tr><th>Motore</th><th>Prima</th><th>Dopo</th><th>Crisi</th></tr>'+d.results.map((r,i)=>'<tr><td>'+titles6[i]+'</td><td>'+r[0].toFixed(2)+'</td><td>'+r[1].toFixed(2)+'</td><td>'+r[2].toFixed(3)+'</td></tr>').join('')+'</table></div>'
+}
+report6({"results": [[2.71035720149487, 3.25400744119858, 2.95, 82.605, 2.7952387188269485], [5.762320718646031, 5.342103385868324, 7.38, 105.105, 5.146064632498146], [5.019979347360451, 5.4497514315624995, 5.825, 97.72, 4.746883702440505], [2.769750701131748, 3.723683784526951, 2.715, 80.6, 3.0584282210320892]], "probes": [[9.48, 0.0, 9.92, 11.0, 0.0, 16.0], [5.653886660039621, 2.102426325232292, 9.455295356804054, 12.17502089870928, 2.153767456373235, 34.434146130822015], [1.0615982808809452, 0.36237416372698583, 1.7940726149301827, 13.123137026444608, 0.3542181341597107, 50.0440187675161]]},'Risultati inclusi · semi 2001–2200');
+let busy6=false,data6=[];
+$('run6').onclick=async()=>{
+ if(busy6){busy6=false;return}
+ stop();busy6=true;data6=[];$('run6').textContent='Ferma';$('data6').disabled=true;
+ let sums={results:models6.map(()=>Array(5).fill(0)),probes:models6.slice(0,3).map(()=>Array(6).fill(0))};
+ for(let k=1;k<=200&&busy6;k++){
+ let seed=2000+k;
+ models6.forEach((m,i)=>{
+ let r=life(seed,m),p=i===3?Array(6).fill(''):[...sensorTest(seed,m),...sensorTest(seed,m,true)];
+ r.forEach((x,l)=>sums.results[i][l]+=x);if(i<3)p.forEach((x,l)=>sums.probes[i][l]+=x);
+ data6.push([seed,m,...r,...p])
+ });
+ let mean=arr=>arr.map(r=>r.map(v=>v/k));
+ if(k%2===0||k===1){report6({results:mean(sums.results),probes:mean(sums.probes)},k+' / 200 semi');await new Promise(r=>setTimeout(r,5))}
+ }
+ busy6=false;$('run6').textContent='Ripeti 200 semi';$('data6').disabled=false
+}
+$('data6').onclick=()=>save('prove','seme,motore,mae_prima,mae_dopo,crisi,danni,mae_finale,lineare_test,lineare_train,lineare_viola,u_test,u_train,u_viola'.split(','),data6);
+$('speed6').onclick=()=>{stop();$('bench6').textContent='Misura in corso…';setTimeout(()=>{
+ let [a,b]=speed06(30000);$('bench6').textContent='Mediana sul dispositivo · standard '+a.toFixed(0)+' ns, due tratti '+b.toFixed(0)+' ns per previsione. Solo calcolo neurale, 9 blocchi da 30.000 dopo il riscaldamento. Non misura la velocità del linguaggio.'
+},50)}
+;
+function retain6(seed,type,rehearse){
+ let b=cortex(seed,type),rr=rng(seed^338348),ids=Array.from({length:12},(_,i)=>i);
+ const goal=i=>i<3?16*(1-i):i<6?10:i<9?-12:6;
+ const fit=(i,v)=>update(b,senses[i],v-forward(b,senses[i]),.028);
+ const test=(start,end,rev)=>ids.slice(start,end).reduce((s,j)=>s+Math.abs(forward(b,senses[j])-goal(j)*(rev?-1:1)),0)/(end-start);
+ for(let e=0;e<100;e++){
+ for(let j=11;j>0;j--){let q=Math.floor(rr()*(j+1));[ids[j],ids[q]]=[ids[q],ids[j]]}
+ for(let i of ids)fit(i,goal(i))
+ }
+ ids.sort((a,b)=>a-b);
+ let before=test(3,12,false);
+ for(let k=0;k<120;k++){
+ let j=Math.floor(rr()*3),memory=3+Math.floor(rr()*9);fit(j,-goal(j));
+ if(rehearse)fit(memory,goal(memory));else fit(j,-goal(j))
+ }
+ return [before,test(3,12,false),test(0,3,true)]
+}
+
+function showF(rows){
+ $('oblio').innerHTML='<table><tr><th>Errore</th><th>Prima, 9 casi</th><th>Dopo, 9 casi</th><th>Nuova viola</th></tr>'+rows.map((r,i)=>'<tr><td>'+(i?'Ripasso':'Ripetizione')+'</td>'+r.map(v=>'<td>'+v.toFixed(3)+'</td>').join('')+'</tr>').join('')+'</table>'
+}
+showF([[.03317,9.56586,.00015145],[.03317,3.46267,2.19062]]);
+$('repeatF').onclick=async()=>{
+ stop();$('repeatF').disabled=true;let sums=[[0,0,0],[0,0,0]];
+ for(let i=2001;i<=2200;i++){
+ for(let j=0;j<2;j++)retain6(i,'semi',j).forEach((v,k)=>sums[j][k]+=v/200);
+ if(i%10===0)await new Promise(r=>setTimeout(r,1))
+ }
+ showF(sums);$('repeatF').disabled=false
+}
+let last=performance.now(),render=0;
+function frame(now){
+ let dt=Math.min(100,now-last);last=now;
+ if(run&&!document.hidden){
+ let old=w.t;
+ if(rate===0){let end=performance.now()+9;do{for(let j=0;j<64;j++)tick()}while(performance.now()<end)}
+ else{acc+=dt*.03*rate;while(acc>=1){tick();acc--}}
+ frames+=w.t-old;clock+=dt;
+ if(clock>500){measured=frames*1000/clock;frames=clock=0}
+ if(now-render>32){draw();render=now}
+ }
+ requestAnimationFrame(frame)
+}
+run=false;reset(settings());requestAnimationFrame(frame);
+function lex7(seed,variant='add',steps=360){
+ let state=seed>>>0;
+ function rand(){state=(state+0x6D2B79F5)|0;let z=state;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return ((z^z>>>14)>>>0)/4294967296}
+ const list=(n,f)=>Array.from({length:n},(_,i)=>f(i)),arg=v=>v.indexOf(Math.max(...v)),blank=n=>new Float64Array(n);
+ const perm=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ let diag=perm([0,1,2,3]),keys=perm(list(8,i=>i)),sign=list(8,()=>rand()<.5?1:-1);
+ function H(i,j){let p=i&j;return (p^(p>>1)^(p>>2))&1?-1:1}
+ const cases=list(16,k=>{let u=k>>2,v=k%4;return {u,v,test:diag[u]===v,x:list(8,i=>sign[i]*(H(keys[u],i)+H(keys[4+v],i))/Math.sqrt(8))}});
+ if(variant==="scramble"){let ix=list(16,i=>i); for(let j=15;j>0;j--){let q=Math.floor(rand()*(j+1));[ix[q],ix[j]]=[ix[j],ix[q]]}let raw=cases.map(c=>c.x);cases.forEach((c,j)=>c.x=raw[ix[j]])}
+ let A=Float64Array.from(list(64,()=>rand()-.5)),B=Float64Array.from(list(variant==='whole'?128:64,()=>rand()-.5)),dA=blank(64),dB=blank(B.length);
+ let P=list(16,()=>blank(8)),R=list(16,()=>blank(8)),g=blank(8);
+ function norm(p,b){let sum=0,m=Math.max(p[b],p[b+1],p[b+2],p[b+3]);for(let i=b;i<b+4;i++)sum+=p[i]=Math.exp(p[i]-m);for(let i=b;i<b+4;i++)p[i]/=sum}
+ let whole=variant==='whole',locked=variant==='frozen',curve=[];
+ for(let epoch=0;epoch<=steps;epoch++){
+  dA.fill(0);dB.fill(0);
+  for(let m=0;m<16;m++){
+   let r=R[m],l=(m>>2)*8,h=32+(m%4)*8;
+   for(let i=0;i<8;i++)r[i]=whole?B[m*8+i]:B[l+i]+B[h+i];
+   norm(r,0);norm(r,4)
+  }
+  let score=0;
+  for(let k=0;k<16;k++){
+   let {x,u,v,test}=cases[k],p=P[k];p.fill(0);
+   for(let i=0;i<8;i++)for(let j=0;j<8;j++)p[i]+=A[i*8+j]*x[j];
+   norm(p,0);norm(p,4);if(test)continue;
+   g.fill(0);let mean=0;
+   for(let m=0;m<16;m++){
+    let f=m>>2,s=4+m%4,r=R[m],pr=p[f]*p[s],value=(r[u]+r[4+v])*.5;
+    mean+=pr*value;g[f]+=p[s]*value;g[s]+=p[f]*value;
+    for(let i=0;i<8;i++){
+     let target=i<4?u:v+4,grad=.5*pr*r[target]*((i===target?1:0)-r[i]);
+     if(whole)dB[m*8+i]+=grad;else{dB[f*8+i]+=grad;dB[s*8+i]+=grad}
+    }
+   }
+   score+=mean;
+   if(!locked)for(let i=0;i<8;i++){let z=p[i]*(g[i]-mean);for(let j=0;j<8;j++)dA[8*i+j]+=z*x[j]}
+  }
+  if(epoch%20===0)curve.push(score/12);
+  if(epoch===steps)break;
+  for(let i=0;i<A.length;i++)A[i]+=2*dA[i];
+  for(let i=0;i<B.length;i++)B[i]+=2*dB[i];
+ }
+ let decode=R.map(r=>[arg(r.slice(0,4)),arg(r.slice(4))]),code=P.map(p=>4*arg(p.slice(0,4))+arg(p.slice(4)));
+ return {cases,decode,code,curve,internal:P.map(v=>Array.from(v))}
+}
+function eval7(a,b){
+ let {cases,code,decode}=a;
+ let train=0,test=0,silent=0,shuffle=0,cross=0;
+ for(let k=0;k<16;k++){
+ let {u,v,test:out}=cases[k],match=([x,y])=>+(x===u)+ +(y===v);
+ if(!out){train+=match(decode[code[k]]);continue}
+ test+=match(decode[code[k]]);silent+=match(decode[0]);cross+=match(b.decode[code[k]]);
+ for(let j=0;j<16;j++)if(cases[j].test)shuffle+=match(decode[code[j]])/4
+ }
+ // Select the allocation of positions using training items only.
+ function combine(flip,held){
+ let ok=0,n=0;
+ for(let k=0;k<16;k++){
+ let {u,v,test}=cases[k];if(test!==held)continue;
+ for(let i=0;i<16;i++)if(!cases[i].test&&cases[i].u===u&&i!==k)
+ for(let j=0;j<16;j++)if(!cases[j].test&&cases[j].v===v&&j!==k){
+ let m=flip?(code[j]&12)+(code[i]&3):(code[i]&12)+(code[j]&3);
+ let [x,y]=decode[m];ok+=+(x===u&&y===v);n++
+ }
+ }
+ return ok/n
+ }
+ let flip=combine(true,false)>combine(false,false);
+ function dict(pos,trait){let d=Array(4).fill(-1);for(let k=0;k<16;k++){
+ let x=cases[k][trait],y=pos?code[k]%4:code[k]>>2;
+ if(d[x]!==-1&&d[x]!==y)return false;d[x]=y
+ }return new Set(d).size===4}
+ let regular=(dict(0,'u')&&dict(1,'v'))||(dict(1,'u')&&dict(0,'v'));
+ return [train/24,test/8,silent/8,shuffle/8,cross/8,combine(flip,true),+regular,new Set(code).size]
+}
+function probe7(a){
+ let hit=0;
+ for(let k=0;k<16;k++)if(a.cases[k].test)for(let dim of ['u','v']){
+ let dist=[];
+ for(let val=0;val<4;val++){
+ let center=Array(8).fill(0);
+ for(let i=0;i<16;i++)if(!a.cases[i].test&&a.cases[i][dim]===val)for(let j=0;j<8;j++)center[j]+=a.internal[i][j]/3;
+ dist.push(center.reduce((s,n,j)=>s+(n-a.internal[k][j])**2,0))
+ }
+ hit+=+(dist.indexOf(Math.min(...dist))===a.cases[k][dim])
+ }
+ return hit/8
+}
+const variants7=['add','whole','frozen','scramble','whole'],vnames7=['Due posizioni','Blocco unico','A congelato','Stimoli rimescolati','Blocco · 4×'];
+function scores7(group,i,seed,v){
+ let a=group[i],out=eval7(a,group[(i+1)%group.length]);
+ return [...out,probe7(lex7(seed,v,0)),probe7(a),+(out[6]===1&&out[1]===1&&out[0]===1),+(out[1]===1)]
+}
+const glyph7=['●','▲','■','◆'],pct7=x=>(100*x).toFixed(1)+'%',fields7=['train','test','costante','scambio','ricevente_estraneo','ricomposizione','regolare','messaggi_distinti','sonda_prima','sonda_dopo','regolare_e_perfetto','perfetto_test'];
+const packed7='GAQCAgMAAAwHBAAAGAgCAgMkARADCAEBGAYCAgIVAA8FBgAAGAYCAgMVAA8FBgAAGAgCAgEkARAGCAEBGAgCAgAkARAECAEBFgUCAgIMAAwGBgAAGAYCAgIVAA8GBgAAGAgCAgEkARAHCAEBFgQCAgIGAAsFBAAAFgYCAgISAAwEBgAAFwMCAgIDAAsFBAAAGAgCAgQkARAECAEBFgYCAgQSAAwFBgAAFwYCAgUMAA0HBgAAGAQCAgEAAAwEBQAAFwUCAgQGAAwHBAAAFwUCAgMGAAwFBgAAFgUCAgAJAAsEBQAAGAgCAgIkARAFCAEBGAQCAgAAAAwFBAAAGAgCAgIkARAHCAEBGAUCAgAPAA8EBwAAFgYCAgMSAAwFBgAAGAYCAgEVAA8GBgAAGAgCAgIkARAGCAEBGAgCAgEkARAHCAEBGAUCAgMGAA0FBQAAGAgCAgMkARAGCAEBFgQCAgMCAAsEAwAAGAgCAgAkARAFCAEBGAQCAgMAAAwFBQAAGAgCAgQkARAECAEBGAgCAgQkARAECAEBFgYCAgISAAwFBgAAFQUCAgIGAAoEBQAAGAQCAgIAAA0GBAAAGAgCAgYkARAFCAEBFgYCAgQSAAwGBgAAGAgCAgEkARAFCAEBGAYCAgEVAA8GBgAAGAQCAgEAAAwFBAAAFwYCAgIPAA0EBgAAGAgCAgMkARAFCAEBGAQCAgAAAA0GBQAAFgYCAgMSAAwFBgAAFwUCAgIBAAwDBAAAGAYCAgEVAA8EBgAAGAQCAgUGAAwFBAAAGAgCAgEkARAGCAEBFgYCAgESAAwGBgAAGAgCAgIkARAGCAEBGAgCAgIkARAFCAEBGAgCAgEkARAECAEBGAQCAgEEAA0FAwAAFgYCAgESAAwEBgAAFgYCAgESAAwHBgAAGAgCAgIkARAFCAEBGAMCAgIEAA0FBQAAGAgCAgYkARAFCAEBFwgCAgIeAA8FBwABFgYCAgMLAAwEBQAAGAUCAgMEAA0GBAAAFwUCAgMGAAwGBQAAFgQCAgIAAAoHBAAAGAYCAgAVAA8EBgAAGAgCAgAkARAECAEBGAQCAgIAAAwGBAAAFgUCAgAPAAwGBAAAFgQCAgMAAAoGBAAAFgQCAgEAAAoFBQAAGAgCAgAkARAECAEBGAgCAgIkARAGCAEBGAYCAgEVAA8FBgAAGAgCAgQkARAFCAEBFwYCAgMMAA0GBgAAGAYCAgIVAA8IBgAAGAgCAgYkARADCAEBGAgCAgMkARAFCAEBFgYCAgESAAwGBgAAGAgCAgQkARAFCAEBGAgCAggkARAHCAEBGAgCAgQkARAECAEBFgYCAgASAAwFBgAAGAgCAgMkARAFCAEBGAgCAgAkARADCAEBFgUCAgEPAAwHBgAAGAgCAgIkARAFCAEBGAgCAgIkARAFCAEBGAQCAgAAAAwEBAAAGAQCAgEAAAwFBAAAGAgCAgEkARAECAEBGAQCAgIAAAwFBAAAGAgCAgIkARAFCAEBGAgCAgUkARAGCAEBGAQCAgMAAAwDBAAAFgYCAgISAAwEBgAAGAgCAgAkARAGCAEBFgQCAgIAAAoGBAAAGAQCAgMAAAwGBAAAFgYCAgAPAAwEBgAAFAQCAgEAAAgEBAAAFgYCAgASAAwEBgAAFgYCAgISAAwHBgAAGAgCAgMkARAHCAEBFQQCAgIAAAkDBAAAGAYCAgQVAA8FBgAAGAgCAgIkARAGCAEBFwUCAgIGAAwGBQAAFwUCAgEGAAwEBQAAGAYCAgIVAA8FBgAAGAgCAgAkARAHCAEBFAQCAgIJAAkEBAAAGAYCAgIVAA8FBgAAGAQCAgMAAAwDBAAAFwUCAgIGAAwDBQAAFgQCAgEGAAsEBQAAFwQCAgEAAAwDBAAAGAQCAgEAAAwGBAAAGAgCAgIkARAGCAEBFgUCAgQGAAsGBQAAFgYCAgESAAwFBgAAGAgCAgEkARAGCAEBGAQCAgQCAAwEBAAAFwYCAgIMAA0HBgAAGAQCAgQAAA0EBQAAGAgCAgQkARAECAEBGAQCAgIAAA0GBQAAGAgCAgEkARADCAEBFwUCAgEMAA0GBAAAFgYCAgESAAwGBgAAFwQCAgIGAA0FBgAAFwQCAgEAAAsGBAAAFwUCAgIEAA0DBgAAFQQCAgIAAAkFBAAAFwYCAgMMAA0GBQAAFwUCAgIGAAwFBAAAFgQCAgEJAAsEBAAAFwUCAgEJAA0EBgAAGAgCAgQkARAHCAEBFQQCAgMAAAoGAwAAGAQCAgMCAA0FBAAAFwQCAgIEAAwFAwAAGAgCAgQkARAHCAEBGAgCAgAkARAFCAEBFwQCAgAAAAsEBAAAFgYCAgAIAAwEBgAAFgYCAgESAAwEBgAAGAgCAgAkARAFCAEBGAgCAgEkARAECAEBGAgCAgEkARAGCAEBGAgCAgMkARAHCAEBGAgCAgMkARAFCAEBFgYCAgASAAwGBgAAGAgCAgUkARAGCAEBGAgCAgEkARAICAEBGAgCAgUkARAECAEBFwQCAgEGAAsIBAAAGAQCAgEAAAwGBAAAFwQCAgEEAAsFBAAAFgQCAgIGAAsFBAAAFwYCAgMJAA0EBQAAFgYCAgASAAwFBgAAGAQCAgIAAAwDBAAAGAgCAgAkARADCAEBGAQCAgEAAAwEBAAAFgYCAgAIAAwHBQAAGAgCAgMkARAECAEBGAQCAgMAAA0EAwAAGAcCAgIbARAHCAAAFgYCAgESAAwIBgAAFgUCAgIGAAsFBAAAGAgCAgUkARAGCAEBGAYCAgUMAA4EBgAAGAYCAgMVAA8HBwAAGAgCAgIkARAECAEBGAUCAgMEAA0GAwAAGAgCAgIkARAFCAEBGAQCAgEAAAwCBAAAFwQCAgEGAAsFBAAAFgYCAgMSAAwEBgAAGAQCAgIEAAwFBAAAFgQCAgMAAAoEAwAAGAgCAgIkARAHCAEBGAgCAgEkARAECAEBGAgCAgIkARAECAEBGAgCAgIkARAGCAEBGAgCAgIkARAGCAEBGAQCAgEAAAwHBAAAGAgCAgEkARAFCAEBGAgCAgEkARAHCAEBGAQCAgICAAwFBQAAGAgCAgAkARAFCAEBGAgCAgEkARAGCAEBGAgCAgEkARAFCAEBFgUCAgIPAAwFBAAAGAgCAgMkARAGCAEBGAQCAgEAAAwHBQAAFQQCAgIAAAkGBAAAGAQCAgMEAA0HAwAAGAgCAgEkARAGCAEBFgYCAgISAAwDBgAAGAUCAgQPAA8HBQAAFwMCAgMAAAsDAwAAFgYCAgESAAwEBgAAGAQCAgIEAAwFBgAAGAgCAgMkARADCAEBFgYCAgISAAwFBgAAGAgCAgEkARAGCAEBGAYCAgEVAA8EBgAAGAgCAgAkARAECAEBGAcCAgUVAA8GBwAAGAgCAgMkARAFCAEBFwQCAgUPAAwGBAAAFwUCAgQGAAwGBQAAFgUCAgIGAAsEBQAAFQYCAgMMAAsEBQAAFgYCAgASAAwFBgAAGAYCAgMVAA8EBgAAGAgCAgEkARAFCAEBFwUCAgEGAAwFBQAAGAQCAgAAAAwCBAAAGAcCAgQbARAFCAAAGAQCAgIAAAwEBAAAGAgCAgIkARAFCAEBGAYCAgEVAA8FBgAAGAQCAgIAAAwEBAAAGAgCAgMkARAFCAEBGAQCAgEEAAwDBAAAFwQCAgMEAAwEBAAAFwcCAgAVAA4GBwAAGAYCAgQVAA8GBgAAGAgCAgEkARAFCAEBGAgCAgAkARAHCAEBGAYCAgMVAA8DBwAAGAgCAgIkARAFCAEBGAQCAgEEAA0GBAAAGAgCAgEkARAGCAEBFwUCAgIGAAwEBQAAGAcCAgEbARAFCAAAFgYCAgMSAAwFBgAAFwQCAgIAAAsEBAAAFgYCAgQPAAwHBgAAGAQCAgEAAA0FBAAAFgYCAgMSAAwFBgAAFgYCAgMSAAwFBgAAGAgCAgMkARAHCAEBFwMCAgQAAAsFBAAAFgYCAgISAAwCBgAAGAQCAgQAAA0EBAAAFwUCAgUAAAwFBAAAFgYCAgISAAwDBgAAFwYCAgMJAA0FBQAAFwUCAgIBAAwGBQAAGAgCAgEkARAECAEBGAgCAgIkARADCAEBFgYCAgQSAAwGBgAAGAYCAgUVAA8EBgAAGAgCAgEkARAGCAEBGAgCAgMkARAECAEBGAYCAgMVAA8FBgAAFwQCAgQAAAsEBQAAFwUCAgAGAAwFBAAAFgUCAgIGAAsGBAAAGAQCAgIEAAwHBgAAGAgCAgMkARAGCAEBFgYCAgISAAwEBgAAGAgCAgEkARAFCAEBFwQCAgEAAAsFBAAAGAgCAgYkARAECAEBFgYCAgMSAAwDBgAAGAUCAgEVAA4FBQAAGAgCAgUkARAHCAEBGAQCAgIEAA0FBgAAGAgCAgQkARAECAEBFgYCAgMPAAwFBgAAFgQCAgEAAAoFBAAAGAgCAgEkARADCAEBFwYCAgIPAA0EBgAAGAgCAgIkARAECAEBGAQCAgIEAA0FBAAAFgQCAgIMAAoGBAAAFgQCAgIJAAsGBAAAGAQCAgIEAA0FAwAAFwUCAgMGAAwEBAAAFgUCAgMGAAsCBQAAGAQCAgIEAA0HAwAAGAgCAgIkARAFCAEBGAUCAgEEAA0HBAAAGAQCAgANAA4EBQAAFgYCAgASAAwGBgAAGAQCAgIEAAwFAwAAGAYCAgAVAA8FBgAAGAgCAgIkARAECAEBGAQCAgIAAAwIBAAAGAYCAgIVAA8DBgAAFwgCAgEeAA8HCAABGAgCAgMkARAHCAEBGAgCAgAkARAFCAEBGAQCAgACAAwHBAAAFgUCAgMGAAwHBgAAFQQCAgIAAAoDBQAAGAACAgEAARAFCAAAFgUCAgEGAAsFBQAAFgMCAgIAAA0GBwAAFgMCAgEAAAoEBAAAFAICAgEAAAkGAwAAFQMCAgAAAAoGAwAAEwQCAgAAAAgHBAAAFAMCAgIAAAgFAwAAFAMCAgIAAAkEAgAAFgMCAgEAAAwFBQAAFAQCAgIAAAoEBQAAFQQCAgMAAAkFBAAAFQMCAgMAAAkHBAAAFgQCAgMAAAoEBAAAFAQCAgEAAAgHBAAAFgMCAgIAAAoFBAAAFwQCAgUAAA4EBwAAFgUCAgMJAAwFBgAAFAQCAgQAAAkFAwAAFgQCAgIAAAsHBAAAFQQCAgIAAAkEBAAAEwQCAgIAAAgFBQAAFQMCAgIAAAoGBAAAFQICAgIAAAsGBQAAFAQCAgMAAAgHBAAAFQQCAgIAAAoFBAAAFQQCAgMAAAkGBAAAFAMCAgEAAAgEAwAAFQUCAgEEAAsFBAAAFwMCAgIAAA0FBQAAFwMCAgUAAAwEBQAAFwQCAgIAAAwEBAAAFAMCAgEAAAkFAwAAFQQCAgIAAAkEBAAAFgMCAgIAAAwGBAAAGAUCAgUJARAFCAAAFgQCAgAAAAsGAgAAFgUCAgIGAAsFBQAAFgQCAgMAAAoGAwAAFQQCAgEJAAsFBQAAFwQCAgEAAAwEBAAAFQICAgEAAAoFBQAAFQUCAgMJAAoGBQAAFQMCAgIAAAsFBgAAFwMCAgIAAAwDBAAAFwMCAgIAAA0EBQAAFgQCAgQCAAwFBQAAFgMCAgIAAAoGAwAAFAMCAgMAAAkGAwAAFgQCAgIAAAsGBQAAFwUCAgAGAA0FBgAAFAMCAgAAAAgEAwAAFQICAgMEAAoFBAAAFQQCAgICAAsEAwAAFwMCAgEAAA0HBgAAFQQCAgIAAAoFBQAAFgMCAgEAAAsFAgAAFgQCAgEAAAwFBgAAFAMCAgMAAAgFAwAAFwQCAgIAAAsEBAAAFAQCAgAEAAkGBAAAFwQCAgEAAAsGAwAAFQMCAgMAAAsHBAAAFQMCAgEAAAkEAQAAFgQCAgEAAAsEBQAAFQQCAgICAAkGBAAAFgQCAgIAAAsGBAAAFwQCAgIJAA4GBgAAFAMCAgMAAAkFBQAAFgMCAgAAAAwEBQAAFgQCAgIAAAsGBAAAFwUCAgMGAA0FBgAAEwMCAgIAAAcFAwAAFAMCAgIAAAkGBQAAFQMCAgMAAAoIBQAAFAQCAgIAAAgDBAAAFgMCAgEAAAwFBQAAEgQCAgIAAAgGBAAAEQQCAgQAAAYFBAAAFgMCAgQAAAwHBgAAFQQCAgMAAAoEBAAAFwQCAgAAAAwFBQAAFwICAgIAAAwFBAAAFQMCAgAAAAoDAwAAEgQCAgMAAAcHBQAAEwQCAgEAAAgFBAAAFwICAgEAAAsFBAAAGAQCAgEAAAwEBAAAFQQCAgQAAAoFBAAAEwMCAgMAAAgEBQAAGAICAgMAARAFCAAAFQMCAgIAAAoFBAAAFQMCAgQDAAsGBAAAFwMCAgEAAAsDAwAAFQQCAgEAAAkEAwAAGAQCAgMAAAwGBQAAFQMCAgEAAAsGBAAAFgUCAgQGAAwGBgAAFQQCAgEAAAoEBAAAFAMCAgEAAAkEBAAAFwICAgIAAA0EBQAAFAMCAgAAAAgHAwAAGAQCAgIAAAwHBgAAFgQCAgEAAAoDAwAAFgQCAgIAAAoFAgAAFQICAgMAAAwGBQAAFAMCAgEAAAoGBAAAFQICAgEAAAkEAwAAFgQCAgEAAAwFBgAAFAMCAgQGAAkHAwAAFwMCAgIAAAsEAgAAFAMCAgQAAAgFAwAAGAECAgIAAA8DBgAAFgQCAgEAAAsDBQAAFwMCAgADAAwEBAAAFQMCAgAAAAkDBAAAFQQCAgAAAAkGBAAAFQICAgIAAAoGBQAAFgMCAgIAAAwGBAAAFAQCAgEAAAoFBQAAFgMCAgIAAAwGBAAAFQQCAgEAAAoEBAAAFgICAgAAAAwHBgAAFgICAgMAAAwEBgAAFgQCAgQGAAoEAwAAFAQCAgIAAAgGBAAAFgMCAgMAAAoDBAAAFgMCAgUAAAoGAwAAFgMCAgMAAAsGBAAAFwQCAgMAAAsFBAAAFgMCAgMAAAoGAwAAFgQCAgIBAAoDAgAAFQQCAgIAAAkFAwAAFwMCAgIAAAsGBAAAFwMCAgEDAAwFBAAAFwMCAgIAAA0EBgAAFQQCAgQAAAoEBAAAFgQCAgIAAAoHAwAAFgMCAgQAAAwGBgAAFQMCAgIAAAoFBQAAFQQCAgIAAAkFBAAAFAICAgIAAAoHAwAAEwQCAgIDAAgFAwAAFAMCAgIAAAkEBAAAFAMCAgEAAAkEBAAAFAICAgEAAAkEBAAAFQQCAgUAAAkFBAAAFgQCAgIAAAoEAwAAGAQCAgEEAAwGAwAAFwQCAgIJAA0HBQAAFQQCAgIAAAoFBAAAFwQCAgIDAAwGBQAAFQMCAgMAAAkGBAAAFQQCAgAAAAkIBAAAFQICAgIAAAsEBgAAFgQCAgIAAAwIBgAAFQMCAgEAAAwGBgAAFQICAgEAAAkFBAAAFQUCAgEGAAoFBQAAFgICAgMAAAwEBgAAFgMCAgIAAAsFBAAAFQQCAgEAAAkDAwAAFwMCAgEAAAsDAwAAFgICAgQAAAsEAgAAFgMCAgEAAAwHAwAAEwQCAgIAAAgEBQAAFQQCAgYAAAsEBgAAFgMCAgEAAAsHBQAAEwMCAgEAAAcIBAAAFQQCAgMAAAsFBAAAFAMCAgIAAAkGBQAAFQQCAgMAAAoEBAAAFAQCAgMAAAkHAwAAFgICAgIAAAsEBAAAFwMCAgIAAAsGAwAAEgMCAgEAAAYFAgAAEQQCAgMAAAYCBAAAFgMCAgQAAAwFBgAAFgMCAgMAAAsEBQAAFQMCAgMJAAwFBQAAFgICAgEAAAwEBgAAFgQCAgUCAAoHBQAAFwICAgIAAA8EBwAAFgQCAgMAAAoEBAAAGAQCAgAAAAwGBAAAFQMCAgAAAAsGBAAAFwQCAgQAAAsHBAAAFQMCAgEAAAoFBQAAFgMCAgEAAAwHBgAAFgQCAgMAAAoFAwAAFAMCAgIAAAgFAwAAFQMCAgUAAAoGBAAAFQQCAgIAAAkFBAAAFgQCAgIAAAoFBAAAFQQCAgMAAAsGBQAAFgQCAgEDAAoHBAAAGAQCAgIAAAwGBAAAFgQCAgQAAAoHBAAAFAMCAgEAAAgGAwAAFQQCAgEAAAkDBAAAFQQCAgAAAAoHBQAAFwQCAgEBAAsDAwAAFgMCAgEAAAwEBgAAFwQCAgMAAAwFBAAAFgICAgEAAAwDBgAAEgMCAgEAAAcFBQAAFQUCAgAGAAoGBQAAFgICAgEAAAsEBAAAEwQCAgEAAAgEBAAAEwQCAgMAAAgGBQAAFgMCAgEAAAwFBgAAFQQCAgAAAAkGAgAAFQUCAgIGAAoGBQAAFQQCAgMAAAoEBAAAFgQCAgAAAAoEAwAAFAQCAgEAAAgFBAAAFgMCAgMAAAwEBgAAFwQCAgIAAAwFBQAAFwUCAgEJAA8FCAAAEgQCAgAAAAYCAwAAFAQCAgIAAAoFBQAAEwQCAgEAAAgEBAAAFgQCAgMAAAwFBgAAFgQCAgEAAAoFBAAAFwQCAgEAAAsEBAAAFgMCAgEAAAoFAgAAFAMCAgIAAAkDAwAAFgMCAgEAAAsEBAAAFgMCAgMAAAwGBgAAFQICAgMAAAoGAwAAFgMCAgIAAAwFBgAAFQQCAgIAAAoHBQAAFgQCAgIAAAsDBQAAFwMCAgMAAA0FBQAAFwMCAgEAAAwGBQAAFAMCAgMAAAgGBAAAFgMCAgMAAAwEBgAAFQUCAgEGAAsFBQAAFwMCAgAAAAsFAwAAFgQCAgMAAAoEBAAAFQMCAgMAAAoHBAAAFAMCAgIAAAgFAwAAFgMCAgIAAAwFBQAAFAQCAgMAAAgFBAAAFgMCAgEAAAsHAwAAFQQCAgIAAAkFBAAAFAICAgQAAAkCAwAAFgQCAgEAAAoEBAAAFAQCAgIAAAkFBQAAFgQCAgIAAAwDBgAAFgMCAgQAAAoFAwAAFgMCAgEAAAsGBAAAFAMCAgMAAAgEAwAAFAICAgUAAAoDBAAAFAQCAgMAAAgGAwAAFwQCAgICAAwEBAAAFgUCAgEGAAsGBQAAFQQCAgEBAAkEBAAAFQQCAgIAAAkFAwAAFwMCAgEAAAsEBAAAFQQCAgIJAAsFBgAAFQQCAgAAAAwGBQAAFwMCAgMGAAsHAwAAFQQCAgACAAkGAwAAFgQCAgIIAAsEBQAAFAMCAgMAAAgFBAAAFgMCAgIAAAwFBgAAFAECAgEAAAkEBAAAGAQCAgMAAAwDBAAAFgICAgIAAAwFBQAAFQMCAgMAAAsHBQAAFQICAgMAAAoFBAAAFgUCAgQGAAsEBQAAFAMCAgIAAAkFBQAAGAMCAgIJARAFCAAAFgMCAgEAAAwDBgAAFwQCAgIAAA4EBQAAFQQCAgIAAAkEBAAAFAMCAgEAAAkFBAAAFgQCAgQAAAoGBAAAFgQCAgIAAAwGBgAAFgQCAgIAAAoFAwAAFgMCAgIAAAsEBAAAFgMCAgQAAAwCBgAAFgQCAgEJAA0HBQAAFgQCAgQAAAwFBgAAFgMCAgIAAAoHBAAAFgMCAgEEAAoEAgAAFQMCAgEAAAsGBQAAFQMCAgIAAAoFAwAAFQQCAgIAAAoFBAAAFQICAgIAAAoEAgAAFwQCAgIAAAwIBQAAFAQCAgQAAAgDBAAAFgMCAgMAAAoHAwAAFQQCAgEAAAoHBQAAFwQCAgQAAAwFBAAAFgMCAgEAAAwHBgAAEgQCAgIJAAkHBwAAFAMCAgQNAAoDAwAAEAQCAgMGAAkFBQAAEQMCAgAAAAoFBQAADwQCAgIAAAUGBgAAEgMCAgIAAAcEBAAAEQUCAgICAAgGBgAAEAUCAgEAAAoGBgAADwUCAgMGAAcHBwAAEQYCAgMDAAgFBQAAEgMCAgIAAAkEBAAAEwUCAgIDAAoFBQAAEgICAgEAAAcEBAAAEgMCAgEAAAgFBQAADwUCAgQCAAkHBwAAEgMCAgQAAAcEBAAADgQCAgEDAAcHBwAACwQCAgIAAAcFBQAAEwQCAgIBAAoEBAAAEgMCAgEAAAgFBQAADQQCAgQAAAcFBQAADwYCAgIDAAoHBwAADgQCAgMAAAUEBAAAEAQCAgMAAAgFBQAAEgQCAgICAAkGBgAADAQCAgIAAAYGBgAADwUCAgEAAAkHBwAADAMCAgEAAAUFBQAAEQMCAgMBAAgGBgAADwUCAgMDAAYEBAAAEgICAgQAAAgFBQAAEwQCAgMAAAoFBQAADgQCAgAAAAcEBAAAEAUCAgIAAAgEBAAAEwQCAgMAAAoFBQAAEAMCAgIAAAcEBAAADAUCAgEDAAYGBgAAEAQCAgICAAUFBQAAEAUCAgMBAAkGBgAADwICAgIAAAYFBQAADwUCAgQAAAgGBgAAEQQCAgMCAAgFBQAAEgMCAgIAAAoEBAAAEgMCAgEAAAoFBQAADgICAgEGAAUGBgAADQICAgMBAAgFBQAADgUCAgEEAAcDAwAADAUCAgEAAAcEBAAAEQMCAgYAAAgFBQAAEwMCAgMAAAcGBgAAEwQCAgECAAkGBgAAEAMCAgEAAAgGBgAAEAYCAgIEAAkFBQAADwMCAgEAAAkEBAAAEgQCAgIAAAgFBQAAEQICAgMAAAcEBAAAEQUCAgEAAAkHBwAADwMCAgQAAAcFBQAAEgQCAgEAAAkFBQAADwMCAgUAAAYFBQAAEQQCAgMGAAcFBQAAEgMCAgMAAAgEBAAADQQCAgIAAAUGBgAAFAQCAgEAAAsGBgAAEQQCAgUAAAkHBwAAEAQCAgEAAAcEBAAADwMCAgMAAAcEBAAAEwMCAgIAAAgGBgAAEQQCAgIAAAgGBgAAEAUCAgUJAAgGBgAAEgMCAgEAAAoFBQAADwQCAgAIAAcEBAAADgICAgQJAAkGBgAADwQCAgIAAAkFBQAAEAMCAgEAAAkFBQAAEgUCAgIFAAoGBgAAEAUCAgMEAAgICAAADwYCAgMEAAkDAwAAEgQCAgUAAAcFBQAAEQUCAgMAAAYGBgAADgQCAgIAAAYFBQAAEQUCAgIAAAgHBwAAEQQCAgIAAAkEBAAAEgMCAgEAAAkFBQAAEQUCAgEGAAcFBQAADwICAgIAAAYDAwAAEAUCAgACAAcHBwAAEAMCAgAAAAgFBQAADwUCAgIGAAgFBQAADwQCAgUAAAcEBAAAEQQCAgIAAAkFBQAAEwUCAgIAAAkEBAAAEQMCAgMAAAgFBQAAEQUCAgMGAAcFBQAACwMCAgIEAAUGBgAADwQCAgMAAAcDAwAADgQCAgEAAAYEBAAADwQCAgIAAAYGBgAAEAUCAgIDAAoGBgAAEQMCAgMAAAsGBgAADwMCAgMDAAgEBAAADgMCAgADAAcEBAAADwQCAgEAAAkEBAAADwMCAgICAAkHBwAAEAMCAgQAAAgHBwAADQMCAgEAAAcDAwAADwQCAgIAAAgFBQAADwQCAgEDAAgGBgAADwMCAgMAAAkGBgAAEAMCAgQAAAkEBAAAEgMCAgQAAAkFBQAAEQQCAgIAAAoHBwAAEAQCAgIAAAcEBAAADQQCAgEAAAgFBQAAEQMCAgIAAAgDAwAAFAQCAgIAAAsDAwAAEAICAgIAAAcEBAAADgICAgIAAAYDAwAAEAMCAgEGAAgGBgAADwQCAgEBAAoGBgAAEQUCAgMCAAgGBgAADAMCAgMAAAYFBQAADQMCAgEAAAcGBgAADQQCAgQAAAcEBAAADgQCAgIAAAgHBwAAEAMCAgMAAAkEBAAADgQCAgQAAAkEBAAADwQCAgIAAAYGBgAAEwQCAgMAAAcDAwAAEAQCAgEAAAcGBgAAEAUCAgIAAAoGBgAAEwMCAgACAAoFBQAAEwUCAgEBAAoGBgAAEAICAgEAAAkDAwAADAQCAgIAAAUFBQAAEgMCAgEEAAsGBgAAEwMCAgAAAAoFBQAADgMCAgEAAAgEBAAAEQICAgIAAAgEBAAAEwUCAgEHAAsHBwAAEwQCAgUEAAoGBgAAEAQCAgIAAAoFBQAADwMCAgEAAAgFBQAADgMCAgACAAYHBwAAEgQCAgEAAAgFBQAAEQICAgMAAAYEBAAAEwUCAgAEAAoEBAAADwQCAgQMAAgEBAAAEAQCAgQAAAcFBQAAEwMCAgMJAAkEBAAADwQCAgIAAAgGBgAADgUCAgIKAAcHBwAAEgUCAgEAAAoFBQAADAUCAgECAAcGBgAADwMCAgMGAAYGBgAADgUCAgQJAAkICAAADgUCAgIBAAkEBAAADQYCAgMHAAYICAAADAUCAgECAAgGBgAAEAQCAgEAAAkFBQAADwQCAgMAAAYFBQAAEgMCAgIBAAgEBAAAEAMCAgEAAAgFBQAADwICAgAAAAUDAwAAEQQCAgQAAAoDAwAAEwQCAgEAAAgEBAAADgQCAgIAAAgHBwAAEAQCAgEDAAcEBAAAEAQCAgQGAAcEBAAAEQUCAgACAAgHBwAAEAQCAgIAAAkICAAAEQQCAgIAAAYFBQAADgMCAgIAAAcGBgAAEQMCAgEAAAgEBAAAEwMCAgQAAAkHBwAAEgQCAgIGAAgEBAAAEAMCAgEAAAkGBgAADwQCAgMAAAgFBQAAEAMCAgEAAAkCAgAAEQQCAgEAAAoFBQAADQQCAgICAAgEBAAADgQCAgAAAAgFBQAAEQICAgIAAAgEBAAADQQCAgIAAAcHBwAAEAQCAgQGAAgEBAAAEgQCAgMAAAsEBAAAEwYCAgEJAAoGBgAAEQQCAgEAAAgGBgAAEAQCAgMBAAkHBwAADwMCAgMAAAYFBQAADwYCAgECAAgHBwAADwICAgEAAAgFBQAAEgQCAgAAAAkFBQAAEQMCAgMGAAkGBgAAEQMCAgMAAAkFBQAAEAQCAgQAAAkFBQAADgQCAgMAAAYGBgAADwUCAgAPAAcHBwAACwMCAgMAAAgGBgAAEwQCAgEAAAoHBwAAFAQCAgEJAAkGBgAADgQCAgMGAAcDAwAAEQYCAgELAAgHBwAAEQMCAgIAAAkDAwAADwQCAgMJAAcEBAAADgUCAgECAAYFBQAADAQCAgEAAAgDAwAADwQCAgICAAgFBQAADQUCAgEDAAgGBgAACwQCAgAAAAcEBAAAEQQCAgIAAAcEBAAAEAYCAgAGAAgGBgAADwMCAgMAAAcFBQAAEgQCAgEAAAkGBgAADgICAgIAAAcGBgAAEgUCAgUDAAsEBAAADgUCAgEAAAcEBAAAEQQCAgEAAAkFBQAADwMCAgIBAAkEBAAADAICAgEAAAYFBQAAEgQCAgEAAAoFBQAADgMCAgIAAAUCAgAAEQMCAgIAAAgFBQAAEQUCAgEAAAgEBAAADwMCAgMAAAgFBQAAEAQCAgMGAAkFBQAAEAICAgMAAAcEBAAADwICAgIAAAYFBQAADgMCAgMAAAUDAwAAEQMCAgUAAAYEBAAADwQCAgECAAcGBgAAEgQCAgQAAAgGBgAADwUCAgILAAcFBQAADgUCAgEJAAcHBwAAFAMCAgIAAAoDAwAAEwQCAgIAAAkFBQAAEwMCAgMAAAcGBgAAFAUCAgIJAAsGBgAADgMCAgIAAAcEBAAAEwMCAgAAAAgFBQAAEAICAgEAAAkFBQAAEAQCAgEAAAsEBAAAEAQCAgEEAAcHBwAADwMCAgEAAAYFBQAAEwICAgIDAAkFBQAADwMCAgMAAAYFBQAADwUCAgMDAAcHBwAADgICAgMDAAgFBQAAEQICAgIEAAgCAgAAEAQCAgEAAAkEBAAAEQYCAgQCAAkFBQAAEQMCAgIAAAcDAwAAEAMCAgIAAAcFBQAAEgQCAgABAAgGBgAADQQCAgEGAAYEBAAADAMCAgIAAAcDAwAAEAUCAgAEAAgGBgAAEQMCAgEAAAkEBAAAEgQCAgIAAAoGBgAACwYCAgIJAAYEBAAAEAQCAgUAAAgFBQAAEAQCAgIJAAkEBAAAEQUCAgQGAAgFBQAAEAUCAgMAAAoGBgAADwMCAgIAAAcHBwAADgQCAgMAAAgGBgAAEAUCAgEJAAYEBAAADgMCAgECAAcFBQAAEgQCAgECAAkFBQAADwICAgMAAAYEBAAAEAQCAgEAAAcDAwAADgUCAgEAAAcFBQAAEQUCAgAEAAgHBwAADgMCAgIGAAcFBQAAEQMCAgEDAAkEBAAADQQCAgIDAAcFBQAAEgQCAgIAAAcFBQAADgMCAgEAAAcDAwAAEQICAgAAAAcEBAAAEgQCAgIAAAkEBAAAEQICAgIAAAYFBQAAEgQCAgMCAAoGBgAAEAQCAgECAAgGBgAADwQCAgEAAAgFBQAAEAMCAgIAAAcEBAAADQQCAgEAAAcCAgAAEgQCAgABAAkHBwAADQMCAgIAAAoFBQAAEAQCAgEAAAgHBwAAEQQCAgMAAAcEBAAADwQCAgAAAAcGBgAADgQCAgIAAAcFBQAADwQCAgQCAAcFBQAAEQQCAgMAAAcEBAAADwUCAgAJAAkICAAAEQMCAgEAAAYDAwAAEQUCAgIAAAgHBwAAEgMCAgIDAAkHBwAAEQICAgEAAAcFBQAAEAQCAgALAAcHBwAAFQICAgICAAoDAgAAFAICAgIEAAkCAgAAFgICAgIBAAwCAgAAEgQCAgQAAAcABAAAFQQCAgIAAAsCAgAAFgACAgYGAAsBAQAAFgECAgAGAAwBAAAAFQMCAgUFAAkBAwAAEwMCAgUAAAkDAwAAFAECAgIAAAwCAgAAFAQCAgUPAAkCAwAAFAECAgQDAAoBAQAAFgACAgQGAAwAAAAAFQACAgMPAAoBAAAAEwECAgABAAgAAAAAFAMCAgQAAAkCAwAAFgECAgEAAAwCAQAAFAECAgMCAAsCAQAAFQECAgMPAAkEAAAAFQMCAgEAAAkBAwAAFQICAgICAAsDAQAAFQICAgIMAAoDAwAAEwICAgINAAgAAgAAFQMCAgEEAAoCAwAAEwACAgICAAgCAgAAFQECAgYGAAoBAQAAFAICAgICAAoCAgAAFAICAgEAAAkCAwAAFwICAgIGAAsCAgAAFQMCAgMSAAkBBAAAFgMCAgAVAAsCAgAAFgICAgMeAAwCAgAAFAICAgEAAAgBAgAAFQICAgEAAAsCAgAAFQECAgIbAAsEAgAAFwICAgUAAAwCAgAAFAECAgACAAkCAgAAFQQCAgEBAAoDBAAAFwQCAgEMAA0DAgAAFQECAgMPAAkAAQAAFgICAgAGAAsCAwAAEQECAgEAAAUBAgAAFgECAgIGAAsBAgAAFQQCAgENAAsAAwAAFAICAgIAAAkAAQAAFgICAgIGAAwBAgAAFQICAgAEAAkCAgAAFQMCAgEEAAsDBAAAFQICAgIDAAoCAgAAFAICAgEAAAoEAwAAFAECAgMGAAkDAQAAFQMCAgUAAAsDAwAAEwICAgMHAAkCAgAAFQACAgEEAAsBAAAAFAECAgEEAAsCAQAAFAMCAgEAAAoCAgAAEwICAgMCAAsAAQAAFAICAgIOAAkCAgAAGAICAgIGAA4DAQAAFwICAgUSAAsCAwAAEwICAgMPAAgDAgAAFgICAgEAAA0DAQAAFQACAgIJAAsAAQAAFgMCAgEJAAwCAgAAFQECAgUDAAwAAQAAEwICAgQGAAkBAwAAEwMCAgMAAAkDAwAAFAICAgIAAAgCAgAAFQICAgQAAAsDAgAAFQICAgEAAAkAAQAAEwICAgIBAAkBAgAAFAICAgEAAAoBAgAAFAMCAgQAAAwBAQAAFQECAgERAAsDAQAAFQICAgMBAAoEAgAAFQMCAgEAAAoBAwAAFQICAgEGAAwDAgAAFAECAgMNAAoCAQAAFgMCAgMVAAsCAwAAFAECAgEAAAoDAgAAFgICAgEAAAwCAQAAFQICAgACAAwBAQAAFQMCAgIAAAoDAwAAFQMCAgECAAsCAwAAFAECAgELAAoDAQAAFQICAgIJAAoDAgAAFQMCAgEBAAkDAgAAFQMCAgEJAA0EAwAAFAICAgEEAAkBAQAAFQACAgIAAAoDAAAAEwQCAgEAAAkCBAAAEwMCAgEBAAkDAgAAFQICAgMAAAoBAwAAFQICAgMAAAsCAQAAFQICAgEAAAoBAwAAEQQCAgIGAAkCBAAAFAACAgEAAAsCAQAAFQICAgUCAAwEAwAAFgMCAgEEAAoDAwAAFQECAgIBAAsCAQAAFQICAgIAAAkBAgAAFgECAgMCAAsCAwAAFQICAgICAAwAAwAAFgECAgECAAsBAgAAFwMCAgIJAAsBBAAAFQICAgMAAAoCAgAAFAECAgEBAAkBAgAAFQICAgAAAAsBAgAAEwECAgIGAAwCAQAAFAECAgAAAAoAAgAAFgMCAgMAAAoCBAAAFAICAgEAAAsCAgAAFAMCAgQHAAkEAwAAFAICAgEAAAoEAwAAFgICAgECAAwDAgAAEgICAgISAAYDAwAAFgICAgEAAAsCAgAAFAECAgEEAAkCAgAAEQECAgEJAAcAAgAAFwECAgIAAA0CAQAAFQICAgEPAAkCAgAAFgMCAgILAAwEBAAAEwECAgMGAAcCAQAAEwECAgIJAAcBAgAAFAMCAgEJAAgCAgAAFAECAgUAAAoDAQAAEwQCAgIAAAgDBAAAFAICAgMEAAkBAgAAFQECAgIAAAoBAAAAEwMCAgMAAAkDBAAAFQMCAgMAAAsCAwAAFgICAgMAAAsCAQAAFAECAgEAAAgBAAAAFgACAgMAAA0AAQAAFQICAgIGAAoCAgAAFQECAgMMAAsCAQAAEwECAgISAAgAAQAAEwECAgMDAAgBAQAAFAMCAgQKAAoDBAAAFQICAgQGAAwDAwAAFgECAgAAAA0CAQAAFQQCAgEAAAoDBAAAEgICAgIAAAkBAgAAEwICAgIAAAgCAQAAFgICAgIGAAsCAgAAFAMCAgMCAAkCAwAAFwECAgIEAAsCAQAAEwECAgAJAAgDAQAAEwMCAgAKAAkCAgAAFAMCAgEGAAgCAwAAFAICAgIAAAkDAwAAFAQCAgMAAAsEBQAAFQICAgMAAAoBAgAAEwMCAgEAAAgBAwAAFQMCAgMAAAwAAgAAFQMCAgESAAsCAwAAEwICAgMAAAoDAgAAFQECAgEMAAkCAQAAFQICAgAAAAkFAgAAEwMCAgECAAoCAwAAFQICAgMDAAoDAgAAFQECAgIAAAwDAAAAEwICAgEGAAgCAwAAFQECAgIYAAoBAQAAEgICAgEFAAoBAgAAFgICAgIAAAsBAgAAFQACAgIEAA0DAgAAFAICAgQGAAgDAgAAEwUCAgAEAAoDAwAAFQICAgIBAAoDAgAAFAICAgIAAAkDAgAAEwECAgMGAAgBAgAAFQECAgEJAAkCAQAAFQICAgEJAAwBAgAAEwICAgACAAkDAgAAFQICAgcDAAsBAwAAFQICAgUAAAsCAgAAFQECAgIAAAkCAQAAFQICAgQGAAkCAgAAFQMCAgMAAAoCAgAAFwMCAgQIAAwAAwAAFQICAgIAAAsDAQAAFQECAgAAAAkCAQAAFQICAgAAAAkDAgAAEwECAgMGAAgBAQAAFAICAgQGAAoBAgAAFQMCAgEGAAoDAwAAFQMCAgEIAAoDAwAAFAICAgMGAAkBAgAAFgECAgEAAAsCAgAAFQICAgICAAkBAgAAFAICAgEAAAkBAQAAFgQCAgIWAAsCBAAAEwICAgMAAAcBAQAAEgMCAgEWAAgDAgAAFAMCAgMJAAoCAQAAEwICAgMAAAkCAgAAEwICAgIEAAgDAgAAFgMCAgMMAAsDAgAAFQICAgIDAAoBAQAAFQACAgAAAAoBAAAAFQICAgIDAAsCAQAAFAICAgIJAAkDAQAAFAICAgIAAAkCAgAAFQECAgAGAAwBAAAAFgECAgMGAAsCAAAAEwQCAgIGAAkEBAAAFAICAgQPAAoAAgAAFQICAgIKAAsEAgAAFgICAgUAAAwCAgAAFQICAgIJAAkEAgAAFQICAgIGAAkAAgAAFgICAgYCAAsCAQAAEgECAgEBAAgBAQAAFAMCAgMAAAkBAwAAFAICAgIUAAkBAwAAFQECAgESAAoEAQAAFAECAgIAAAkCAQAAFAECAgIAAAkCAQAAEgACAgICAAgBAAAAEgECAgIJAAYBAQAAFAECAgMAAAkBAQAAFAMCAgAAAAkDAwAAEwMCAgIAAAcEAwAAFQECAgMDAAkBAgAAEwMCAgIGAAsEAwAAFQECAgMGAAsDAQAAFAICAgMVAAgAAgAAFAECAgIAAAsDAgAAFQECAgQAAAoBAQAAFAMCAgEJAAgCAwAAEwECAgAXAAkDAQAAFgICAgETAAsAAgAAEwICAgIAAAkBAgAAEwICAgMGAAoEAAAAFgECAgEPAAsCAgAAFgICAgQJAAoCAgAAFQICAgIJAAkCAQAAFQICAgISAAsEAgAAEwICAgESAAkBAgAAFQECAgEAAAkEAQAAFAICAgEJAAwDAwAAFAECAgEGAAkCAgAAFgECAgAWAAsAAQAAFQMCAgEEAAoBAwAAFAACAgMAAAkCAAAAFgECAgMSAAoAAQAAFAECAgACAAgBAQAAEgECAgMEAAgEAgAAFAICAgIDAAkDAQAAFQQCAgQAAAwCAgAAEQMCAgMPAAgEAwAAFAMCAgECAAgDAwAAFAACAgINAAoEAQAAEwICAgEKAAgDAwAAEwICAgEAAAkBAgAAFgMCAgMAAAsCAgAAFQMCAgIKAAkCAwAAFAICAgIEAAgCAgAAFgMCAgQEAAsCAgAAFQICAgMVAAoEAwAAFAECAgQGAAsCAQAAFAICAgIAAAkDAgAAFAECAgEDAAoAAgAAFgQCAgEFAAwDBAAAFAICAgAAAAoCAgAAFwICAgQAAAwCAgAAFgMCAgIAAAoCAwAAFAMCAgMDAAgDAwAAFQMCAgQAAAoDAwAAFgICAgICAAoCAgAAFgQCAgMGAAwCAgAAFQMCAgEEAAoEAwAAFQACAgIBAAsCAAAAEwICAgIKAAgDAwAAFAICAgIPAAgCAwAAFAACAgEEAAsBAAAAFgQCAgAAAAwEAwAAEgMCAgMDAAoCAgAAFQECAgEDAAkBAAAAFgMCAgIJAAsBAwAAFgECAgACAA0CAQAAFAMCAgIAAAgBAwAAEwICAgIAAAgBAQAAEgICAgIPAAcDAwAAFgQCAgMAAAoDBAAAFwMCAgQAAAsDAwAAFQACAgQMAAsAAAAAFQQCAgIJAAkEBAAAFgMCAgIGAAwBAQAAFQQCAgIMAAsDBAAAFAACAgAGAAkAAAAAFAICAgEGAAkCAQAAFgICAgMNAAoDAgAAFAECAgMAAAoDAQAAEwECAgEAAAgAAAAAEwICAgMAAAgCAgAAFAICAgIAAAkBAgAAFQICAgIAAAsBAQAAFgICAgIJAAsBAgAAFgUCAgMGAAwHBgAAFgQCAgIAAAoDBAAAGAACAgEAARAFCAAAFwMCAgEEAAwFBAAAFwMCAgMAAA0GBgAAFwICAgIAAAwEBAAAFAMCAgEAAAgGAwAAFQMCAgAAAAoGAwAAEwMCAgAAAAgHBAAAFAQCAgIAAAgFBAAAFAMCAgIAAAkEAgAAFgMCAgEAAAwFBgAAFAQCAgIAAAoEBQAAFQQCAgMAAAkFBAAAFgQCAgMAAAoHBAAAFgQCAgMAAAoEBAAAFAQCAgEAAAgHBAAAFgMCAgIAAAoFAwAAFwQCAgYAAA8ECAAAFgUCAgMJAAwFBgAAFAQCAgMAAAkFAwAAFgQCAgIAAAsHBAAAFQQCAgMAAAoEBAAAFAQCAgIAAAkFBQAAFwQCAgICAAwGBAAAFgMCAgIAAAwGBAAAFAQCAgMAAAgHBAAAFQQCAgIAAAoFBAAAFQQCAgMAAAkGBAAAFAMCAgEAAAgEBAAAFQUCAgEEAAsFBAAAFwMCAgIAAA0FBQAAFwMCAgQAAAwEBQAAFwQCAgEAAAsEBAAAFAMCAgEAAAkFAwAAFQQCAgIAAAkEBAAAFgMCAgIAAAwGBAAAGAUCAgUJARAFCAAAFgQCAgAAAAsGAQAAFgUCAgIGAAwFBQAAFwQCAgIAAAwGAwAAFgQCAgEJAAwFBQAAFwQCAgEAAAwEBAAAFgICAgAAAAsFBAAAFQUCAgMJAAoGBQAAFQMCAgIAAAsFBgAAFwMCAgIAAAwDBAAAGAMCAgMAAA0EBAAAFgMCAgQCAAwFBQAAFgMCAgEAAAoGAwAAFQICAgIAAAkGAQAAFgQCAgIAAAsGBQAAFwUCAgAGAA0FBgAAFQICAgAAAAoEAwAAFgMCAgQEAAoFAwAAFQQCAgICAAsEAwAAFwMCAgEAAA0HBQAAFQQCAgQAAAoFBQAAFgMCAgEAAAsFAwAAFgQCAgEAAAwFBgAAFgMCAgIAAAsFBAAAFwQCAgIAAAsEBAAAFAQCAgAEAAkGBAAAFwQCAgEAAAsGAwAAFgQCAgIAAAwHBQAAFQMCAgAAAAkEAQAAFwQCAgEAAAwEBAAAFQQCAgICAAkGBAAAFgQCAgIAAAsGBQAAFwQCAgIJAA4GBgAAFAMCAgMAAAkFBQAAFwMCAgAAAA0EBAAAFwQCAgIAAAsGBAAAFwUCAgMGAA0FBgAAFAICAgIAAAkFBQAAFAMCAgIAAAkGBQAAFQMCAgMAAAoIBQAAFQQCAgIAAAkDBAAAFgMCAgEAAAwFBQAAEgQCAgIAAAgGBAAAEQQCAgQAAAYFBAAAFgMCAgQAAAwHBgAAFQQCAgMAAAoEBAAAFwMCAgAAAAwFBQAAFwICAgIAAAwFBAAAFQMCAgAAAAoDAwAAEgQCAgMBAAcHBQAAFAQCAgEAAAgFAwAAFwICAgEAAAsFAwAAGAQCAgEAAAwEBAAAFQQCAgQAAAoFBAAAFAMCAgMAAAkEAwAAGAICAgMAARAFCAAAFgMCAgIAAAsFAwAAFgUCAgMGAAwGBQAAFwMCAgEAAAsDBAAAFQQCAgIAAAkEAwAAGAQCAgMAAAwGBQAAFQMCAgAAAAoGBAAAFgUCAgMGAAwGBgAAFQUCAgEGAAoEBAAAFQMCAgEAAAkEBQAAFwICAgEAAA0EBgAAFQQCAgAAAAkHBQAAGAQCAgIAAAwHBwAAFgQCAgEAAAsDAwAAFgQCAgIAAAoFAgAAFgMCAgIAAAwGBgAAFAICAgEAAAoGBQAAFQMCAgEAAAkEAwAAFgQCAgEAAAwFBgAAFgQCAgQEAAoHBAAAFwMCAgIAAAsEAgAAFQICAgUAAAkFAgAAGAECAgIAAA8DBgAAFgQCAgEAAAsDBQAAFwQCAgAAAAwEBAAAFQMCAgAAAAkDBAAAFgQCAgAAAAoGBAAAFQICAgIAAAoGBQAAFgMCAgIAAAwGBAAAFQQCAgIAAAsFBQAAFgMCAgIAAAwGBAAAFgQCAgIAAAsEAwAAFgICAgAAAAwHBgAAFwICAgMAAA0EBgAAFgMCAgQAAAoEAwAAFAQCAgIAAAgGBAAAFgMCAgMAAAoDBAAAFgMCAgUAAAoGAwAAFgMCAgMAAAsGBAAAFwQCAgIAAAsFBAAAFgMCAgMAAAoGAwAAFgQCAgIBAAoDAgAAFgQCAgMAAAsFAwAAFwQCAgEAAAsGBAAAFwUCAgEDAAwFBAAAGAQCAgEGAAwEBAAAFgQCAgMAAAsEBAAAFgQCAgIAAAoHAwAAFgMCAgQAAAwGBgAAFgICAgQAAAwFBgAAFQMCAgIAAAkFAwAAFAICAgIAAAoHAwAAEwQCAgIDAAgFAwAAFQQCAgEAAAoEBAAAFQQCAgIAAAsEBQAAFAICAgEAAAkEBAAAFgQCAgMAAAwFBQAAFgQCAgIAAAoEAwAAGAQCAgAEAAwGAwAAGAICAgQJAA8HBgAAFQQCAgIAAAoFBAAAFwQCAgIDAAwGBQAAFQQCAgQAAAkGBAAAFQQCAgAAAAkIBAAAFQICAgIAAAsEBgAAFgQCAgMAAAwIBgAAGAMCAgEAARAGCAAAFQMCAgEAAAkFBAAAFQUCAgEGAAoFBQAAFgICAgMAAAwEBgAAFgMCAgIAAAsFBAAAFQQCAgEAAAkDAwAAFwMCAgEAAAsDBAAAFgICAgQAAAsEAgAAFwQCAgIAAAwHBQAAFAQCAgMAAAkEBQAAFQQCAgYAAAsEBgAAFwMCAgAAAA0HBgAAEwMCAgEAAAcIBAAAFgMCAgIAAAsFAgAAFQMCAgIAAAoGBQAAFQQCAgMAAAoEAwAAFAQCAgMAAAkHAwAAFgICAgIAAAsEBAAAFwMCAgIAAAsGAwAAFAMCAgEAAAkFAwAAEwICAgQAAAcCAgAAFgMCAgQAAAwFBQAAFgMCAgMAAAsEBQAAFgICAgMAAA0FBgAAFgICAgEAAAwEBgAAFgMCAgYCAAoHBQAAGAICAgIAARAECAAAFgQCAgMAAAoEBAAAGAQCAgAAAAwGBAAAGAQCAgEAAAwGBAAAFwMCAgUAAAwHBAAAFQMCAgEAAAoFBQAAFgMCAgIAAAwHBgAAFgQCAgMAAAoFAwAAFAMCAgMAAAkFAwAAFQMCAgUAAAoGBAAAFwMCAgMAAAwFAwAAFgQCAgIAAAoFBAAAFQMCAgMAAAsGBAAAFgQCAgEDAAoHBAAAGAQCAgIAAAwGBAAAFwQCAgMAAAsHBAAAFAMCAgEAAAgGAwAAFQQCAgEAAAkDBAAAFgQCAgAAAAsHBQAAFwQCAgAAAAsDAwAAFgMCAgEAAAwEBgAAFwQCAgMAAAwFBQAAFgICAgEAAAwDBQAAFAMCAgMAAAoFAwAAFQQCAgAAAAoGBAAAFgICAgEAAAsEAwAAFAQCAgAAAAkEBQAAFQMCAgMAAAsGBgAAFgMCAgEAAAwFBgAAFQQCAgEAAAkGAgAAFQQCAgEGAAoGBAAAFQQCAgMAAAoEBAAAFgQCAgAAAAoEBAAAFQQCAgAAAAkFBAAAFgMCAgMAAAwEBgAAFwQCAgIAAAwFBQAAFwYCAgESAA8FCAAAFQQCAgEAAAkCAwAAFAQCAgIAAAkFBQAAFQQCAgIAAAkEBAAAFgQCAgMAAAwFBgAAFwQCAgIAAAwFBAAAFwQCAgEAAAsEBAAAFgMCAgMAAAoFAwAAFgMCAgMAAAwDBAAAFgQCAgEAAAsEBAAAFgMCAgMAAAwGBgAAFQMCAgMAAAoGBQAAFgMCAgIAAAwFBgAAFgMCAgEAAAsHAwAAFgQCAgMAAAsDBAAAGAQCAgMAAAwFBAAAFwMCAgEAAAwGBQAAFwICAgMAAAsGAwAAFgMCAgMAAAwEBgAAFQUCAgEGAAsFBQAAFwMCAgAAAAsFAwAAFgQCAgMAAAoEBAAAFQMCAgMAAAoHAwAAFAMCAgIAAAgFAwAAFgMCAgIAAAwFBQAAFAQCAgMAAAgFBAAAFgMCAgMAAAsHBAAAFQQCAgIAAAkFBAAAFQMCAgUAAAoCBAAAFgQCAgEAAAoEBAAAFQMCAgIAAAsFBAAAFgQCAgIAAAwDBgAAFwMCAgUAAAsFBAAAFgMCAgEAAAsGBAAAFAMCAgMAAAgEAwAAFQMCAgQAAAoDBAAAFQMCAgIAAAoGBAAAFwUCAgMCAAwEBAAAFgUCAgEGAAsGBAAAFQQCAgEBAAkEBQAAFQQCAgIAAAkFAwAAFwMCAgEAAAsEBAAAFgQCAgIGAAwFBgAAFQMCAgAAAAsGBQAAFwQCAgQGAAsHAwAAFgQCAgACAAoGBAAAFgQCAgIIAAwEBQAAFAMCAgMAAAgFBAAAFgMCAgEAAAwFBgAAFQICAgEAAAoEBAAAGAQCAgQAAAwDBAAAGAICAgIAAA8FBgAAFwQCAgIAAAsHAwAAFQICAgMAAAoFBAAAFgUCAgQGAAsEBQAAFQQCAgIAAAoFBQAAGAMCAgIJARAFCAAAFgMCAgEAAAwDBgAAFwQCAgIAAA4EBQAAFQQCAgIAAAkEBAAAFQQCAgEAAAoFBQAAFwQCAgUAAAsGBAAAFwMCAgQAAA0GBgAAFwQCAgEAAAsFBAAAFgMCAgIAAAsEBQAAFgMCAgQAAAwCBgAAFgQCAgEJAA0HBQAAFgQCAgUAAAwFBgAAFwMCAgIAAAsHAwAAFgMCAgEAAAoEAwAAFQMCAgIAAAsGBQAAFgQCAgIAAAoFBAAAFQQCAgEAAAoFBAAAFgECAgQAAAwEAwAAFwQCAgIAAAwIBAAAFAQCAgQAAAgDBAAAFgMCAgMAAAoHAgAAFgQCAgEAAAsHBQAAFwQCAgQAAAwFBAAAFgMCAgEAAAwHBgAA',scales7=[24,8,8,8,8,36,1,1,8,8,1,1],raw7=atob(packed7);
+let all7=Array.from({length:5},(_,v)=>Array.from({length:300},(_,i)=>scales7.map((d,k)=>raw7.charCodeAt(12*(v*300+i)+k)/d)));
+let demo7,chosen7=0,st7=0,playing7=0,group7=0;
+const el7=id=>document.getElementById(id);
+function sum7(){
+ let d=all7.map(g=>scales7.map((_,k)=>g.reduce((s,x)=>s+x[k],0)/g.length));
+ let a=d[0];
+ el7('sum7').innerHTML='<div class="tab"><table><tr><th>Configurazione</th><th>Visti</th><th>Nuovi</th><th>Regolari e perfetti</th></tr>'+d.map((x,i)=>'<tr><td>'+vnames7[i]+'</td><td>'+pct7(x[0])+'</td><td>'+pct7(x[1])+'</td><td>'+Math.round(x[10]*300)+' / 300</td></tr>').join('')+'</table></div><p>Due posizioni · sui casi nuovi, la lettura delle proprietà dalle attivazioni di A passa dal <b>'+pct7(a[8])+'</b> al <b>'+pct7(a[9])+'</b>. Ricombinando i segni da esempi noti, B recupera entrambe le proprietà nel '+pct7(a[5])+' dei tentativi.</p><div class="box">Risposte corrette per singola domanda · messaggio originale '+pct7(a[1])+' · costante '+pct7(a[2])+' · scambiato '+pct7(a[3])+' · altro ricevente '+pct7(a[4])+'</div>'
+}
+function symbol7(m){return glyph7[m>>2]+glyph7[m&3]}
+function answer7(){
+ let m=4*el7('p07').selectedIndex+el7('p17').selectedIndex,[r,c]=demo7.decode[m],{u,v}=demo7.cases[chosen7];
+ el7('answer7').innerHTML=symbol7(m)+' → R'+(r+1)+(u===r?' ✓':' ✕')+'　 C'+(c+1)+(v===c?' ✓':' ✕')+'<br><span class="dim">Atteso R'+(u+1)+' · C'+(v+1)+'</span>'
+}
+function pick7(k){
+ chosen7=k;let m=demo7.code[k],c=demo7.cases[k];
+ for(let i=0;i<16;i++)el7('tile7'+i).classList.toggle('mark7',i===k);
+ el7('inspect7').textContent='R'+(c.u+1)+' · C'+(c.v+1)+'　'+(c.test?'Mai visto':'Già visto')+'　→　'+symbol7(m);
+ for(let i=0;i<2;i++){
+ el7('a'+i+'7').innerHTML=demo7.internal[k].slice(i*4,i*4+4).map(x=>'<div class="bar7" title="'+pct7(x)+'" style="height:'+Math.max(2,100*x)+'%"></div>').join('');
+ el7('p'+i+'7').selectedIndex=i?m%4:m>>2
+ }
+ answer7()
+}
+function rerun7(first=false){
+ let seed=number('seed7'),v=el7('variant7').selectedIndex,s=el7('steps7');
+ s.max=v===4?1440:360;if(first)s.value=s.max;
+ let n=+s.value;demo7=lex7(seed,variants7[v],n);let a=demo7;
+ el7('round7').textContent=n+' aggiornamenti';
+ let html='<span></span>'+[1,2,3,4].map(x=>'<span>C'+x+'</span>').join('');
+ a.cases.forEach((c,i)=>{if(i%4===0)html+='<span>R'+(c.u+1)+'</span>';html+='<button id="tile7'+i+'" class="'+(c.test?'new7':'')+'" aria-label="Riga '+(1+c.u)+' colonna '+(1+c.v)+'">'+symbol7(a.code[i])+'</button>'});
+ el7('board7').innerHTML=html;for(let i=0;i<16;i++)el7('tile7'+i).onclick=()=>pick7(i);
+ pick7(first?a.cases.findIndex(c=>c.test):chosen7);
+ let z=eval7(a,a);
+ el7('pair7').innerHTML='<p>Visti '+pct7(z[0])+' · Nuovi '+pct7(z[1])+'<br>'+z[7]+' messaggi distinti · '+(z[6]?'codice regolare':'codice non regolare')+'</p>';
+ let ctx=el7('curve7').getContext('2d');ctx.clearRect(0,0,680,135);ctx.fillStyle='#32454a';ctx.fillRect(0,98,680,2);ctx.strokeStyle='#7ff4c9';ctx.lineWidth=4;ctx.beginPath();a.curve.forEach((y,i)=>ctx.lineTo(5+670*i/(s.max/20),130-125*y));ctx.stroke()
+}
+function halt7(){clearInterval(playing7);playing7=0;el7('train7').textContent='Rivedi apprendimento'}
+el7('train7').onclick=()=>{
+ if(playing7){halt7();return}
+ let s=el7('steps7');s.value=0;rerun7();el7('train7').textContent='Pausa';
+ playing7=setInterval(()=>{s.value=+s.value+20;rerun7();if(+s.value>=+s.max)halt7()},150)
+};
+for(let id of ['variant7','seed7'])el7(id).onchange=()=>{halt7();rerun7(true)};
+el7('steps7').oninput=()=>{halt7();rerun7()};
+for(let id of ['p07','p17']){el7(id).innerHTML=glyph7.map(g=>'<option>'+g+'</option>').join('');el7(id).onchange=answer7}
+el7('undo7').onclick=()=>pick7(chosen7);
+for(let id of ['egood7','ebad7'])el7(id).onclick=()=>{halt7();el7('seed7').value=id==='egood7'?3002:3001;el7('variant7').selectedIndex=0;rerun7(true)};
+el7('toggle7').onclick=()=>{let a=el7('legacy7');a.hidden=!a.hidden;el7('toggle7').textContent=a.hidden?'Mostra vivario':'Nascondi vivario';if(a.hidden)stop();else a.scrollIntoView()};
+el7('export7').onclick=()=>save('semiotica',['modello','seme','aggiornamenti',...fields7],all7.flatMap((g,v)=>g.map((r,i)=>[vnames7[v],3001+i,v===4?1440:360,...r])));
+el7('repeat7').onclick=async()=>{
+ if(group7){group7=0;return}
+ group7=1;let out=[],btn=el7('repeat7');btn.textContent='Interrompi';
+ for(let v=0;v<5&&group7;v++){
+ let group=[];for(let i=0;i<300&&group7;i++){
+ group.push(lex7(i+3001,variants7[v],v===4?1440:360));
+ if(i%4===3){el7('progress7').textContent=(300*v+i+1)+' / 1500';await new Promise(r=>setTimeout(r,5))}
+ }
+ if(group7)out.push(group.map((_,i)=>scores7(group,i,3001+i,variants7[v])))
+ }
+ if(group7){all7=out;sum7();el7('progress7').textContent='Replica completa'}else el7('progress7').textContent='Interrotta · dati precedenti conservati';
+ group7=0;btn.textContent='Replica tutte'
+}
+sum7();rerun7(true);
+
+</script></html>

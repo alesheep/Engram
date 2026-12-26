@@ -1,0 +1,159 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENGRAM · Vivario 02</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;background:#071317;color:#ecf5f0;padding:16px;font:15px/1.45 system-ui;--mint:#78f3cd;--line:#253d40}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin:4px 0 16px}h1{font-size:20px;letter-spacing:4px;margin:0}small,.tag{font:12px monospace;letter-spacing:1px;color:#a6c5c6}.tag{color:var(--mint)}main{display:grid;grid-template-columns: minmax(0,2fr) minmax(290px,1fr);gap:14px}article,details{background:#102125;border:1px solid var(--line);border-radius:16px;overflow:hidden}canvas{width:100%;display:block}button,select,input{font:inherit;background:#182f33;color:inherit;padding:9px;border-radius:10px;border:1px solid #335155;cursor:pointer;min-height:42px}button:hover,select:hover{border-color:var(--mint)}button.on,#play{background:var(--mint);color:#08231e;font-weight:650}nav,.pad{padding:13px}nav{justify-content:flex-start}#rates{display:flex;gap:4px;flex:1}#rates button{flex:1;padding:6px;font-size:14px}#agents{display:grid;gap:10px}h2{font-size:16px;margin:0}p{margin:7px 0;color:#bed3d1}progress{width:100%;height:9px;display:block;margin:7px 0;accent-color:var(--mint)}.legend{font-size:13px;padding:8px 13px;border-bottom:1px solid var(--line);color:#cadada}#log{font:13px/1.85 monospace}hr{border:0;border-bottom:1px solid var(--line)}details{padding:13px;margin:12px 0}summary{cursor:pointer;font-weight:bold}input[type=number]{width:82px}label{display:flex;align-items:center;gap:7px}input[type=checkbox]{width:20px;min-height:24px;accent-color:var(--mint)}.settings{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.dim{font-size:13px;color:#abcdc9}b{font-variant-numeric:tabular-nums}#info{color:#d5eee3}#clock{font:13px monospace}#events{margin-top:12px}#step{min-width:58px}#speed{font:13px monospace}#stage{background:#091c24}
+@media(max-width:840px){main{display:block}#agents{grid-template-columns:1fr 1fr;margin-top:10px}#rates{flex-basis:100%}body{padding:9px}nav{padding:9px;gap:5px}nav button{font-size:14px;padding:7px}.pad{padding:10px}#agents article{font-size:13px}#agents .row{gap:2px}.tag,small{font-size:11px}}
+</style>
+<header><h1>ENGRAM</h1><span class="tag">02 / VIVARIO</span><span id="clock"></span></header>
+<main><div>
+<article><div class="row pad"><b id="phase"></b><span id="speed"></span></div>
+<canvas id="stage" width="1440" height="920" aria-label="Due organismi in movimento tra sei sfere colorate"></canvas>
+<div class="legend"><b style="color:#bc8aff">●</b> Viola variabile　<b style="color:#5cbafa">●</b> Azzurra +10　<b style="color:#ff789a">●</b> Rosa −12<br>Linea tratteggiata → destinazione　·　Anello → energia</div>
+<nav><button id="play">Ⅱ Pausa</button><button id="step">Passo</button><button id="next">Contatto</button><button id="cycle">Ciclo</button><div id="rates"></div></nav>
+</article>
+<article id="events" class="pad"><div class="row"><h2>Ultimi eventi</h2><button id="csv">Esporta CSV</button></div><div id="log"></div></article>
+</div>
+<div><div id="agents"></div>
+<article class="pad" style="margin-top:10px"><h2>Effetto stimato della sfera viola</h2><div id="est"></div><p class="dim">Valori in punti energia. Il trattino indica un contesto ancora inesplorato.</p></article>
+</div></main>
+<details open><summary>Imposta una prova</summary><div class="settings">
+<label>Seme <input type="number" id="seed" value="42" min="1" max="999999"></label>
+<label>Riposo <select id="sleep"><option value="replay">Ripasso</option><option value="dream">Ripasso + simulazioni</option><option value="off">Nessun ripasso</option></select></label>
+<label>Segnale <select id="comm"><option value="off">Spento</option><option value="on">Attivo</option><option value="noise">Rumore</option></select></label>
+<label><input id="survive" type="checkbox" checked>Ricerca di energia</label>
+<label><input id="stress" type="checkbox" checked>Reazione allo stress</label></div>
+<div class="row"><button id="restart">↻ Riavvia con queste regole</button><button id="swap">Inverti la sfera viola</button></div><p id="info"></p>
+<p class="dim">Le impostazioni si applicano al riavvio. L’inversione agisce subito, anche in pausa. A parità di seme e regole la velocità cambia soltanto la visualizzazione.</p></details>
+<details><summary>Guida al laboratorio e limiti</summary>
+<p>Avvia a 1×, poi premi Contatto per fermarti alla prossima interazione. Passo avanza di un singolo istante. Ciclo arriva subito alla fine del riposo e si ferma all’inizio della luce successiva. A 1× scorrono 30 passi al secondo. MAX calcola a blocchi per mantenere reattivi i comandi e salta i fotogrammi intermedi. La simulazione si sospende quando la scheda è nascosta.</p>
+<p>Ogni ciclo dura 900 passi, con tre fasi di luce da 250 e 150 di riposo. Una sfera viola vale +16 alla luce, 0 al crepuscolo e −16 al buio. Inverti scambia luce e buio. Azzurro vale +10, rosa −12. Il sensore conosce tipo, posizione e luce. L’effetto viene rivelato solo al contatto. Il contatore energia è limitato a 100, il modello impara l’effetto nominale. A zero si conta un esaurimento e si riparte da 50 mantenendo i ricordi.</p>
+<p>Ogni agente ha un predittore lineare con nove pesi per le combinazioni colore-luce e tre per il colore. Un errore elevato aumenta la correzione. Conserva fino a 48 episodi recenti. Nel riposo il ripasso favorisce gli episodi sorprendenti. Le simulazioni opzionali usano previsioni interne per valutare due contatti futuri e orientano la scelta successiva senza diventare dati reali.</p>
+<p>Gli agenti scelgono una sfera tra quelle disponibili usando distanza, novità e casualità. Ricerca di energia aggiunge il beneficio atteso, con peso maggiore quando l’energia è bassa. Lo stress è una traccia dei danni recenti che accentua la prudenza. Per un controllo privo di entrambe le spinte disattiva entrambe le caselle. Strategia e sensori sono progettati. Qui non si misura la coscienza.</p>
+<p>Il segnale è un numero continuo con significato prefissato. Al contatto il compagno riceve una stima del risultato per quel colore e quella luce, oppure un valore casuale di controllo. Viene usato per scegliere, senza alterare i pesi. Non è un linguaggio emergente. Le stime nella tabella mostrano i soli pesi personali.</p>
+<p>Confronta prove allo stesso passo e con più semi. L’errore medio assoluto si riferisce ai contatti realmente avvenuti, quindi dipende anche dalle scelte. Il CSV conserva gli ultimi 5.000 contatti e inversioni. Il riavvio o la chiusura azzerano la prova. Tutto funziona localmente.</p></details>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),g=$('stage').getContext('2d'),colors=['#bc8aff','#5cbafa','#ff789a'],names=['viola','azzurra','rosa'],light=['Luce','Crepuscolo','Buio','Riposo'],spots=[[125,110,0],[374,78,1],[598,130,2],[570,357,0],[325,374,2],[105,315,1]],inks=['#7ff4c9','#ffca72'];
+let t,agents,rev,cfg,logs,rows,count,rate=1,run=true,acc=0,clock=0,measured=0,frames=0;
+function rng(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+const phase=()=>Math.min(3,Math.floor(t%900/250)),sign=v=>(v>0?'+':'')+v.toFixed(1),clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+function log(s){logs.unshift([t,s]);logs.length=Math.min(5,logs.length)}
+function record(row){rows[count++%5000]=row}
+function reset(){
+ cfg={seed:clamp(Math.trunc(+$('seed').value)||1,1,999999),sleep:$('sleep').value,comm:$('comm').value,energy:$('survive').checked,stress:$('stress').checked};
+ $('seed').value=cfg.seed;t=0;rev=false;acc=0;logs=[];rows=[];count=0;
+ agents=[0,1].map(i=>({i,x:275+i*170,y:220,e:65,s:0,w:Array(12).fill(0),seen:Array(9).fill(0),msg:[],plan:Array(9).fill(0),mem:[],r:rng(cfg.seed+12345*i),rr:rng(cfg.seed+54321+i),noise:rng(cfg.seed+203+i),target:-1,last:-1,err:0,n:0,zero:0,trail:[],pulse:0,desc:'In esplorazione',replays:0}));
+ log('Inizio della prova · seme '+cfg.seed);agents.forEach(choose);draw()
+}
+const predict=(a,j)=>a.w[j]+a.w[9+Math.floor(j/3)];
+function learn(a,j,v){let d=v-predict(a,j);a.w[j]+=.28*d;a.w[9+Math.floor(j/3)]+=.08*d}
+function choose(a){
+ let best=-Infinity;
+ spots.forEach(([x,y,c],i)=>{
+ let r=a.r(),j=3*c+phase();if(i===a.last)return;
+ let v=predict(a,j),m=a.msg[j];if(m!==undefined)v+=(m-v)*.45/(1+a.seen[j]);
+ let score=18*r+11/Math.sqrt(1+a.seen[j])-.014*Math.hypot(x-a.x,y-a.y);
+ if(cfg.energy)score+=(v+.22*a.plan[j])*(1.3-a.e/150);
+ if(cfg.stress)score+=a.s*Math.min(v,0);
+ if(score>best){best=score;a.target=i}
+ })
+}
+function rest(a){
+ if(cfg.sleep==='off'||!a.mem.length)return;
+ let ep=a.mem[Math.floor(a.rr()*a.mem.length)],alt=a.mem[Math.floor(a.rr()*a.mem.length)];
+ if(alt.importance>ep.importance)ep=alt;
+ learn(a,ep.j,ep.v);a.replays++;a.desc='Ripasso · '+names[Math.floor(ep.j/3)];
+ if(cfg.sleep==='dream'){
+ let j=Math.floor(a.rr()*9),v=predict(a,j),future=predict(a,3*Math.floor(j/3)+(j+1)%3);
+ a.plan[j]=clamp(a.e+v+.6*future,0,100)-a.e;
+ a.desc='Simula · '+names[Math.floor(j/3)]+' '+sign(a.plan[j])
+ }
+}
+function tick(){
+ t++;let p=phase(),u=t%900;
+ if([0,250,500,750].includes(u))log(light[p]+' · ciclo '+(1+Math.floor(t/900)));
+ for(let a of agents){
+ a.s*=.994;if(a.pulse)a.pulse--;
+ if(p===3){if(u===750){a.desc='Riposo';a.trail=[]}if(t%5===0)rest(a);continue}
+ if(u===0)a.desc='Risveglio';if(u===0||u===250||u===500)choose(a);
+ a.e-=.036;
+ let [x,y,c]=spots[a.target],dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy);
+ a.angle=Math.atan2(dy,dx);
+ if(t%3===0){a.trail.push([a.x,a.y]);if(a.trail.length>24)a.trail.shift()}
+ if(d>29){a.x+=3.8*dx/d;a.y+=3.8*dy/d}
+ else{
+ let j=3*c+p,v=c===0?(1-p)*16*(rev?-1:1):c===1?10:-12,pre=predict(a,j),err=Math.abs(v-pre);
+ a.e=Math.min(100,a.e+v);a.s=clamp(a.s+Math.max(0,-v)/20,0,1);a.n++;a.err+=err;
+ a.desc=names[c]+' '+sign(pre)+' → '+sign(v);log('AB'[a.i]+' · '+a.desc);a.pulse=18;
+ a.mem.push({j,v,importance:err+Math.abs(v)*.25});if(a.mem.length>48)a.mem.shift();
+ a.seen[j]++;learn(a,j,v);
+ if(cfg.comm!=='off')agents[1-a.i].msg[j]=cfg.comm==='on'?predict(a,j):32*a.noise()-16;
+ record([t,'AB'[a.i],light[p],names[c],pre.toFixed(4),v,a.e.toFixed(2),rev?1:0]);
+ a.last=a.target;choose(a)
+ }
+ if(a.e<=0){a.e=50;a.zero++;log('AB'[a.i]+' · energia esaurita')}
+ }
+}
+function circle(x,y,r,col,stroke=0){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(stroke){g.strokeStyle=col;g.lineWidth=stroke;g.stroke()}else{g.fillStyle=col;g.fill()}}
+function line(x,y,X,Y,col){g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+function draw(){
+ let p=phase();g.setTransform(2,0,0,2,0,0);
+ let bg=g.createRadialGradient(320,180,4,320,180,470);bg.addColorStop(0,['#215356','#40374e','#112645','#292346'][p]);bg.addColorStop(1,'#06151e');g.fillStyle=bg;g.fillRect(0,0,720,460);
+ for(let i=12;i<720;i+=24)for(let j=12;j<460;j+=24)circle(i,j,1.1,'#ffffff28');
+ g.font='bold 20px system-ui';g.textAlign='center';
+ for(let [x,y,c] of spots){
+ let col=colors[c],sz=c?15:19;
+ circle(x,y,sz+10,col+'20');circle(x,y,sz+6,col+'66',1.4);
+ let grad=g.createRadialGradient(x-6,y-8,1,x,y,sz);grad.addColorStop(0,'#fff');grad.addColorStop(.4,col);grad.addColorStop(1,col+'88');circle(x,y,sz,grad);
+ }
+ if(cfg.comm!=='off'&&agents.some(a=>a.pulse)){let [a,b]=agents;line(a.x,a.y,b.x,b.y,'#efefffa0')}
+ for(let a of agents){
+ let col=inks[a.i],{x,y}=a,[X,Y,c]=spots[a.target];
+ if(p!==3){g.setLineDash([6,8]);line(x,y,X,Y,col+'88');g.setLineDash([])}
+ a.trail.forEach(([u,v],i)=>{circle(u,v,i*.26,col+'44')});
+ if(a.pulse)circle(x,y,45-a.pulse,col+'88',2);
+ circle(x,y,24,'#061c28');circle(x,y,23,col+'55',3);
+ g.beginPath();g.arc(x,y,23,-Math.PI/2,Math.PI*2*a.e/100-Math.PI/2);g.strokeStyle=col;g.lineWidth=4;g.stroke();
+ circle(x,y,17,col);g.fillStyle='#061c28';g.fillText('AB'[a.i],x,y+7);
+ if(p===3){g.fillStyle=col;g.fillText('z Z',x+26,y-28)}else circle(x+Math.cos(a.angle||0)*27,y+Math.sin(a.angle||0)*27,4,col)
+ }
+ $('clock').textContent='Ciclo '+(1+Math.floor(t/900))+' · '+t+' passi';
+ $('phase').textContent=light[p]+' · '+(p===3?900-t%900:250-t%250)+' passi residui';
+ $('speed').textContent=run?(rate===0?'MAX':rate+'×')+' · '+Math.round(measured)+' p/s':'In pausa';
+ $('agents').innerHTML=agents.map((a,i)=>'<article class="pad"><h2 style="color:'+inks[i]+'">Organismo '+'AB'[i]+'</h2><p>Energia '+Math.ceil(a.e)+'%</p><progress max="100" value="'+a.e+'" style="accent-color:'+inks[i]+'"></progress><p>'+(p===3?'In riposo':'Verso '+names[spots[a.target][2]])+'</p><div class="dim">'+(p===3?'Attività':'Previsto → reale')+'</div><b>'+a.desc+'</b><hr>Contatti '+a.n+'<br>Errore medio '+(a.n?(a.err/a.n).toFixed(2):'—')+'<br>Stress '+Math.round(100*a.s)+'%<br>Esaurimenti '+a.zero+'<br>Ripassi '+a.replays+'</article>').join('');
+ $('log').innerHTML=logs.map(([time,s])=>'<div><span class="tag">'+time+'</span>　'+s+'</div>').join('');
+ $('est').innerHTML=[0,1,2].map(j=>'<div class="row"><span>'+light[j]+'</span>'+agents.map((a,i)=>'<b style="color:'+inks[i]+'">'+'AB'[i]+' '+(a.seen[j]?sign(predict(a,j)):'—')+'</b>').join('')+'</div>').join('');
+ $('play').textContent=run?'Ⅱ Pausa':'▶ Avvia';
+ $('info').textContent='Prova attiva · seme '+cfg.seed+' · viola '+(rev?'invertita':'normale');
+}
+function pause(){run=false;acc=0;draw()}
+$('play').onclick=()=>{run=!run;acc=0;draw()};
+$('step').onclick=()=>{tick();pause()};
+$('cycle').onclick=()=>{do{tick()}while(t%900);pause()};
+$('next').onclick=()=>{let before=count;do{tick()}while(count===before);pause()};
+$('restart').onclick=()=>{run=false;reset()};
+$('swap').onclick=()=>{rev=!rev;log('Viola '+(rev?'invertita':'normale'));record([t,'-',light[phase()],'inversione','','','',+rev]);draw()};
+for(let v of [.1,.5,1,4,16,0]){
+ let b=document.createElement('button');b.textContent=v?v+'×':'MAX';if(v===1)b.className='on';
+ b.onclick=()=>{for(let x of $('rates').children)x.className='';b.className='on';rate=v;run=true;acc=0;draw()};$('rates').append(b)
+}
+$('csv').onclick=()=>{
+ let a=document.createElement('a'),list=count>5000?rows.slice(count%5000).concat(rows.slice(0,count%5000)):rows;
+ let s='passo,agente,fase,oggetto,previsione,effetto,energia,inversione,seme,riposo,segnale,ricerca_energia,stress\n'+list.map(r=>r.concat(Object.values(cfg)).join(',')).join('\n');
+ a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='Engram-'+cfg.seed+'-'+t+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+let last=performance.now(),render=0;
+function frame(now){
+ let dt=Math.min(100,now-last);last=now;
+ if(run&&!document.hidden){
+ let old=t;
+ if(rate===0){let end=performance.now()+9;do{for(let j=0;j<64;j++)tick()}while(performance.now()<end)}
+ else{acc+=dt*.03*rate;while(acc>=1){tick();acc--}}
+ frames+=t-old;clock+=dt;
+ if(clock>500){measured=frames*1000/clock;frames=clock=0}
+ if(now-render>32){draw();render=now}
+ }
+ requestAnimationFrame(frame)
+}
+reset();requestAnimationFrame(frame)
+</script></html>

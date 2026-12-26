@@ -1,0 +1,84 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plasticità • Esperimento 01</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 16px 60px;max-width:920px;background:#101823;color:#eff4fa;font:16px/1.5 system-ui}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-.04em;margin:8px 0}small,b{color:#74e4c5}small{letter-spacing:.13em}p{color:#c3d0df;margin:8px 0 16px}button,input{font:inherit;border:1px solid #53667a;border-radius:8px;padding:10px;background:#1a293a;color:white}button{cursor:pointer}button:first-child{background:#75e4c6;color:#102735;font-weight:700}button:disabled{opacity:.45}input{width:80px}nav,section{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}article,details{padding:16px;background:#192637;border-radius:12px;flex:1;min-width:220px}article strong{display:block;font-size:18px}canvas{width:100%;height:100px;margin:10px 0;border-radius:6px}summary{cursor:pointer;font-weight:bold}i{color:#ffbc83;font-style:normal}hr{border:0;border-top:1px solid #35485a}#step{font-variant-numeric:tabular-nums}details{margin-top:16px}
+</style>
+<small>LABORATORIO NEURALE　 /　 01</small>
+<h1>Imparare senza dimenticare</h1>
+<p>Tre copie della stessa rete hanno imparato a scegliere un intervento in sala A. In sala B il criterio cambia. Prima di avviare la prova, prova a prevedere quale rete conserverà meglio ciò che sa.</p>
+<nav><button id="all">Completa la prova</button><button id="one">+ 1 esperienza</button><button id="ten">+ 10</button></nav>
+<nav><label>Seme <input type="number" value="42" id="seed" min="1" max="99999"></label><label>Ricordi <input type="number" id="mem" min="0" max="160" value="16"></label><button id="reset">Ricomincia</button></nav>
+<p id="step"></p><section id="cards"></section>
+<p>Le curve mostrano l’accuratezza sui test in <b>sala A</b> e in <i>sala B</i> da 0 a 100%. Ogni linea orizzontale centrale indica il 50%. I test restano separati dall’allenamento.</p>
+<div id="result" aria-live="polite"></div>
+<details><summary>Replica su 100 semi</summary><p>Prova i semi da 1 a 100 usando 16 ricordi. Il calcolo richiede qualche secondo e lascia intatta la prova manuale.</p><button id="run">Calcola le medie</button><p id="avg" aria-live="polite"></p></details>
+<details open><summary>Come leggere la prova</summary>
+<p>Due ingressi simulano la sala e lo sbilanciamento timbrico di un segnale. La scelta è binaria. In A si interviene se il valore è positivo, in B se è negativo. La regola è inventata per provocare interferenza. Non vengono elaborati file audio.</p>
+<p>La rete fissa conserva i pesi iniziali dopo aver imparato A. La seconda modifica i pesi di uscita quando sbaglia o è poco sicura. La terza applica lo stesso criterio e dopo ogni nuova esperienza riesamina anche un esempio scelto ciclicamente dai primi ricordi di A. Il ripasso richiede quindi lavoro extra.</p>
+<p>Prova con 0 ricordi. Le due reti plastiche devono coincidere. Poi imposta 16 e premi Ricomincia. Cambia il seme per verificare quanto conta il caso. Ricaricando la pagina si riparte da zero.</p></details>
+<details><summary>Architettura e limiti</summary><p>Due ingressi, 24 neuroni tanh con 72 coefficienti casuali fissi inclusi i bias, uscita sigmoide con 25 coefficienti addestrabili inizializzati a zero. Discesa del gradiente sulla perdita logaritmica, passo 0,12. Si aggiorna se la probabilità assegnata alla risposta corretta è inferiore a 0,8. La soglia è scelta dal progettista.</p>
+<p>La fase iniziale usa 160 esempi di A per 4 passaggi. Seguono 160 esempi di B e due test fissi bilanciati di 400 casi ciascuno. L’indicatore Δ è la distanza euclidea dai pesi di uscita dopo A. Il codice è nel sorgente HTML, senza librerie esterne. Per isolare l’effetto dei ricordi dal calcolo aggiuntivo, in una prova successiva aggiungere un controllo che ripete solo esempi di B.</p></details>
+<script>
+const el=id=>document.getElementById(id), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+let nets,B,tests,n,k,seed;
+function predict(w,x){return 1/(1+Math.exp(-dot(w,x)))}
+function learn(w,[x,y]){
+ const p=predict(w,x);
+ if(Math.abs(y-p)<=.2)return 0;
+ for(let j=0;j<w.length;j++)w[j]+=.12*(y-p)*x[j];
+ return 1
+}
+function score(w){return tests.map(set=>set.reduce((s,[x,y])=>s+Number((dot(w,x)>=0)==y),0)/4)}
+function init(s,m){
+ seed=s;k=m;n=0;
+ let r=s;function rand(){r=(Math.imul(1664525,r)+1013904223)>>>0;return r/4294967296}
+ const h=Array.from({length:24},()=>[rand()*2-1,rand()*3-1.5,rand()*2-1]);
+ function sample(room,t){return [[1,...h.map(([a,b,c])=>Math.tanh(room*a+b*t+c))],Number(room*t<0)]}
+ const A=Array.from({length:160},()=>sample(-1,rand()*2-1));
+ B=Array.from({length:160},()=>sample(1,rand()*2-1));
+ tests=[-1,1].map(room=>Array.from({length:400},(_,i)=>sample(room,(i-199.5)/200)));
+ const w=Array(25).fill(0);
+ for(let e=0;e<4;e++)for(const a of A)learn(w,a);
+ const start=score(w);
+ nets=['Fissa','Plastica','Con ripasso'].map(name=>({name,w:w.slice(),hist:[start],updates:0}));
+ nets[2].memory=A.slice(0,k)
+}
+function advance(count,trace=true){
+ for(let end=Math.min(n+count,B.length);n<end;n++){
+  for(let i=1;i<=2;i++){
+   const a=nets[i];a.updates+=learn(a.w,B[n]);
+   if(i===2&&k)a.updates+=learn(a.w,a.memory[n%k]);
+   if(trace)a.hist.push(score(a.w))
+  }
+  if(trace)nets[0].hist.push(nets[0].hist[0])
+ }
+}
+function draw(){
+ el('step').textContent='Sala B · '+n+' / 160 esperienze　·　Seme '+seed+'　·　'+k+' ricordi';
+ for(const id of ['one','ten','all'])el(id).disabled=n===160;
+ el('cards').replaceChildren();
+ for(const a of nets){
+ const box=document.createElement('article'),[u,v]=a.hist.at(-1),d=Math.hypot(...a.w.map((x,j)=>x-nets[0].w[j]));
+ box.innerHTML='<strong>'+a.name+'</strong><b>A　'+u+'%</b>　<i>B　'+v+'%</i><canvas width="480" height="200"></canvas>'+a.updates+' aggiornamenti<br>Δ pesi　'+d.toFixed(3);
+ el('cards').append(box);const g=box.querySelector('canvas').getContext('2d');
+ g.fillStyle='#0f1926';g.fillRect(0,0,480,200);g.fillStyle='#465666';g.fillRect(0,100,480,2);
+ ['#74e4c5','#ffbc83'].forEach((color,j)=>{g.strokeStyle=color;g.lineWidth=4;g.beginPath();a.hist.forEach((v,t)=>g.lineTo(4+2.95*t,196-1.92*v[j]));g.stroke();g.fillStyle=color;g.fillRect(2+2.95*n,193-1.92*a.hist.at(-1)[j],6,6)})
+ }
+ const diff=nets[2].hist.at(-1).map((v,j)=>v-nets[1].hist.at(-1)[j]);
+ el('result').textContent=n?'Differenza con ripasso rispetto alla rete plastica in punti percentuali • A '+diff[0]+'　 B '+diff[1]:'Le tre copie partono dagli stessi pesi.';
+}
+function reset(){init(Math.min(99999,Math.max(1,Math.floor(+el('seed').value)||1)),Math.min(160,Math.max(0,Math.floor(+el('mem').value)||0)));el('seed').value=seed;el('mem').value=k;draw()}
+el('reset').onclick=reset;
+for(const [id,count] of [['one',1],['ten',10],['all',160]])el(id).onclick=()=>{advance(count);draw()};
+el('run').onclick=()=>{
+ const saved=[nets,B,tests,n,k,seed], sums=Array(6).fill(0);
+ try{
+ for(let i=1;i<=100;i++){
+ init(i,16);advance(160,false);
+ nets.flatMap(a=>score(a.w)).forEach((v,j)=>sums[j]+=v)
+ }
+ el('avg').innerText=nets.map((a,i)=>a.name+' • A '+(sums[i*2]/100).toFixed(2)+'% • B '+(sums[i*2+1]/100).toFixed(2)+'%').join('\n')
+ }finally{[nets,B,tests,n,k,seed]=saved}
+}
+reset()
+</script></html>
