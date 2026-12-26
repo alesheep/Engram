@@ -7,11 +7,13 @@ Progetto sperimentale di Ale, sviluppato in dialogo con ChatGPT. La direzione a 
 ## Riprendere il lavoro in cinque minuti
 
 1. Scarica [Engram.html](Engram.html) con il pulsante Download raw file e aprilo in un browser con JavaScript. Funziona offline. Su Android usa un browser che esegua HTML locale. L’anteprima del codice su GitHub non esegue il laboratorio.
-2. Nella 10 seleziona «Arrivo di C» e poi «Prima scrittura». La traccia 5001 mostra la regola corretta. La 4001 mostra il primo tentativo. Per confrontare le regole sugli stessi episodi usa le barre sotto la traccia.
-3. Leggi il [diario dai bunker alla plasticità](docs/diario.md), il [piano iniziale](docs/10-protocollo.md), la [correzione](docs/10-verifica.md) e i [risultati della 10](docs/10.md). I laboratori precedenti restano disponibili scorrendo la pagina.
-4. Per riprendere la ricerca parti dall’ipotesi 11 alla fine del diario.
+2. Nella 11 confronta i regolatori nei tre scenari. Inserisci un testo o una breve registrazione, premi Memorizza, poi Svuota ingresso. Confronta Solo semi e Semi + correzioni.
+3. Leggi il [diario](docs/diario.md), il [piano 11](docs/11-protocollo.md) e i [risultati 11](docs/11.md). Scorrendo trovi anche i laboratori precedenti.
+4. Per riprendere la ricerca parti dall’ipotesi 12 alla fine del diario.
 
 ## Stato della ricerca
+
+La 11A impara quando modificare la memoria. La politica prudente riduce le scritture del 33,82% rispetto alla 10 nello scenario misto, con un piccolo costo di accuratezza. La 11B apprende prototipi per testo e audio. Il richiamo esatto richiede anche residui. La compressione tradizionale rimane più efficace sui due campioni.
 
 La 10 recupera due competenze note senza cambiare i pesi, con il 93,17% di scelte corrette sui 64 semi di verifica. Un terzo lettore può imparare quando entrambi i precedenti sbagliano spesso insieme. Si risparmiano aggiornamenti, ma le soglie sono prestabilite e il rumore può ancora provocare scritture inutili.
 
@@ -29,11 +31,12 @@ La 08 compone fino a otto trasformazioni dopo addestramento su zero, una o due. 
 | [Plasticità 09](dati/09-plasticita.csv) | 448 righe, sette strategie, incluse le verifiche di controllo |
 | [Pesi 09](dati/esempio09.json) | Esempio del seme 4001 prima e dopo l’adattamento congiunto |
 | [Dati 10](dati/10.csv) e [verifica](dati/10-verifica.csv) | Recupero, adattamento, rumore, aperture e aggiornamenti |
+| [Regolatori 11A](dati/11-verifica.csv) e [semi 11B](dati/11-semi.csv) | [Prototipi e pacchetti](dati/semi11/) per le prove di decodifica |
 | [Sorgenti](src/) | Modello, esperimento, controlli, statistica e interfaccia |
 
 ## Riproduzione sul Mac
 
-Dalla radice del clone, con Node.js 24 e Python 3, senza pacchetti aggiuntivi, esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–10 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
+Dalla radice del clone, con Node.js 24 e Python 3 e NumPy per la 11B (verificato con NumPy 2.3.5), esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–11 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
 
 ```sh
 node src/check.js
@@ -45,6 +48,14 @@ node src/prova10.js
 node src/prova10.js --verifica
 python3 src/stats10.py
 python3 src/stats10.py --verifica
+node src/prova11.js --train
+node src/prova11.js
+node src/prova11.js --train --prudente
+node src/prova11.js --prudente
+python3 src/stats11.py
+python3 src/stats11.py --prudente
+python3 src/semi11.py
+node src/test11.js
 python3 src/build.py
 git diff --stat
 ```

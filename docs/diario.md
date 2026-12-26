@@ -84,3 +84,11 @@ Ale ha richiamato il valore di conservare un’esperienza senza riscrivere i pes
 ### 11 · Proposta
 
 Tenere nascosto il livello di affidabilità dei riscontri. Alternare cambi del mondo e cambi della qualità del feedback separatamente e insieme. Confrontare le soglie fisse della 10 con un regolatore che stimi il rumore recente, con budget di aggiornamenti comparabile. Misurare false aperture, scritture dopo il ritorno ad A, accuratezza e ritardo sul primo C. Un regolatore che eviti le scritture smettendo di apprendere fallisce lo scopo.
+
+### 11 · Imparare quando scrivere e come rappresentare
+
+Ale ha proposto di trasformare token di documenti o audio in semi selezionati dalla rete per condensare l’esperienza e richiamarla. Abbiamo separato la politica che autorizza l’aggiornamento dal modo di codificare il ricordo. La [prova 11](11.md) mostra che una politica appresa può risparmiare scritture a costo di una risposta più lenta ai cambiamenti. La rete competitiva apprende prototipi riutilizzabili. La ricostruzione esatta richiede anche l’ordine e le differenze. L’esperimento non dimostra che un prototipo abbia un significato autonomo.
+
+### 12 · Ipotesi da verificare
+
+Integrare i due filoni. Confrontare un dizionario immutabile con uno che possa creare un nuovo prototipo quando il costo dei residui ripetuti supera il costo di memorizzarlo. Proteggere i ricordi vecchi verificandone la decodifica dopo ogni cambiamento. Contare anche versioni dei pesi, indici e correzioni. Separare il test di fedeltà letterale da quello semantico, usando parafrasi e coppie quasi identiche con una negazione o un numero cambiato. Nel dominio audio misurare distintamente transienti, silenzi e porzioni sostenute.
