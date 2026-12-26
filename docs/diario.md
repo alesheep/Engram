@@ -114,3 +114,11 @@ Il [resoconto](12.md) separa l’ipotesi iniziale dai controlli esplorativi. Non
 ### 13 · Ipotesi da verificare
 
 Far apprendere quali ricordi dipendono da un dato cambiato, anziché fornire l’indice del ponte. Passare a percorsi con tratti condivisi, cambi multipli, costi e portate variabili e molte decisioni consecutive. Misurare il costo totale dell’aggiornamento compresa l’identificazione della novità. Confrontare stato continuo, messaggi da otto bit e predizione diretta a budget fisso. Verificare sempre quanti piani diventano errati perché una memoria obsoleta non è stata invalidata.
+
+### 13 · Il concetto di esperienza
+
+Ale ha sintetizzato l’obiettivo come sviluppo di un concetto di esperienza. La [prova 13](13.md) suggerisce una distinzione. Gli episodi sono le osservazioni passate. L’esperienza utilizzabile è la relazione appresa che permette di decidere oggi che cosa ricontrollare. Sul mondo conosciuto la rete recupera le dipendenze e le riusa per una domanda nuova. Quando la mappa cambia, il recupero indiscriminato diventa un rischio. Aggiornare una sola memoria migliora la risposta al presente ma peggiora quella sul passato. La questione della plasticità torna al centro del progetto.
+
+### 14 · Ipotesi da verificare
+
+Far tornare l’agente nel primo mondo dopo la trasformazione. Confrontare una sola memoria riscritta, due mappe con selezione appresa dai riscontri e un riferimento che conosce il contesto. Inserire falsi allarmi e intervalli senza cambiamenti. Chiedere quando conviene controllare, quando recuperare una vecchia mappa e quando crearne una nuova. Misurare il prezzo totale di acquisizione, errori nel ritorno, false aperture, spazio e persistenza. Verificare anche la scelta di controlli locali quando è osservabile solo l’esito di una via alla volta.

@@ -7,11 +7,13 @@ Progetto sperimentale di Ale, sviluppato in dialogo con ChatGPT. La direzione a 
 ## Riprendere il lavoro in cinque minuti
 
 1. Scarica [Engram.html](Engram.html) con il pulsante Download raw file e aprilo in un browser con JavaScript. Funziona offline. Su Android usa un browser che esegua HTML locale. L’anteprima del codice su GitHub non esegue il laboratorio.
-2. Nella 12 premi «Cambia il ponte» sul seme 12003 per vedere il passaggio da A3 a B3. Il seme 12001 mostra un errore. Varia il carico, poi confronta prima scelta, revisione e costo totale nelle barre.
-3. Leggi il [diario](docs/diario.md), il [piano 12](docs/12-protocollo.md), l’[estensione](docs/12-estensione.md) e i [risultati 12](docs/12.md). Scorrendo trovi anche i laboratori precedenti.
-4. Per riprendere la ricerca parti dall’ipotesi 13 alla fine del diario.
+2. Nella 13, al passo 520, confronta «Memoria invariata» e «Controllo ogni 8 passi». Al passo 513 cambia la mappa. Confronta la memoria corretta e quella mescolata anche nel compito nuovo.
+3. Leggi il [diario](docs/diario.md), il [piano 13](docs/13-protocollo.md), la [prova di ripasso](docs/13-estensione.md) e i [risultati 13](docs/13.md). Scorrendo trovi anche i laboratori precedenti.
+4. Per riprendere la ricerca parti dall’ipotesi 14 alla fine del diario.
 
 ## Stato della ricerca
+
+La 13 apprende quali vie dipendono da ciascun segmento. In 32 mondi stabili la memoria completa riproduce le decisioni del ricalcolo controllando il 21,50% delle vie. Quando cambiano i collegamenti occorre rivedere le associazioni. Il ripasso permanente costa più del ricalcolo. Una nuova prova mostra il compromesso tra aggiornare la memoria e preservare la mappa originaria.
 
 La 12 trova un vantaggio nel riuso di risultati locali. Sulle mappe più ampie la memoria discreta accelera la revisione di 34,67× e l’intera coppia di scelte di 3,22× rispetto alla sequenza esplicita. Il criterio di 10× su entrambe le decisioni non è raggiunto. Un margine appreso consente a un lettore di confrontare due alternative nuove anche con soli 8 bit.
 
@@ -35,11 +37,12 @@ La 08 compone fino a otto trasformazioni dopo addestramento su zero, una o due. 
 | [Dati 10](dati/10.csv) e [verifica](dati/10-verifica.csv) | Recupero, adattamento, rumore, aperture e aggiornamenti |
 | [Regolatori 11A](dati/11-verifica.csv) e [semi 11B](dati/11-semi.csv) | [Prototipi e pacchetti](dati/semi11/) per le prove di decodifica |
 | [Decisioni 12](dati/12-decisioni.csv) e [verifica](dati/12-verifica.csv) | [Trasferimento](dati/12-trasferimento.csv), [riposo](dati/12-riposo.csv), [router](dati/12-router.csv) |
+| [Decisioni 13](dati/13-decisioni.csv) e [ripasso](dati/13-ripasso.csv) | [Memoria](dati/13-memoria.json), [legami](dati/13-legami.csv), [trasferimento](dati/13-trasferimento.csv) |
 | [Sorgenti](src/) | Modello, esperimento, controlli, statistica e interfaccia |
 
 ## Riproduzione sul Mac
 
-Dalla radice del clone, con Node.js 24 e Python 3 e NumPy per la 11B (verificato con NumPy 2.3.5), esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–12 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
+Dalla radice del clone, con Node.js 24 e Python 3 e NumPy per la 11B (verificato con NumPy 2.3.5), esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–13 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
 
 ```sh
 node src/check.js
@@ -67,11 +70,17 @@ node src/router12.js
 python3 src/stats12.py
 python3 src/analisi12.py
 python3 src/analisi12.py dati/12-replica.csv
+node src/prova13.js
+node src/prova13.js --ripasso
+node src/trasferimento13.js
+python3 src/stats13.py
+python3 src/stats13.py --ripasso
+python3 src/stats13.py --trasferimento
 python3 src/build.py
 git diff --stat
 ```
 
-I tempi della 12 e il monitor che li incorpora variano fra esecuzioni. Per la 08 la statistica stampa per ogni metrica la media, due errori standard, la mediana e il massimo. Una diversa implementazione delle funzioni trigonometriche può produrre minime differenze numeriche che si propagano nell’ottimizzazione. Confronta anche i risultati aggregati.
+I tempi delle versioni 12 e 13 e il monitor che incorpora quelli della 12 variano fra esecuzioni. Per la 08 la statistica stampa per ogni metrica la media, due errori standard, la mediana e il massimo. Una diversa implementazione delle funzioni trigonometriche può produrre minime differenze numeriche che si propagano nell’ottimizzazione. Confronta anche i risultati aggregati.
 
 ## Regola di continuità
 
