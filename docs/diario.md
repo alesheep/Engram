@@ -106,3 +106,11 @@ Definiamo un seme come una configurazione interna candidata a rappresentare una 
 - **Sogno e pesi.** Separare simulazioni durante la scelta da ripasso durante il riposo. A pari budget confrontare ripasso di episodi reali e traiettorie latenti immaginate, includendo un riferimento senza riposo. Tenere distinte le fonti e misurare gli errori di previsione sul mondo reale simulato. Dopo il riposo azzerare lo stato di lavoro e la memoria degli episodi, conservare solo i pesi e confrontare con il checkpoint precedente. Verificare anche la conservazione delle capacità della 09.
 
 Riferimenti di progetto: [Coconut](https://arxiv.org/abs/2412.06769), [profondità ricorrente](https://arxiv.org/abs/2502.05171), [Dreamer](https://arxiv.org/abs/1912.01603), [Decision Transformer](https://arxiv.org/abs/2106.01345) e [Diffuser](https://arxiv.org/abs/2205.09991). Decisione, instradamento del calcolo e generazione per diffusione sono ipotesi distinte. La scelta di un'architettura specifica resta aperta.
+
+### 12 · Risultati e scelta di progetto
+
+Il [resoconto](12.md) separa l’ipotesi iniziale dai controlli esplorativi. Non è emerso un vantaggio generale di 10× nell’eliminare simboli intermedi. Una revisione locale può essere molto veloce quando l’agente conserva ciò che ha già verificato e sa che cosa è cambiato. Il valore continuo ha un altro vantaggio. Permette di rispondere a una domanda nuova sul margine di sicurezza dei ponti. Una rappresentazione di otto bit ne conserva quasi tutta l’utilità in questa prova. Il regolatore di esclusione appreso ha scartato vie valide. Il ripasso di esperienze ha funzionato meglio dell’autoetichettatura.
+
+### 13 · Ipotesi da verificare
+
+Far apprendere quali ricordi dipendono da un dato cambiato, anziché fornire l’indice del ponte. Passare a percorsi con tratti condivisi, cambi multipli, costi e portate variabili e molte decisioni consecutive. Misurare il costo totale dell’aggiornamento compresa l’identificazione della novità. Confrontare stato continuo, messaggi da otto bit e predizione diretta a budget fisso. Verificare sempre quanti piani diventano errati perché una memoria obsoleta non è stata invalidata.

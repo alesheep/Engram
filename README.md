@@ -7,11 +7,13 @@ Progetto sperimentale di Ale, sviluppato in dialogo con ChatGPT. La direzione a 
 ## Riprendere il lavoro in cinque minuti
 
 1. Scarica [Engram.html](Engram.html) con il pulsante Download raw file e aprilo in un browser con JavaScript. Funziona offline. Su Android usa un browser che esegua HTML locale. L’anteprima del codice su GitHub non esegue il laboratorio.
-2. Nella 11 confronta i regolatori nei tre scenari. Inserisci un testo o una breve registrazione, premi Memorizza, poi Svuota ingresso. Confronta Solo semi e Semi + correzioni.
-3. Leggi il [diario](docs/diario.md), il [piano 11](docs/11-protocollo.md) e i [risultati 11](docs/11.md). Scorrendo trovi anche i laboratori precedenti.
-4. Per riprendere la ricerca parti dall’ipotesi 12 alla fine del diario.
+2. Nella 12 premi «Cambia il ponte» sul seme 12003 per vedere il passaggio da A3 a B3. Il seme 12001 mostra un errore. Varia il carico, poi confronta prima scelta, revisione e costo totale nelle barre.
+3. Leggi il [diario](docs/diario.md), il [piano 12](docs/12-protocollo.md), l’[estensione](docs/12-estensione.md) e i [risultati 12](docs/12.md). Scorrendo trovi anche i laboratori precedenti.
+4. Per riprendere la ricerca parti dall’ipotesi 13 alla fine del diario.
 
 ## Stato della ricerca
+
+La 12 trova un vantaggio nel riuso di risultati locali. Sulle mappe più ampie la memoria discreta accelera la revisione di 34,67× e l’intera coppia di scelte di 3,22× rispetto alla sequenza esplicita. Il criterio di 10× su entrambe le decisioni non è raggiunto. Un margine appreso consente a un lettore di confrontare due alternative nuove anche con soli 8 bit.
 
 La 11A impara quando modificare la memoria. La politica prudente riduce le scritture del 33,82% rispetto alla 10 nello scenario misto, con un piccolo costo di accuratezza. La 11B apprende prototipi per testo e audio. Il richiamo esatto richiede anche residui. La compressione tradizionale rimane più efficace sui due campioni.
 
@@ -32,11 +34,12 @@ La 08 compone fino a otto trasformazioni dopo addestramento su zero, una o due. 
 | [Pesi 09](dati/esempio09.json) | Esempio del seme 4001 prima e dopo l’adattamento congiunto |
 | [Dati 10](dati/10.csv) e [verifica](dati/10-verifica.csv) | Recupero, adattamento, rumore, aperture e aggiornamenti |
 | [Regolatori 11A](dati/11-verifica.csv) e [semi 11B](dati/11-semi.csv) | [Prototipi e pacchetti](dati/semi11/) per le prove di decodifica |
+| [Decisioni 12](dati/12-decisioni.csv) e [verifica](dati/12-verifica.csv) | [Trasferimento](dati/12-trasferimento.csv), [riposo](dati/12-riposo.csv), [router](dati/12-router.csv) |
 | [Sorgenti](src/) | Modello, esperimento, controlli, statistica e interfaccia |
 
 ## Riproduzione sul Mac
 
-Dalla radice del clone, con Node.js 24 e Python 3 e NumPy per la 11B (verificato con NumPy 2.3.5), esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–11 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
+Dalla radice del clone, con Node.js 24 e Python 3 e NumPy per la 11B (verificato con NumPy 2.3.5), esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–12 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
 
 ```sh
 node src/check.js
@@ -56,11 +59,19 @@ python3 src/stats11.py
 python3 src/stats11.py --prudente
 python3 src/semi11.py
 node src/test11.js
+node src/prova12.js
+node src/verifica12.js
+node src/verifica12.js --replica
+node src/trasferimento12.js
+node src/router12.js
+python3 src/stats12.py
+python3 src/analisi12.py
+python3 src/analisi12.py dati/12-replica.csv
 python3 src/build.py
 git diff --stat
 ```
 
-Per la 08 la statistica stampa per ogni metrica la media, due errori standard, la mediana e il massimo. Una diversa implementazione delle funzioni trigonometriche può produrre minime differenze numeriche che si propagano nell’ottimizzazione. Confronta anche i risultati aggregati.
+I tempi della 12 e il monitor che li incorpora variano fra esecuzioni. Per la 08 la statistica stampa per ogni metrica la media, due errori standard, la mediana e il massimo. Una diversa implementazione delle funzioni trigonometriche può produrre minime differenze numeriche che si propagano nell’ottimizzazione. Confronta anche i risultati aggregati.
 
 ## Regola di continuità
 
