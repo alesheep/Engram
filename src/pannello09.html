@@ -1,0 +1,58 @@
+<style>
+#lab9{margin:0 0 24px}#lab9 h2{font-size:clamp(21px,3vw,30px);line-height:1.16}
+#lab9 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#lab9 article{min-width:0;background:#102427;border:1px solid #2d494b;border-radius:18px;padding:16px}
+#lab9 label{display:block;margin-bottom:12px}#lab9 select{max-width:100%;margin:4px 0}
+#lab9 p{max-width:78ch}#lab9 .m{height:8px;background:#243f43;border-radius:5px;margin:4px 0 8px;overflow:hidden}
+#lab9 .m i{display:block;height:100%}#lab9 .r{display:flex;justify-content:space-between;font-size:13px;gap:5px}
+#lab9 b{font-variant-numeric:tabular-nums}#lab9 h3{margin:13px 0 5px}
+@media(max-width:740px){#lab9 .pair{grid-template-columns:1fr}}
+</style>
+<section id="lab9">
+<div class="tag">09 / MEMORIA PLASTICA</div><h2>Imparare una regola nuova. Ricordare la prima.</h2>
+<p>Dopo otto movimenti la rete sceglie il rifugio più vicino. Nel mondo B la posizione finale si riflette come in uno specchio. Quanto resta del mondo A?</p>
+<label>Risultati <select id="seed9"><option value="">Media delle 64 reti</option></select></label>
+<div class="pair"><article>
+<div class="tag">01 / TRASFERIMENTO</div><h3>Quale informazione riceve il lettore?</h3>
+<label>Esempi di A <select id="n9"><option>16</option><option selected>64</option><option>256</option></select></label>
+<label><input type="checkbox" id="noise9"> Raddoppia i disturbi nel test</label>
+<div id="bars9"></div>
+<p>Il lettore impara a scegliere usando la geometria dei rifugi e una delle cinque fonti. Anche la sola geometria offre qualche indizio.</p>
+<button id="t9">CSV trasferimento</button>
+</article><article>
+<div class="tag">02 / PLASTICITÀ</div><h3>Dopo 256 esempi di A</h3>
+<label>Strategia per B<br><select id="choice9"></select></label>
+<div id="compare9"></div>
+<p id="note9"></p><p id="change9"></p>
+<small>La variazione dei pesi è la distanza euclidea fra i valori prima e dopo B. Il lettore decide, la rete interna aggiorna la rappresentazione.</small>
+<p><button id="p9">CSV plasticità</button></p></article></div>
+<p>Le barre mostrano l’accuratezza su 512 prove per rete. I controlli esplorano risultati registrati. La scelta del contesto, quando prevista, è fornita dall’esterno.</p>
+<hr><h2>Laboratorio interattivo · ENGRAM 08</h2></section>
+<script>
+(()=>{
+const data=/*CSV9*/,el=id=>document.getElementById(id+'9');
+const modes={fermo:['Tutto congelato','Nessun aggiornamento dopo A.'],lettore:['Solo lettore','Cambiano soltanto i sette pesi che decidono quale rifugio scegliere.'],interna:['Rete e lettore','Cambiano insieme la rappresentazione e la regola di scelta.'],solo_rete:['Solo rete interna','Controllo aggiuntivo. Il lettore resta identico, cambia solo la rete che costruisce lo stato.'],ripasso:['Ripasso al 50%','Metà degli aggiornamenti ripete esperienze di A.'],separato:['Due lettori, contesto corretto','Un segnale esterno sceglie il lettore giusto. I pesi di A restano intatti.'],errato:['Due lettori, contesto errato','Il selettore sceglie sempre il lettore sbagliato.']};
+for(let i=4001;i<=4064;i++)el('seed').add(new Option('Seme '+i,i));
+for(const [k,[name]] of Object.entries(modes))el('choice').add(new Option(name,k));
+el('choice').value='interna';
+const [T,P]=data.map(csv=>csv.trim().split('\n').slice(1).map(l=>l.split(',')));
+function mean(rows,k,j,n){
+ const a=rows.filter(x=>x[1]===k&&(!n||x[2]===n)&&(!el('seed').value||el('seed').value===x[0]));
+ return a.reduce((s,x)=>s+Number(x[j]),0)/a.length;
+}
+const fmt=x=>x.toFixed(2).replace('.',',');
+function bar(title,v,c='#78f3cd'){
+ return '<div class="r"><span>'+title+'</span><b>'+fmt(v*100)+'%</b></div><div class="m"><i style="background:'+c+';width:'+v*100+'%"></i></div>';
+}
+function draw(){
+ const n=el('n').value,m=el('choice').value;
+ el('bars').innerHTML=Object.entries({stato:'Stato della 08',casuale:'Rete casuale',scambio:'Altro episodio',sensori:'Sensori iniziali',vero:'Coordinate vere'}).map(([k,l])=>bar(l,mean(T,k,el('noise').checked?4:3,n),k==='stato'?'#78f3cd':'#88aec9')).join('');
+ el('compare').innerHTML=['fermo',m].map((k,i)=>'<h3>'+(i?'Dopo':'Prima')+' di apprendere B</h3>'+bar('Mondo A',mean(P,k,2))+bar('Mondo B',mean(P,k,3),'#ffcb83')).join('');
+ el('note').textContent=modes[m][1];
+ el('change').textContent='Perdita su A in punti percentuali: '+fmt(100*mean(P,m,4))+'. Variazione dei pesi del lettore: '+fmt(mean(P,m,5))+'. Rete interna: '+fmt(mean(P,m,6))+'.';
+}
+for(const k of ['seed','noise','choice','n'])el(k).onchange=draw;
+['t','p'].forEach((k,i)=>el(k).onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data[i]],{type:'text/csv'}));a.download=['09-trasferimento.csv','09-plasticita.csv'][i];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+draw();
+})();
+</script>

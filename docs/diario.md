@@ -1,6 +1,14 @@
 # Quaderno di ricerca · ENGRAM
 
-## Da dove siamo partiti
+## Dai bunker alla plasticità dei pesi
+
+Il punto di partenza indicato da Ale è stata la discussione sulle notizie di bunker privati alle Hawaii, in Nuova Zelanda e nella Napa Valley. Come conciliare l’ottimismo pubblico degli imprenditori tecnologici con precauzioni private estreme? Che responsabilità hanno verso chi subirebbe gli effetti delle loro decisioni? E come potrebbe una famiglia proteggersi da interruzioni dei servizi essenziali? Quelle notizie hanno motivato la conversazione. Qui non ne abbiamo verificato la portata e non le usiamo per dedurre che qualcuno conosca in anticipo un disastro.
+
+Il discorso è passato alle capacità dei laboratori di IA, alle possibili accelerazioni della ricerca e all’alternativa tra aumentare le dimensioni di una rete e farle usare meglio le proprie risorse. Ale ha formulato il passaggio decisivo immaginando due copie dello stesso modello, identiche all’avvio, che dovrebbero differenziarsi grazie alla propria storia. Se la storia è solo un testo recuperato all’occorrenza, che cosa rimane nell’organismo quando quel testo scompare?
+
+L’ipotesi fondante di ENGRAM è che alcune esperienze possano cambiare direttamente i pesi di una rete e lasciare tracce che sopravvivano al riavvio. Da qui la scelta di partire da una piccola IA ispezionabile e di verificare nel suo mondo quali esperienze selezionare, quali pesi proteggere, quando consolidare e quando rivedere ciò che si è imparato. Semiotica e stato continuo sono due tappe di questa ricerca. Distinguiamo il contenuto momentaneo delle attivazioni, i cambiamenti durevoli dei parametri e i file che servono per ripristinarli.
+
+## Domande di ricerca
 
 Una conversazione sulla sicurezza collettiva, sul rapporto fra ottimismo tecnologico e precauzioni private e sulla responsabilità di chi sviluppa IA ha fatto emergere una domanda più concreta. Quali meccanismi potrebbero produrre capacità nuove e come distinguerle dalle aspettative di chi le osserva? Le ipotesi su tecnologie riservate, rischi futuri e accelerazione ricorsiva restano fuori dai risultati sperimentali.
 
@@ -54,8 +62,17 @@ Nel [CSV](../dati/07.csv) la media sulle combinazioni nuove è 75,12% con due po
 
 [Protocollo, analisi e limiti](08.md). Si passa dalla comunicazione fra due reti alla memoria di lavoro di una sola. Il compito cambia, quindi non esiste una graduatoria diretta fra la percentuale della 07 e l’errore della 08. La nuova rete è un banco di prova isolato. I pesi delle versioni precedenti non vengono ereditati.
 
-## 09 · Proposta da verificare
+## 09 · Proposta originale dalla 08
 
 Congelare la rete e usare lo stesso stato per un nuovo compito, per esempio scegliere quale di due rifugi è più vicino dopo una sequenza. Fornire al nuovo lettore solo lo stato e le posizioni dei rifugi. Confrontare con lettori identici su stato casuale, sensori grezzi, stato scambiato e coordinate vere. Pareggiare esempi, dimensioni ove possibile e aggiornamenti. Tenere separati semi e traiettorie di verifica. Usare classi bilanciate, riportare accuratezza e differenze appaiate per seme. Se il vantaggio scompare su nuovi disturbi o sul nuovo compito, ridimensionare l’ipotesi di concetto riutilizzabile.
 
 Successivamente confrontare a parità di budget un canale continuo e uno discreto addestrati entrambi da zero, togliere la struttura bilineare, provare due organismi che apprendono canali propri, quindi reinserire memoria persistente e riposo nel vivario. Misurare separatamente previsione, trasferimento, consumo, oblio e comportamento senza ricompensa esplicita di sopravvivenza. Un buon punteggio da solo non basta a stabilire intenzionalità, coscienza o autonomia morale.
+
+
+### 09 · Esito e decisione
+
+Il [protocollo](09-protocollo.md) è stato registrato prima delle prove. Il [resoconto](09.md) distingue l’esperimento iniziale dal controllo aggiuntivo sui soli pesi interni. Lo stato della 08 è riutilizzabile per scegliere rifugi. Il passaggio da A a B mostra un conflitto fra aggiornare e conservare. La separazione dei lettori risolve il conflitto solo quando un segnale esterno identifica il contesto. Rimane aperta la selezione autonoma delle esperienze significative.
+
+### 10 · Ipotesi da testare
+
+Alternare A → B → A senza etichetta esterna, con durate imprevedibili. Prima della decisione i due mondi producono le stesse osservazioni, quindi la rete dovrà usare gli esiti recenti. Dare al sistema il solo riscontro di successo o insuccesso e confrontare memoria degli errori recenti, aggiornamento indiscriminato e selettore informato. Inserire anche errori occasionali senza cambio di mondo. Misurare il tempo di riadattamento, i falsi cambi, le modifiche dei pesi e la capacità di tornare ad A dopo un riavvio. Se basta un singolo errore a cancellare una competenza, il meccanismo è troppo fragile.

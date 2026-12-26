@@ -80,6 +80,6 @@ function train(seed,N=800){
  }
  return w;
 }
-return {train,truth,example,mat,rng,infer,gradient};
+return {sensors,train,truth,example,mat,rng,infer,gradient};
 })();
 if(typeof module!=='undefined')module.exports=E8;
