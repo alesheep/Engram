@@ -109,6 +109,23 @@ function selector(b,old,x,flag,cautious){
   for(let j=0;j<R;j++)if(b.w[i*R+j]>=.5)flag[j]=1;
  }
 }
+function consolidate(b,events,episode,method){
+ const [x,y,a,z]=episode;
+ let bound=0;
+ for(let i=0;i<S;i++)bound+=Math.abs(x[i]-y[i]);
+ for(let j=0;j<R;j++)if(Math.abs(a[j]-z[j])>bound){
+  events.length=0;return [0,1];
+ }
+ update(b,...episode);
+ if(method==='filtro')return [1,0];
+ const n=Math.min(4,events.length);
+ for(let i=0;i<n;i++){
+  const prior=events[events.length-1-Math.floor(i*events.length/n)];
+  update(b,...(method==='ripeti'?episode:prior));
+ }
+ events.push(episode);if(events.length>16)events.shift();
+ return [1+n,0];
+}
 const options={
  completo:{full:true},indice:{oracle:true},vuoto:{h:0},breve:{h:64},medio:{h:256},
  prudente:{h:256,cautious:true},esperto:{},mescolato:{h:'mix'},
@@ -118,6 +135,7 @@ function run(env,hist,change,mode,observe,checkpoint){
  const cfg=options[mode],format=cfg.format||'real';
  let b=copy(hist[cfg.h??1024]),costs=new Uint16Array(R),values=format==='real'?new Float64Array(R):new Uint8Array(R);
  const flag=new Uint8Array(R);
+ let events=[],updates=0,rejected=0;
  let auditX=env.frames[0].costs,auditY,checksum=0,steps=0;
  for(let t=0;t<=T;t++){
   const phase=+(change&&t>T/2),x=env.frames[t],read=env.inspect[phase];
@@ -130,18 +148,24 @@ function run(env,hist,change,mode,observe,checkpoint){
   let count=0;
   for(let j=0;j<R;j++)if(flag[j]){read(x,j,costs,values,format);count++}
   if(audit){
-   if(t&&cfg.adapt)update(b,auditX,x.costs,auditY,costs);
+   if(t&&cfg.adapt){
+    if(cfg.memory){
+     const [u,r]=consolidate(b,events,[auditX,x.costs,auditY,costs.slice()],mode);
+     updates+=u;rejected+=r;
+    }else{update(b,auditX,x.costs,auditY,costs);updates++}
+   }
    auditX=x.costs;auditY=costs.slice();
   }
   const action=choose(costs,values,format);checksum+=action;steps+=count;
-  if(observe&&t)observe(t,action,count,costs,values,flag,b,format);
+  if(observe&&t)observe(t,action,count,costs,values,flag,b,format,updates,rejected);
   if(checkpoint&&t===T/2){
-   const q=checkpoint(JSON.stringify([serialize(b),[...costs],[...values],[...auditX],[...auditY]]));
-   const [memory,c,v,ax,ay]=JSON.parse(q);
+   const q=checkpoint(JSON.stringify([serialize(b),[...costs],[...values],[...auditX],[...auditY],events.map(e=>e.map(a=>[...a]))]));
+   const [memory,c,v,ax,ay,history]=JSON.parse(q);
+   events=history.map(e=>e.map((a,i)=>i<2?Uint8Array.from(a):Uint16Array.from(a)));
    b=restore(memory);costs=Uint16Array.from(c);values=Float64Array.from(v);
    auditX=Uint8Array.from(ax);auditY=Uint16Array.from(ay);
   }
  }
- return {steps,checksum,b};
+ return {steps,checksum,b,updates,rejected};
 }
 module.exports={R,S,L,T,history,serialize,restore,choose,env,options,run};
