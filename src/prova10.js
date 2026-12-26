@@ -76,6 +76,8 @@ function feedback(s,f,{votes,choice},success){
  }
  learn(heads[2],rec);return 1;
 }
+module.exports={pretrain,episode,init,decide,feedback,learn,predict};
+if(require.main===module){
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'engram10-'));
 const rows=[],trace=[];
 function run(seed,model,blocks,scenario,noise,mode,restart=false,record=false){
@@ -132,3 +134,4 @@ try{
  csv(second?'10-verifica':'10','seed,scenario,rumore,strategia,blocco,mondo,n,corrette,contesto,attesa,censura,cambi,aggiornamenti,creazioni',rows);
  csv(second?'10-traccia-verifica':'10-traccia','passo,mondo,lettore,corretto,feedback_invertito,errori_A,errori_B,aggiornamenti,comuni',trace);
 }finally{fs.rmSync(dir,{recursive:true})}
+}

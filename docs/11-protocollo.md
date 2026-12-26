@@ -9,3 +9,7 @@ Confronto appaiato con regola 10, terzo lettore sempre aggiornato e solo recuper
 ## B · Dai token ai semi e ritorno
 
 Chiamare seme un prototipo appreso da una rete competitiva. Separare tre obiettivi: somiglianza, ricostruzione esatta e compressione netta. Apprendere dizionari per blocchi di byte UTF-8 e di campioni PCM usando documenti del progetto e segnali diagnostici sintetici. Verificare su docs/10.md e nuovi segnali audio, mai usati per addestrare. Provare più dimensioni di blocco. Confrontare soli indici e indici con residui compressi che consentono il recupero esatto. Contare intestazioni, modello condiviso e costo del primo invio. Confrontare con DEFLATE tramite zlib sullo stesso input. Verificare uguaglianza byte per byte dopo salvataggio e decodifica. Misurare anche accuratezza dei byte di testo e rapporto segnale/errore audio. La somiglianza non è una misura del significato. Nessun presupposto che un seme contenga un concetto.
+
+## Estensione esplorativa A2 · formulata dopo A
+
+Il primo obiettivo tollera aperture premature in 64 casi su 64. Ripetere la ricerca sugli stessi semi di sviluppo penalizzando di 4 punti un'apertura anticipata. L'informazione sulla novità è disponibile solo al valutatore in addestramento. Confrontare entrambi i regolatori congelati e la 10 su nuovi semi 8001–8064. Verificare che diminuiscano le aperture inutili anche nei mondi noti e controllare il costo su C. A2 resta distinta dal criterio principale.
