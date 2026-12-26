@@ -47,3 +47,9 @@ if __name__=='__main__' and not extra:
  compare('cambio','verifica','different','revisione',(3,4))
  compare('cambio','verifica','different','revisione',(4,))
  compare('cambio','completo','us','revisione')
+if __name__=='__main__' and '--trasferimento' in sys.argv:
+ d=list(csv.DictReader(open('dati/13-trasferimento.csv')))
+ for m in ['originale','cambiata','altra']:
+  for k in ['64','256','1024','mix','revision']:
+   a=[100*float(r['punti'])/int(r['n']) for r in d if r['mappa']==m and r['memoria']==k]
+   print(m,k,ci(a))
