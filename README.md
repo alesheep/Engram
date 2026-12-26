@@ -85,3 +85,7 @@ I tempi delle versioni 12 e 13 e il monitor che incorpora quelli della 12 varian
 ## Regola di continuità
 
 Conserva i dati originali. Aggiorna il monitor principale, il diario e questa pagina a ogni ciclo. Usa Git per le revisioni. L’archivio iniziale recupera file anteriori alla creazione della repo. Le date dei commit documentano l’importazione. Non includere credenziali, informazioni personali estranee o dati di altri progetti. Il diario è una sintesi ragionata dei materiali disponibili e delle discussioni sul progetto. Le trascrizioni integrali e alcuni log intermedi non erano disponibili.
+
+## Controlli esterni e confronti aggiuntivi
+
+La [revisione dopo la 13](docs/revisione.md) riporta i nuovi riferimenti per 10, 11A e 13, gli intervalli e le ipotesi da discutere prima del passaggio a un modello linguistico.
