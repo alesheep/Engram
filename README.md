@@ -9,9 +9,11 @@ Progetto sperimentale di Ale, sviluppato in dialogo con ChatGPT. La direzione a 
 1. Scarica [Engram.html](Engram.html) con il pulsante Download raw file e aprilo in un browser con JavaScript. Funziona offline. Su Android usa un browser che esegua HTML locale. L’anteprima del codice su GitHub non esegue il laboratorio.
 2. Nella 13, al passo 520, confronta «Memoria invariata» e «Controllo ogni 8 passi». Al passo 513 cambia la mappa. Confronta la memoria corretta e quella mescolata anche nel compito nuovo.
 3. Leggi il [diario](docs/diario.md), il [piano 13](docs/13-protocollo.md), la [prova di ripasso](docs/13-estensione.md) e i [risultati 13](docs/13.md). Scorrendo trovi anche i laboratori precedenti.
-4. Per riprendere la ricerca parti dall’ipotesi 14 alla fine del diario.
+4. Nella 14 confronta 2 e 8 relazioni, poi seleziona «Ognuna da sola». Vedi [piano](docs/14-protocollo.md), [controlli](docs/14-controllo.md) e [risultati](docs/14.md).
 
 ## Stato della ricerca
+
+La 14 verifica se una singola direzione interna permette di trasferire una relazione. A otto relazioni tre superano le soglie medie, nessuna le supera in tutte le reti. Il monitor riporta separatamente la riuscita e la conservazione delle altre risposte. [Dati](dati/14.csv) · [Controlli](dati/14-controllo.csv) · [Codice](src/14.py)
 
 La 13 apprende quali vie dipendono da ciascun segmento. In 32 mondi stabili la memoria completa riproduce le decisioni del ricalcolo controllando il 21,50% delle vie. Quando cambiano i collegamenti occorre rivedere le associazioni. Il ripasso permanente costa più del ricalcolo. Una nuova prova mostra il compromesso tra aggiornare la memoria e preservare la mappa originaria.
 
@@ -42,7 +44,7 @@ La 08 compone fino a otto trasformazioni dopo addestramento su zero, una o due. 
 
 ## Riproduzione sul Mac
 
-Dalla radice del clone, con Node.js 24 e Python 3 e NumPy per la 11B (verificato con NumPy 2.3.5), esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–13 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
+Dalla radice del clone, con Node.js 24 e Python 3 e NumPy per la 11B e la 14 (verificato con NumPy 2.3.5), esegui i comandi seguenti. La prova riscrive i CSV delle versioni 08–14 e i pesi di esempio. La compilazione incorpora i CSV nel monitor. Per un confronto pulito usa un clone senza modifiche.
 
 ```sh
 node src/check.js
@@ -76,6 +78,8 @@ node src/trasferimento13.js
 python3 src/stats13.py
 python3 src/stats13.py --ripasso
 python3 src/stats13.py --trasferimento
+python3 src/14.py
+python3 src/14.py --extra
 python3 src/build.py
 git diff --stat
 ```

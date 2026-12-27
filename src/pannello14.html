@@ -1,0 +1,38 @@
+<style>
+#lab14{margin-bottom:32px}#lab14 h2{line-height:1.15}#lab14 select{max-width:100%;margin:4px 0 12px}
+#lab14 .grid14{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px}
+#lab14 article{padding:14px;background:#102427;border:1px solid #2d494b;border-radius:14px}
+#lab14 .b14{display:grid;grid-template-columns:82px 1fr 54px;align-items:center;font-size:13px;margin:6px 0}
+#lab14 i{background:#263e41;border-radius:6px;overflow:hidden}#lab14 i span{display:block;height:8px}
+#lab14 .b14 b{text-align:right;font-variant-numeric:tabular-nums}#lab14 p{max-width:76ch}
+</style>
+<section id="lab14">
+<div class="tag">14 / INTERVENTI SULLO STATO INTERNO</div>
+<h2>Sa rispondere. Possiamo trasferire ciò che ha imparato?</h2>
+<p>Per ogni relazione cambiamo una sola componente dello stato della rete. Il donatore ha una verità opposta e riceve la domanda inversa. Copiare la sua risposta darebbe sempre il risultato sbagliato, se il donatore risponde correttamente.</p>
+<label>Prova &nbsp;<select id="mode14">
+<option value="1">1 · Limite</option><option value="2">2 · Aggiungi vicinanza</option>
+<option value="4">4 · Aggiungi somma e segni</option><option value="8" selected>8 · Tutte insieme</option>
+<option value="solo">Controllo · Ognuna da sola</option><option value="scala">8 · Stessa scala</option><option value="ridge">8 · Direzione da regressione</option>
+</select></label>
+<div class="tag" id="status14" aria-live="polite"></div>
+<p>Base misura la risposta ordinaria. Trapianto misura la risposta voluta dopo lo scambio. Netto richiede anche che tutte le altre risposte restino uguali. Casuale usa una direzione a caso di pari lunghezza.</p>
+<div class="grid14" id="cards14"></div>
+<p>Le soglie si applicano alle medie di 12 reti. Servono base ≥95%, trapianto ≥85%, vantaggio ≥30 punti sul casuale e al massimo 5% di cambiamenti per altra risposta. Il netto è una verifica aggiuntiva. Nessun test su testo o LLM.</p>
+</section>
+<script>
+(()=>{
+const data=/*DATA14*/,el=id=>document.getElementById(id+'14'),fmt=x=>x.toFixed(1).replace('.',',')+'%'
+const rule=['x > y','|x − y| < 0,6','x + y > 0','x e y dello stesso segno','x² + y² < 0,64','|x| < 0,5','|x| > |y|','max(x, y) > 0,4']
+function draw(){
+ const key=el('mode').value, rows=data[key]
+ el('status').textContent=rows.filter(r=>r[1]).length+' su '+rows.length+' superano le soglie medie'
+ el('cards').innerHTML=rows.map(([name,pass,count,a,t,n,c,e],i)=>{
+ const bar=(label,x,color)=>'<div class="b14">'+label+'<i><span style="background:'+color+';width:'+x+'%"></span></i><b>'+fmt(x)+'</b></div>'
+ return '<article><div class="row"><strong>'+name+'</strong><span style="color:'+(pass?'#78f3cd':'#ffc184')+'">'+(pass?'Superata':'Sotto soglia')+'</span></div>'+rule[i]+bar('Base',a,'#8dcfff')+bar('Trapianto',t,'#78f3cd')+bar('Netto',n,'#c7abff')+bar('Casuale',c,'#ffc184')+'<small>'+count+'/12 reti superano le soglie'+(['solo','1'].includes(key)?'':' · '+fmt(e)+' effetti collaterali')+'</small></article>'
+ }).join('')
+}
+el('mode').onchange=draw
+draw()
+})()
+</script>

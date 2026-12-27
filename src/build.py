@@ -59,3 +59,20 @@ transfer={m:{k:statistics.mean(100*float(r['punti'])/int(r['n']) for r in rec if
 trace=Path('dati/13-traccia-ripasso.csv').read_text()
 p13=Path('src/pannello13.html').read_text().replace('/*DATA13*/',json.dumps([trace,hist,transfer]))
 page.write_text(page.read_text().replace('Ragionamento latente 12','Esperienza 13',1).replace('>12</span>','>13</span>',1).replace('>DECISIONE<','>ESPERIENZA<',1).replace('</header>','</header>'+p13,1))
+with open('dati/14.csv') as table, open('dati/14-controllo.csv') as checks:
+    main14,extra14=list(csv.DictReader(table)),list(csv.DictReader(checks))
+assert len(main14)==180 and len(extra14)==288
+data14={}
+for key in ['1','2','4','8','solo','scala','ridge']:
+    rows=[r for r in main14+extra14 if r.get('modo',r['k'])==key]
+    data14[key]=[]
+    for name in dict.fromkeys(r['relazione'] for r in rows):
+        group=[r for r in rows if r['relazione']==name]
+        assert len(set(r['seed'] for r in group))==12
+        vals=[[float(r[f]) for f in ('base','trapianto','netto','casuale','collaterali')] for r in group]
+        avg=list(map(statistics.mean,zip(*vals)))
+        def ok(a,t,n,c,e):
+            return a>=95 and t>=85 and t-c>=30 and e<=5
+        data14[key].append([name,ok(*avg),sum(ok(*v) for v in vals),*avg])
+p14=Path('src/pannello14.html').read_text().replace('/*DATA14*/',json.dumps(data14))
+page.write_text(page.read_text().replace('Esperienza 13','Trapianto 14',1).replace('>13</span>','>14</span>',1).replace('>ESPERIENZA<','>TRAPIANTO<',1).replace('</header>','</header>'+p14,1))

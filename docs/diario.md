@@ -122,3 +122,9 @@ Ale ha sintetizzato l’obiettivo come sviluppo di un concetto di esperienza. La
 ### 14 · Ipotesi da verificare
 
 Far tornare l’agente nel primo mondo dopo la trasformazione. Confrontare una sola memoria riscritta, due mappe con selezione appresa dai riscontri e un riferimento che conosce il contesto. Inserire falsi allarmi e intervalli senza cambiamenti. Chiedere quando conviene controllare, quando recuperare una vecchia mappa e quando crearne una nuova. Misurare il prezzo totale di acquisizione, errori nel ritorno, false aperture, spazio e persistenza. Verificare anche la scelta di controlli locali quando è osservabile solo l’esito di una via alla volta.
+
+## 14 · Che cosa riusciamo a trasferire?
+
+Dopo il confronto con Claude e Kimi, Ale ha scelto di provare i semi prima del passaggio a un LLM, partendo da una situazione semplice e aggiungendo relazioni. La 14 sulle due mappe e gli adattatori linguistici restano ipotesi distinte. Qui la rete riceve coppie di numeri e domande dirette o negate. Per il limite una sola proiezione funziona molto bene. Per la vicinanza la rete sa rispondere anche quando lo scambio fallisce. Con otto relazioni il successo locale può nascondere cambiamenti nelle altre risposte. [Piano](14-protocollo.md) · [Diagnosi](14-controllo.md) · [Risultati](14.md).
+
+Prossima domanda. Quante dimensioni servono per modificare una sola relazione senza alterare le altre? Tenere la rete fissa e confrontare sottospazi di pari dimensione con controlli casuali e con la sostituzione dei sensori. Verificare anche la stessa relazione in posizioni diverse prima di attribuirle un significato indipendente dal canale.
