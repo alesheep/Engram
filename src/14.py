@@ -14,7 +14,7 @@ def evaluate(a,indices):
                 abs(x)<.5,abs(x)>abs(y),np.maximum(x,y)>.4)[i]
     return np.column_stack([rule(i,a[:,2*j],a[:,2*j+1]) for j,i in enumerate(indices)])
 
-def run(job):
+def fit(job):
     k,seed,mode,index=job
     indices=[index] if mode=='solo' else range(k)
     def truth(a):
@@ -51,6 +51,14 @@ def run(job):
             V*=.999
             V+=.001*G**2
             w-=.005*(M/(1-.9**t))/(np.sqrt(V/(1-.999**t))+1e-8)
+    return encode,decode,data,rng
+
+def run(job):
+    k,seed,mode,index=job
+    indices=[index] if mode=='solo' else range(k)
+    def truth(a):
+        return evaluate(a,indices)
+    encode,decode,data,rng=fit(job)
     train,_,labels=data(8192)
     H=encode(train)[1]
     n=2048

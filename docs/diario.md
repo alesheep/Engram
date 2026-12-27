@@ -128,3 +128,7 @@ Far tornare l’agente nel primo mondo dopo la trasformazione. Confrontare una s
 Dopo il confronto con Claude e Kimi, Ale ha scelto di provare i semi prima del passaggio a un LLM, partendo da una situazione semplice e aggiungendo relazioni. La 14 sulle due mappe e gli adattatori linguistici restano ipotesi distinte. Qui la rete riceve coppie di numeri e domande dirette o negate. Per il limite una sola proiezione funziona molto bene. Per la vicinanza la rete sa rispondere anche quando lo scambio fallisce. Con otto relazioni il successo locale può nascondere cambiamenti nelle altre risposte. [Piano](14-protocollo.md) · [Diagnosi](14-controllo.md) · [Risultati](14.md).
 
 Prossima domanda. Quante dimensioni servono per modificare una sola relazione senza alterare le altre? Tenere la rete fissa e confrontare sottospazi di pari dimensione con controlli casuali e con la sostituzione dei sensori. Verificare anche la stessa relazione in posizioni diverse prima di attribuirle un significato indipendente dal canale.
+
+## 14B · Un monitor per il singolo esperimento
+
+Ale ha chiesto una visualizzazione autonoma. [Engram-14B.html](../Engram-14B.html) confronta esclusivamente gli interventi a 1, 2, 4, 8 e 16 dimensioni sulle otto relazioni. La seconda direzione, stimata variando una coppia nota, migliora il netto medio di 16,69 punti. Salire a 16 dimensioni introduce interferenze nel 64,13% dei casi. Prossimo controllo utile, separare il contributo della seconda direzione da quello della conoscenza dei sensori. [Resoconto](14B.md).

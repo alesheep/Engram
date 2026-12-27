@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGRAM 14B · Dimensioni del seme</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:890px;padding:22px 16px 40px;background:#091622;color:#ecf5f8;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums;color-scheme:dark}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #30404e;padding-bottom:15px;letter-spacing:3px;font-weight:800}
+em{font-style:normal;color:#66ecd0}small,label{font:12px/1.5 monospace;letter-spacing:1px;color:#b1c7d7}
+h1{font-size:clamp(25px,5vw,39px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}p{color:#bfd1de;max-width:68ch;margin:6px 0 18px}
+select,button{font:inherit;border:1px solid #415668;background:#122536;color:inherit;border-radius:9px;min-height:44px;padding:6px 12px;cursor:pointer}
+section,details{margin-top:16px;border:1px solid #30475a;padding:clamp(12px,3vw,24px);background:#102131;border-radius:18px}
+strong{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;color:#66ecd0;display:block}
+#rank{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 18px}
+button[aria-pressed=true]{color:#092025;background:#66ecd0;border-color:#66ecd0;font-weight:700}
+#chart{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:176px;border-bottom:1px solid #7891a4;background:repeating-linear-gradient(to top,transparent 0 43px,#263d50 43px 44px);margin-top:16px}
+.col{display:flex;justify-content:center;align-items:end;gap:3px;border-radius:8px 8px 0 0}
+.col.active{background:#ffffff0b;outline:1px solid #577485}
+.col span{width:20%;border-radius:4px 4px 0 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.metric{display:flex;justify-content:space-between;gap:4px;padding:8px 0;border-top:1px solid #30475a;font-size:clamp(13px,3vw,16px)}
+summary{cursor:pointer;font-weight:650}details p{font-size:14px;margin:12px 0}
+#note{margin:8px 0 0;font-size:14px}#diff{max-width:300px;font-size:14px;color:#c6d9e8}
+@media(max-width:500px){body{padding:14px 12px}#chart{height:144px;background-size:auto 36px}header{font-size:14px}p{font-size:14px}}
+</style>
+<header><div>ENGRAM <em>14B</em></div><small>12 RETI · 8 RELAZIONI</small></header>
+<main>
+<h1>Quante dimensioni servono?</h1>
+<p>Proviamo a cambiare una risposta lasciando intatte le altre sette. Seleziona una relazione e confronta le dimensioni del seme.</p>
+<div class="row"><label for="rel">RELAZIONE</label><select id="rel"></select></div>
+<section>
+<div class="row" aria-live="polite"><div><small id="title"></small><strong id="score"></strong></div><div id="diff"></div></div>
+<div id="chart" aria-hidden="true"></div>
+<div id="rank" role="group" aria-label="Dimensioni del seme"></div>
+<div id="metrics"></div>
+<p id="note"></p>
+</section>
+<details><summary>Controlli e metodo</summary>
+<div id="checks"></div>
+<p>Ogni rete ha ricevuto 2.048 esempi nuovi per relazione. La prima direzione separa le medie dei casi veri e falsi. Le successive sono stimate variando la coppia di numeri della relazione durante la calibrazione. La posizione della coppia è nota.</p>
+<p>Il netto richiede la risposta desiderata e nessun cambiamento nelle altre sette, anche se erano errate. Il controllo casuale usa lo stesso numero di dimensioni e spostamenti di pari lunghezza. Il controllo all’ingresso scambia solo i due numeri.</p>
+<p>Il confronto principale riguarda due dimensioni rispetto a una sulla media delle otto relazioni. Intervallo t al 95% sulle differenze fra condizioni nelle 12 reti. Gli altri confronti sono esplorativi. I dati sono sintetici.</p>
+</details>
+</main>
+<script>
+const data=/*STATS*/,by=id=>document.getElementById(id),rel=by('rel');
+let idx=1;
+const fmt=x=>x.toFixed(2).replace('.',','),pct=x=>fmt(x)+'%',signed=x=>(x>0?'+':'')+fmt(x);
+const fields=[['netto','Successo netto','#66ecd0'],['bersaglio','Risposta desiderata','#91baff'],['altre','Altre risposte alterate¹','#ffac7a']];
+for(const key of Object.keys(data))rel.add(new Option(key==='Tutte'?'Media delle otto':key,key));
+const line=(name,value)=>'<div class="metric"><span>'+name+'</span><b>'+pct(value)+'</b></div>';
+function draw(){
+ const rows=data[rel.value],v=rows[idx];
+ by('score').textContent=pct(v.netto);
+ by('title').textContent='NETTO · '+v.rango+(idx?' DIMENSIONI':' DIMENSIONE');
+ by('diff').textContent=idx?signed(v.delta)+' punti rispetto a 1D. Migliorano '+v.wins+' reti su 12.'+(idx===1&&rel.value==='Tutte'?' IC 95% da '+signed(v.delta-v.err)+' a '+signed(v.delta+v.err)+' punti.':''):'Riferimento per misurare il cambiamento a più dimensioni.';
+ by('chart').innerHTML=rows.map((r,i)=>'<div class="col '+(idx===i?'active':'')+'">'+fields.map(([k,n,c])=>'<span style="height:'+r[k]+'%;background:'+c+'"></span>').join('')+'</div>').join('');
+ [...by('rank').children].forEach((b,i)=>b.setAttribute('aria-pressed',idx===i));
+ by('metrics').innerHTML=fields.map(([k,n,c])=>line('<span class="dot" style="background:'+c+'"></span>'+n,v[k])).join('');
+ by('note').textContent='¹ Quota di prove in cui cambia almeno una delle altre sette risposte. Più è bassa, meglio è.';
+ by('checks').innerHTML=[['base','Accuratezza iniziale'],['condizionato','Netto su risposte iniziali corrette'],['casuale','Netto casuale'],['ingresso','Netto scambiando i dati in ingresso'],['stesso','Cambi con donatore di pari verità']].map(([k,n])=>line(n,v[k])).join('');
+}
+data.Tutte.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.rango+'D';b.onclick=()=>{idx=i;draw()};by('rank').append(b)});
+rel.onchange=draw;draw();
+</script></html>

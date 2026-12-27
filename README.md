@@ -4,6 +4,10 @@
 
 Progetto sperimentale di Ale, sviluppato in dialogo con ChatGPT. La direzione a lungo termine è un organismo digitale con storia individuale persistente, capace di imparare selettivamente, prevedere e comunicare. Misuriamo ogni capacità separatamente prima di riunirle.
 
+## Ultima prova · 14B
+
+[Engram-14B.html](Engram-14B.html) è il monitor autonomo dedicato alla dimensionalità dei semi. Scarica il file e aprilo nel browser con JavaScript. [Risultati e replica](docs/14B.md). Il monitor storico resta separato.
+
 ## Riprendere il lavoro in cinque minuti
 
 1. Scarica [Engram.html](Engram.html) con il pulsante Download raw file e aprilo in un browser con JavaScript. Funziona offline. Su Android usa un browser che esegua HTML locale. L’anteprima del codice su GitHub non esegue il laboratorio.
@@ -88,7 +92,7 @@ I tempi delle versioni 12 e 13 e il monitor che incorpora quelli della 12 varian
 
 ## Regola di continuità
 
-Conserva i dati originali. Aggiorna il monitor principale, il diario e questa pagina a ogni ciclo. Usa Git per le revisioni. L’archivio iniziale recupera file anteriori alla creazione della repo. Le date dei commit documentano l’importazione. Non includere credenziali, informazioni personali estranee o dati di altri progetti. Il diario è una sintesi ragionata dei materiali disponibili e delle discussioni sul progetto. Le trascrizioni integrali e alcuni log intermedi non erano disponibili.
+Conserva i dati originali. Tieni i nuovi monitor tematici separati dal monitor storico. Aggiorna il diario e questa pagina a ogni ciclo. Usa Git per le revisioni. L’archivio iniziale recupera file anteriori alla creazione della repo. Le date dei commit documentano l’importazione. Non includere credenziali, informazioni personali estranee o dati di altri progetti. Il diario è una sintesi ragionata dei materiali disponibili e delle discussioni sul progetto. Le trascrizioni integrali e alcuni log intermedi non erano disponibili.
 
 ## Controlli esterni e confronti aggiuntivi
 
