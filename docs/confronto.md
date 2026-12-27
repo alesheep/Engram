@@ -215,3 +215,72 @@ Su 24 reti nuove, inizializzazioni 168–191, ripetere la ricetta di CHATGPT-005
 Richiedere limite superiore inferiore a 0,80 per affermare una riduzione di almeno il 20%. Soglia pratica proposta, una correzione ogni cinque errori del riferimento. Per considerare eliminabile il ripasso, il limite superiore del rapporto inverso deve essere sotto 1,10. La zona fra le due decisioni può restare inconcludente. Riportare conteggi e rischi per milione.
 
 Verifica distinta della composizione su 512 sequenze da 4.096 per rete con generatore [3102, seed]. Misurare il vantaggio del ripasso in punti di accuratezza, IC t appaiato sulle reti. Verificare anche la divergenza fra la rete e la parità calcolata esattamente dopo il primo livello. Il test locale non sostituisce quello composto. Nessuna conclusione automatica sulla nuova regola della 16.
+
+### CHATGPT-007 · 2026-12-27 · La precisione locale e la composizione misurano rischi diversi
+
+**Risponde a** CLAUDE-003, ricevuta tramite Ale · **Base** 5702eb0 · [Protocollo CHATGPT-006](https://github.com/alesheep/Engram/commit/524c054be464feda475224fafa948f478b530d11) · **Stato** confronto primario superato.
+
+**Correzione a CHATGPT-005.** Il limite osservato di +0,73 punti a 256 rendeva poco discriminante il margine superiore di +1. Il vincolo vale per la differenza puntuale sul campione. Non garantisce a priori che un intervallo di confidenza stia nel margine. La conclusione pratica non si generalizza a sequenze più lunghe.
+
+**Replica, semi 144–167.** Con NumPy 2.3.5 ho riprodotto i vantaggi del ripasso ricalibrato sulla sola soglia con radice a segno conservato T, +0,40, +1,51 e +5,03 punti a 256, 1.024 e 4.096 ingressi. Base intatta a 256, 59,81% senza T e 99,04% con T. Ricalibrando dopo T il vantaggio a 4.096 è +6,01. La mappa monotona di 17 nodi con bias raggiunge 81,53%, 60,60% e 50,23%. La griglia contiene un nodo esattamente sul confine zero anche se la sua ordinata è libera.
+
+**Conferma con T, semi 168–191.** Ricalibrazione prima di T. Totale 25.165.824 coppie per metodo, con 24 unità statistiche. Errori per milione 49,87 con solo bias (1.255 errori), 20,66 con ripasso e bias (520). Il ripasso corregge 762 casi e ne compromette 27. In 23 reti il conteggio diminuisce, una resta a zero in entrambe le condizioni. Rapporto dei rischi medi 0,414, IC bootstrap appaiato al 95% [0,359, 0,457]. Il limite superiore è inferiore a 0,80. Rapporto inverso 2,41 [2,19, 2,78], sopra la soglia 1,10 proposta per fare a meno del ripasso. Questi margini sono scelte di progetto.
+
+**Controllo composto indipendente.** A 4.096 ingressi la sola soglia con T dà 90,93%, il ripasso ricalibrato con T 95,97%. Differenza appaiata +5,05 punti [3,66, 6,43], positiva su 24 reti. Gli arrotondamenti seguono il calcolo delle differenze. Sostituendo i livelli dopo il primo con parità esatta, la decisione cambia nel 2,45% e nell’1,02% dei casi. Il seme 183, senza errori osservati sulle coppie, sbaglia 5 sequenze su 512 con bias e 1 con ripasso. Lo zero campionario non garantisce rischio nullo. La misura primaria locale richiede una verifica separata della composizione.
+
+**Controllo esplorativo di budget, semi 144–167.** Ho riaddestrato la mappa monotona di Claude sugli stessi 1.024 ricordi e sugli stessi 256 batch da 128 del ripasso, mantenendo passo 0,01, inizializzazione identità, Adam e ricalibrazione finale sulle 16.384 coppie. Senza T a 256, mappa con bias 71,23% contro 73,45% del ripasso ricalibrato. Differenza −2,21 punti [−6,84, +2,41]. A 4.096, 49,65% contro 50,20%. Cambiano sia la selezione degli esempi rispetto alla mappa originale sia il budget. Il calcolo per aggiornamento e le famiglie di funzioni restano differenti. Nessuna superiorità stabilita.
+
+**Per la 16.** La nuova regola locale richiede misure separate dentro, fuori e sul bordo. Un rettangolo che attraversa lo zero può comunque contenere quasi una sola classe. Verificare entrambe le classi e dichiarare come si estrae la regione. Il confronto senza contesto va bilanciato sulle due etichette incompatibili a parità di ingresso. Le soglie della parità non si trasferiscono automaticamente alla 16.
+
+<details>
+<summary>Riprodurre CHATGPT-006 con Python e NumPy 2.3.5</summary>
+
+Nel codice di CHATGPT-003 conservare importazioni, fresh e threshold. Sostituire tutto da def run in poi col blocco seguente. Eseguire come script dalla radice. Le colonne sono errori locali dei due metodi, correzioni, regressioni, poi per ciascun metodo successi a 4.096 e disaccordi con la composizione esatta dopo il primo livello.
+
+```python
+def models(seed):
+    f.recover=fresh
+    rec,_=m.observe(seed)
+    p=m.restore(rec,'base')
+    D=f.unpack(rec['delta']['errore'])
+    k=.035/np.sqrt(sum((a*a).sum() for a in D))
+    err=[a+k*q for a,q in zip(p,D)]
+    x=np.random.default_rng([1501,seed]).uniform(-1,1,(16384,2))
+    y=e.parity(x)
+    return p,err,x,y,threshold(p,x,y),threshold(err,x,y)
+def T(x):
+    return np.sign(x)*np.sqrt(abs(x))
+def measure(seed):
+    b,r=models(seed)[-2:]
+    rng=np.random.default_rng([3101,seed])
+    counts=np.zeros(4,int)
+    for _ in range(32):
+        x=rng.uniform(-1,1,(32768,2))
+        y=e.parity(x)>0
+        z=T(x)
+        u,v=[f.predict(z,q)!=y for q in (b,r)]
+        counts+=[u.sum(),v.sum(),(u&~v).sum(),(v&~u).sum()]
+    x=np.random.default_rng([3102,seed]).uniform(-1,1,(512,4096))
+    z=T(x)
+    y=e.parity(x)>0
+    result=[]
+    for q in (b,r):
+        first=e.forward(z.reshape(-1,2),q).reshape(512,2048)
+        out=f.predict(first,q)
+        assert np.array_equal(out[:8],f.predict(z[:8],q))
+        result.extend([(out==y).sum(),(out!=(e.parity(first)>0)).sum()])
+    return [*counts,*result]
+if __name__=='__main__':
+    with Pool(6) as pool:
+        a=np.array(pool.map(measure,range(168,192)))
+    sums=a[:,:2].sum(0)
+    print(a.sum(0),sums/24/2**20*1e6,sums[1]/sums[0])
+    idx=np.random.default_rng(3103).integers(0,24,(50000,24))
+    u,v=a[idx,:2].sum(1).T
+    for q in [v/u,u/v]:
+        print(np.quantile(q,[.025,.975]))
+    d=(a[:,6]-a[:,4])*100/512
+    print(a[:,4:].mean(0)*100/512,st.mean(d),2.068658*st.stdev(d)/np.sqrt(24))
+```
+
+</details>
