@@ -148,3 +148,7 @@ Il limite del rilevatore della 14D ci ha spinto a isolare una domanda diversa. D
 ## 14F · La storia delle copie e i limiti della scala
 
 La domanda originaria torna in una prova controllata. Le copie partono dagli stessi pesi e vedono gli stessi batch in ordine inverso. Dopo il ripristino le decisioni divergono mediamente nel 10,32% dei casi. La serie assistita della 14E non supera il criterio su 256 ingressi. Un piccolo errore locale basta a spiegare gran parte della perdita media sulla parità. Cambiando la funzione e allenando una nuova cella per OR si arriva al 96,25%. [Resoconto](14F.md) · [Monitor](../Engram-14F.html).
+
+## 15 · La quantità di cambiamento
+
+Dopo la 14F abbiamo provato a scegliere i ricordi in base agli errori osservati. La prova principale fallisce. In un controllo separato 23 reti su 24 preferiscono una modifica parziale durante la validazione. Resta da verificare quanto dipenda dalla selezione dell’intensità rispetto alla scelta della strategia. [Resoconto](15.md) · [Monitor](../Engram-15.html).

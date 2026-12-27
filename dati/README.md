@@ -46,3 +46,7 @@ Nella serie 14 il successo netto richiede la risposta bersaglio desiderata e la 
 - [Copie](14F-copie.csv) · Disaccordo percentuale, differenza in punti e distanza euclidea dei parametri. [Pesi](14F-copie.json) in ordine di famiglia 48–71, prima ordine iniziale, poi inverso. Formato delle celle come nella 14E.
 - [OR](14F-or.csv) · singolo vale 1 quando le sequenze positive hanno un solo positivo. Sensibilità e specificità in percentuale.
 - [Diagnosi](14F-diagnosi.csv) · Controllo esplorativo a 256, con stima indipendente dell’errore di coppia. [Metodo](../docs/14F.md).
+
+## 15 · Ripasso e persistenza
+
+[Prova principale](15.csv) · [Controllo](15-controllo.csv) · [Pesi](15-pesi.json). n2–n256 e margine sono accuratezze percentuali. Vicini ed errori sono conteggi nell’archivio. Persi e recuperati sono conteggi su 2.048 sequenze da otto. Nel JSON la rete adattata si ricostruisce sommando alla base la differenza del metodo scelta con il fattore di intensità. [Metodo](../docs/15.md).

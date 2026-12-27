@@ -44,3 +44,7 @@ Chiamiamo «seme» la componente dello stato interno che proviamo a trasferire. 
 | [14D · Ingressi e astensione](14D.md) | Al 75% di copertura la selezione guadagna 8,06 punti di successo netto fra i tentativi rispetto al caso. | [Piano](14D-protocollo.md) · [Monitor](../Engram-14D.html) · [Ingressi](../dati/14D-ingressi.csv) · [Quote](../dati/14D.csv) |
 | [14E · Composizione](14E.md) | 14 reti su 24 superano il 90% su otto valori dopo aver visto gruppi da tre e quattro. Con esempi espliciti da due, 24 su 24 in una prova separata. | [Piano](14E-protocollo.md) · [Estensione](14E-estensione.md) · [Monitor](../Engram-14E.html) · [CSV](../dati/14E.csv) |
 | [14F · Scala e copie](14F.md) | A 256 valori le reti assistite raggiungono il 61,80%. Copie con ordine inverso divergono nel 10,32% dei casi. | [Piano](14F-protocollo.md) · [Monitor](../Engram-14F.html) · [Scala](../dati/14F-scala.csv) · [Copie](../dati/14F-copie.csv) |
+
+## 15 · Consolidamento
+
+[Resoconto](15.md) · [Piano](15-protocollo.md) · [Controllo esplorativo](15-controllo.md) · [Monitor](../Engram-15.html) · [Dati](../dati/15.csv). Il ripasso completo peggiora la prestazione. Su un secondo campione la scelta fra aggiornamenti di diversa intensità guadagna 8,44 punti rispetto alla base a 256 ingressi.

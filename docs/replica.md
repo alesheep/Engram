@@ -112,3 +112,15 @@ I tempi delle versioni 12 e 13 e il monitor che incorpora quelli della 12 varian
 ## Regola di continuità
 
 Conserva i dati originali. Tieni i nuovi monitor tematici separati dal monitor storico. Aggiorna il diario e questa pagina a ogni ciclo. Usa Git per le revisioni. L’archivio iniziale recupera file anteriori alla creazione della repo. Le date dei commit documentano l’importazione. Non includere credenziali, informazioni personali estranee o dati di altri progetti. Il diario è una sintesi ragionata dei materiali disponibili e delle discussioni sul progetto. Le trascrizioni integrali e alcuni log intermedi non erano disponibili.
+
+## Solo 15
+
+Dalla radice del progetto con i dati della 14E già presenti, eseguire in ordine i comandi seguenti.
+
+```sh
+python3 src/15.py
+python3 src/check15.py
+python3 src/build15.py
+```
+
+L’ultimo comando basta per rigenerare il monitor dai CSV. L’esito primary False indica che l’ipotesi iniziale non è confermata. [Risultati](15.md).

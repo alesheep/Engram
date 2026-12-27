@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGRAM 15 · Ripasso e memoria</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:890px;padding:22px 16px 40px;background:#091622;color:#ecf5f8;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums;color-scheme:dark}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #30404e;padding-bottom:15px;letter-spacing:3px;font-weight:800}
+em{font-style:normal;color:#66ecd0}small,label{font:12px/1.5 monospace;letter-spacing:1px;color:#b1c7d7}
+h1{font-size:clamp(25px,5vw,39px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}p{color:#bfd1de;max-width:68ch;margin:6px 0 18px}
+select,button{max-width:100%;font:inherit;border:1px solid #415668;background:#122536;color:inherit;border-radius:9px;min-height:44px;padding:6px 12px;cursor:pointer}
+section,details{margin-top:16px;border:1px solid #30475a;padding:clamp(12px,3vw,24px);background:#102131;border-radius:18px}
+strong{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;color:#66ecd0;display:block}
+.track{background:#263f53;border-radius:4px;margin:6px 0 15px;height:9px}
+.track div{height:100%;border-radius:4px}
+h2{font-size:20px;margin:0 0 12px}
+.bar{margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid div{padding:10px;background:#091622;border-radius:10px}
+.grid b{display:block;color:#66ecd0;font-size:23px}
+summary{cursor:pointer}label{display:block;margin:10px 0}
+@media(max-width:500px){body{padding:14px 10px}p,.row,.grid{font-size:14px}small,label{letter-spacing:.5px}}
+</style>
+<header><div>ENGRAM <em>15</em></div><small>24 RETI · MEMORIA</small></header>
+<main><h1>Quanto conviene conservare?</h1>
+<p>Ogni rete incontra 16.384 coppie e ne ripassa 1.024 durante il riposo. Confronta la memoria originale con tre modi di scegliere i ricordi.</p>
+<div class="row"><label for="seed">RETE</label><select id="seed"></select></div>
+<section><h2>Prova principale · modifica intera</h2>
+<select id="length" aria-label="Ingressi"><option value="n256">256 valori</option><option value="n32">32 valori</option><option value="n8">8 valori</option><option value="n4">4 valori</option><option value="n2">2 valori</option><option value="margine">256 · modulo minimo 0,10</option></select>
+<div id="bars"></div>
+<p>Accuratezza nel riconoscere una quantità dispari di valori positivi. Il controllo con modulo minimo allontana da zero gli ingressi più deboli.</p></section>
+<section><h2>Che cosa cambia a otto valori?</h2>
+<select id="method" aria-label="Metodo"><option value="errore">Errori maggiori</option><option value="incertezza">Risposte incerte</option><option value="casuale">Ricordi casuali</option></select>
+<p>Su 2.048 prove, quanti casi cambiano rispetto alla base?</p>
+<div class="grid" id="changes"></div><p id="archive"></p></section>
+<section><h2>Controllo esplorativo · dosare la modifica</h2>
+<p>Su un campione separato di otto valori il selettore sceglie fra base e tre intensità per ciascun metodo. Qui mostriamo il risultato su nuovi esempi.</p>
+<div id="choice"></div><div id="check"></div>
+<small>I campioni di questa sezione sono diversi da quelli della prova principale.</small></section>
+<details><summary>Come leggere il monitor</summary><p>Il monitor visualizza misure salvate. La base rimane separata dai cambiamenti dei 49 pesi. Durante il riposo si aggiornano copie della rete. Il metodo per errore usa il riscontro corretto, quello per incertezza il modulo della risposta. Entrambi includono 512 ricordi casuali.</p></details></main>
+<script>
+const data=/*STATS*/,by=id=>document.getElementById(id),fmt=x=>(+x).toFixed(2).replace('.',','),names={base:'Base',casuale:'Casuale',incertezza:'Incertezza',errore:'Errore'};
+const bar=(t,v,c='#66ecd0')=>'<div class="bar"><div class="row"><span>'+t+'</span><b>'+fmt(v)+'%</b></div><div class="track"><div style="background:'+c+';width:'+v+'%"></div></div></div>';
+by('seed').add(new Option('Media delle 24',-1));
+data.gate.forEach((v,i)=>by('seed').add(new Option('Rete '+v.seed,i)));
+function draw(){
+ const i=+by('seed').value,get=m=>i<0?data.avg[m]:data.groups[m][i],s=get(by('method').value);
+ by('bars').innerHTML=Object.keys(names).map(m=>bar(names[m],get(m)[by('length').value],m==='base'?'#91baff':'#66ecd0')).join('');
+ by('changes').innerHTML='<div>Risposte perse<b>'+fmt(s.persi)+'</b></div><div>Risposte recuperate<b>'+fmt(s.recuperati)+'</b></div>';
+ by('archive').textContent='Fra i 1.024 ricordi, '+fmt(s.vicini)+' contengono almeno un valore con modulo inferiore a 0,10.';
+ const g=data.gate[i],val=k=>i<0?data.gate.reduce((a,r)=>a+Number(r[k]),0)/24:g[k];
+ by('choice').textContent=i<0?'23 reti su 24 scelgono una modifica parziale.':names[g.metodo]+' · intensità '+fmt(g.intensita*100)+'%';
+ by('check').innerHTML=[8,256].map(n=>bar('Base · '+n,val('base'+n),'#91baff')+bar('Scelta · '+n,val('scelta'+n))).join('');
+}
+for(let id of ['seed','length','method'])by(id).onchange=draw;draw();
+</script></html>

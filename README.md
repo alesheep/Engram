@@ -16,12 +16,13 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 14–14D | Possiamo cambiare una sola relazione? | Le reti possono dare risposte corrette anche quando lo scambio di una componente interna fallisce. |
 | 14E | Una regola locale può essere riutilizzata? | Il trasferimento a gruppi più grandi riesce in alcune reti e diventa più stabile con esempi di coppia. |
 | 14F | Cosa cambia con la scala e la storia? | Le copie possono divergere anche con gli stessi esempi. Sulla parità gli errori locali si accumulano. |
+| 15 | Quanto cambiare durante il ripasso? | Le modifiche intere peggiorano la parità. Una scelta supervisionata dell’intensità mostra un beneficio esplorativo. |
 
-## Ultimo esperimento · 14F
+## Ultimo esperimento · 15
 
-[Monitor e copie interattive](Engram-14F.html) · [Risultati](docs/14F.md) · [Piano](docs/14F-protocollo.md) · [Codice](src/14F.py) · [Dati](dati/README.md)
+[Monitor 15](Engram-15.html) · [Risultati](docs/15.md) · [Piano](docs/15-protocollo.md) · [Codice](src/15.py) · [CSV](dati/15.csv)
 
-La stessa cella di 49 pesi passa dal 97,66% su otto valori al 61,80% su 256 nella serie assistita. Due copie con identici pesi iniziali ed esempi in ordine inverso danno risposte diverse nel 10,32% dei casi. Nel monitor puoi confrontarle direttamente.
+Ripassare gli errori con aggiornamenti completi peggiora l’accuratezza a 256 ingressi dal 61,69% al 50,73%. Un controllo successivo su nuovi dati suggerisce di scegliere quanto cambiare verificando prima le competenze già acquisite.
 
 ## Come esplorare le simulazioni
 
@@ -34,6 +35,7 @@ Scarica il file dal collegamento con **Download raw file** e aprilo in un browse
 5. [Monitor 14D](Engram-14D.html) · Varia la percentuale di scambi tentati e il costo di un errore. Osserva insieme successi persi e fallimenti evitati.
 6. [Monitor 14E](Engram-14E.html) · Confronta le reti 0 e 1 sugli stessi otto ingressi. Cambia un segno ed esamina i passaggi intermedi.
 7. [Monitor 14F](Engram-14F.html) · Confronta gli ingressi originali e quelli lontani dallo zero, poi prova le copie in ordine inverso.
+8. [Monitor 15](Engram-15.html) · Esplora la memoria di ogni rete e confronta l’aggiornamento completo con il controllo di intensità.
 
 ## Che cosa possiamo concludere
 
