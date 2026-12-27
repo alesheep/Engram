@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGRAM 14C · Scelta delle dimensioni</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:890px;padding:22px 16px 40px;background:#091622;color:#ecf5f8;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums;color-scheme:dark}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #30404e;padding-bottom:15px;letter-spacing:3px;font-weight:800}
+em{font-style:normal;color:#66ecd0}small,label{font:12px/1.5 monospace;letter-spacing:1px;color:#b1c7d7}
+h1{font-size:clamp(25px,5vw,39px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}p{color:#bfd1de;max-width:68ch;margin:6px 0 18px}
+select,button{max-width:100%;font:inherit;border:1px solid #415668;background:#122536;color:inherit;border-radius:9px;min-height:44px;padding:6px 12px;cursor:pointer}
+section,details{margin-top:16px;border:1px solid #30475a;padding:clamp(12px,3vw,24px);background:#102131;border-radius:18px}
+strong{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;color:#66ecd0;display:block}
+.track{background:#263f53;border-radius:4px;margin:6px 0 15px;height:9px}
+.track div{height:100%;border-radius:4px}
+#counts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center;margin:10px 0}
+#counts span{border:1px solid #3c5163;border-radius:10px;padding:8px 0}
+#counts b{display:block;color:#66ecd0;font-size:21px}
+h2{font-size:19px;margin:0 0 12px}
+#note{margin-bottom:0;font-size:14px}summary{cursor:pointer}details p{font-size:14px}
+#gain{max-width:330px;font-size:14px}
+@media(max-width:500px){body{padding:14px 12px}header{font-size:14px}p,.row{font-size:14px}}
+</style>
+<header><div>ENGRAM <em>14C</em></div><small>12 RETI · 8 RELAZIONI</small></header>
+<main>
+<h1>Una misura per ogni relazione?</h1>
+<p>Il sistema stima quali ingressi contano. Su esempi di prova separati misuriamo quanto conviene scegliere le dimensioni per ogni relazione invece di usare una misura comune.</p>
+<div class="row"><label for="rel">RELAZIONE</label><select id="rel"></select></div>
+<section aria-live="polite">
+<div class="row"><div><small>SUCCESSO NETTO ADATTIVO</small><strong id="score"></strong></div><div id="gain"></div></div>
+<p id="note">Una prova riesce se otteniamo la risposta desiderata e le altre sette restano invariate.</p>
+</section>
+<section>
+<h2>Confronto fra strategie</h2>
+<select id="metric" aria-label="Misura"><option value="netto">Successo netto</option><option value="bersaglio">Bersaglio corretto</option><option value="altre">Interferenze</option><option value="condizionato">Netto su casi inizialmente corretti</option></select>
+<p id="help"></p><div id="bars"></div>
+<small>Le prime tre strategie stimano gli ingressi. L’ultima riceve la mappa esatta.</small>
+</section>
+<section><h2>Dimensioni scelte dal selettore</h2>
+<div id="counts"></div><small id="freq"></small></section>
+<details><summary>Controllo sulla seconda direzione</summary>
+<p>Con gli ingressi noti, confrontiamo il successo netto di quattro interventi. Il controllo casuale è la media di quattro direzioni ortogonali alla prima.</p>
+<div id="control"></div></details>
+<details><summary>Come leggere i numeri</summary>
+<p>Ogni rete sceglie fra 1, 2, 4, 8 e 16 dimensioni su 1.024 esempi di validazione. Il test usa 2.048 nuovi esempi. La scelta comune usa lo stesso numero di dimensioni per tutte le relazioni di una rete.</p>
+<p>L’intervallo al 95% riguarda la differenza media fra strategie nelle 12 reti. Le singole relazioni sono esplorative. Il selettore usa etichette e cerca sempre due ingressi. Le reti lavorano su numeri sintetici con pesi congelati durante le prove.</p>
+</details>
+</main>
+<script>
+const data=/*STATS*/,by=id=>document.getElementById(id),rel=by('rel'),metric=by('metric');
+const fmt=x=>x.toFixed(2).replace('.',','),pct=x=>fmt(x)+'%',signed=x=>(x>0?'+':'')+fmt(x);
+for(const key of Object.keys(data))rel.add(new Option(key==='Tutte'?'Media delle otto':key,key));
+function draw(){
+ const s=data[rel.value],a=s.adattivo,k=metric.value;
+ by('score').textContent=pct(a.netto);
+ by('gain').textContent=signed(a.delta)+' punti rispetto alla scelta comune. Migliorano '+a.wins+' reti su 12.'+(rel.value==='Tutte'?' IC 95% da '+signed(a.delta-a.err)+' a '+signed(a.delta+a.err)+' punti.':'');
+ const bar=(title,x,c)=>'<div class="row"><span>'+title+'</span><b>'+pct(x)+'</b></div><div class="track"><div style="width:'+x+'%;background:'+c+'"></div></div>';
+ by('help').textContent=k==='altre'?'Almeno una delle altre risposte cambia. Più basso è meglio.':'Più alto è meglio.';
+ by('bars').innerHTML=[['adattivo','Scelta per relazione','#66ecd0'],['unico','Scelta comune','#91baff'],['fisso2','Due dimensioni fisse','#abc1cc'],['nota','Scelta con ingressi noti','#ffbc8f']].map(([m,t,c])=>bar(t,s[m][k],c)).join('');
+ by('counts').innerHTML=a.counts.map((n,i)=>'<span><small>'+2**i+'D</small><b>'+n+'</b></span>').join('');
+ by('freq').textContent=a.counts.reduce((x,y)=>x+y)+' scelte · '+fmt(a.rango)+' dimensioni in media';
+ by('control').innerHTML=[['prima','Prima da sola'],['seconda','Seconda da sola'],['casuale','Prima + casuale'],['entrambe','Prima + seconda']].map(([m,t])=>bar(t,s[m].netto,'#91baff')).join('');
+}
+metric.onchange=rel.onchange=draw;draw();
+</script></html>

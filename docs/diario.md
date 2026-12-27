@@ -132,3 +132,7 @@ Prossima domanda. Quante dimensioni servono per modificare una sola relazione se
 ## 14B · Un monitor per il singolo esperimento
 
 Ale ha chiesto una visualizzazione autonoma. [Engram-14B.html](../Engram-14B.html) confronta esclusivamente gli interventi a 1, 2, 4, 8 e 16 dimensioni sulle otto relazioni. La seconda direzione, stimata variando una coppia nota, migliora il netto medio di 16,69 punti. Salire a 16 dimensioni introduce interferenze nel 64,13% dei casi. Prossimo controllo utile, separare il contributo della seconda direzione da quello della conoscenza dei sensori. [Resoconto](14B.md).
+
+## 14C · Una scelta diversa per ogni relazione
+
+Prima della prova abbiamo separato il [catalogo](README.md), la [replica](replica.md) e l’[indice dei dati](../dati/README.md). La 14B lasciava aperto il ruolo della seconda direzione. Aggiungerne una casuale nella 14C non dà lo stesso vantaggio. Stimando gli ingressi e selezionando il rango per relazione su esempi separati, il successo netto medio passa dal 51,66% al 57,50%. Il recupero dei sensori resta debole su cerchio e modulo. [Resoconto](14C.md) · [Monitor autonomo](../Engram-14C.html).

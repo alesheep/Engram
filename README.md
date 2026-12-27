@@ -13,13 +13,13 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 01–06 | Quali esperienze conservare? | Ripassare aiuta il passato e può ostacolare il nuovo. Evitare gli errori può impedire di correggerli. |
 | 07–10 | Come rappresentare e riusare ciò che si sa? | Due reti imparano convenzioni entro vincoli dati. Recuperare un lettore già addestrato riduce le riscritture. |
 | 11–13 | Quando conviene modificare o ricalcolare? | Riutilizzare calcoli accelera alcune revisioni. Quando il mondo cambia, la memoria va ricontrollata. |
-| 14–14B | Possiamo cambiare una sola relazione? | Le reti possono dare risposte corrette anche quando lo scambio di una componente interna fallisce. |
+| 14–14C | Possiamo cambiare una sola relazione? | Le reti possono dare risposte corrette anche quando lo scambio di una componente interna fallisce. |
 
-## Ultimo esperimento · 14B
+## Ultimo esperimento · 14C
 
-[Monitor 14B](Engram-14B.html) · [Risultati](docs/14B.md) · [Piano](docs/14B-protocollo.md)
+[Monitor 14C](Engram-14C.html) · [Risultati](docs/14C.md) · [Piano](docs/14C-protocollo.md) · [Codice](src/14C.py) · [Dati di test](dati/14C.csv)
 
-Passando da una a due dimensioni il successo netto sale dal 38,15% al 54,84%. La seconda direzione sfrutta la conoscenza dei sensori. Resta da capire quanta parte del beneficio dipenda da questo aiuto.
+Un esempio concreto. Per cambiare la risposta «i due numeri hanno lo stesso segno?» vogliamo lasciare intatte le altre sette. Se ci riusciamo contiamo un successo netto. Scegliendo quante dimensioni usare per ogni relazione, il netto medio sulle otto relazioni sale dal **51,66% al 57,50%** rispetto alla scelta comune per rete. La selezione richiede esempi etichettati e il sistema fatica a trovare gli ingressi giusti per alcune relazioni.
 
 ## Come esplorare le simulazioni
 
@@ -28,6 +28,7 @@ Scarica il file dal collegamento con **Download raw file** e aprilo in un browse
 1. [Vivario 02](archivio/02.html) · Osserva cosa succede quando l’agente evita l’oggetto viola. Il [diario](docs/diario.md) riporta i parametri della prova.
 2. [Monitor storico 07–14](Engram.html) · Scorri fino alla 13 e confronta le decisioni ai passi 513 e 520, dopo il cambio di mappa.
 3. [Monitor 14B](Engram-14B.html) · Seleziona «Vicinanza» e confronta 1D e 2D. Il monitor esplora misure salvate. Per ripetere l’addestramento usa la [guida](docs/replica.md).
+4. [Monitor 14C](Engram-14C.html) · Seleziona «Segni» e confronta le dimensioni scelte dalle 12 reti. Apri il controllo sulla seconda direzione.
 
 ## Che cosa possiamo concludere
 

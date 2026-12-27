@@ -22,3 +22,8 @@ I CSV contengono misure a livelli di aggregazione diversi. I JSON conservano par
 | [14B](14B.csv) | 12 reti × 8 relazioni × 5 ranghi. Altre indica la percentuale di prove con almeno una risposta estranea cambiata. |
 
 Nella serie 14 il successo netto richiede la risposta bersaglio desiderata e la conservazione di tutte le altre risposte, anche quando erano errate. Un valore di 54,84 significa 54,84%. Il campo seed identifica l’inizializzazione pseudocasuale. Il «seme» concettuale è invece la parte di rappresentazione che proviamo a scambiare.
+
+## 14C · Scelta delle dimensioni
+
+- [Validazione](14C-validazione.csv) · 960 righe, una per rete, relazione, mappa e rango. Il punteggio serve a scegliere le dimensioni prima del test.
+- [Test](14C.csv) · 768 righe, una per rete, relazione e metodo. x e y sono indici stimati da 0 a 15, riportati anche per i controlli con mappa nota. Il metodo casuale aggrega quattro estrazioni. [Definizioni e controlli](../docs/14C.md).

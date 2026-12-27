@@ -40,3 +40,4 @@ Chiamiamo «seme» la componente dello stato interno che proviamo a trasferire. 
 |---|---|---|
 | [14 · Una direzione](14.md) | Con otto relazioni tre superano le soglie medie. Nessuna raggiunge l’85% netto. | [Piano](14-protocollo.md) · [Controlli](14-controllo.md) · [CSV](../dati/14.csv) |
 | [14B · Più dimensioni](14B.md) | La seconda direzione migliora il netto di 16,69 punti. A 16 dimensioni crescono le interferenze. | [Piano](14B-protocollo.md) · [Monitor](../Engram-14B.html) · [CSV](../dati/14B.csv) |
+| [14C · Scelta adattiva](14C.md) | Con ingressi stimati, scegliere le dimensioni per relazione migliora il netto di 5,84 punti rispetto a una scelta comune. | [Piano](14C-protocollo.md) · [Monitor](../Engram-14C.html) · [Test](../dati/14C.csv) · [Validazione](../dati/14C-validazione.csv) |

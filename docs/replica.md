@@ -14,6 +14,15 @@ source .venv/bin/activate
 python3 -m pip install numpy==2.3.5
 ```
 
+## Solo 14C
+
+```sh
+python3 src/14C.py
+python3 src/build14C.py
+```
+
+Il primo comando ricostruisce le 12 reti con il codice condiviso di src/14.py. Il secondo può essere eseguito da solo sui CSV già presenti. Controlla la scelta dei ranghi, stampa i confronti e crea Engram-14C.html. Attesi 960 record di validazione e 768 di test, con un vantaggio medio adattivo di circa 5,84 punti. [Metodo e limiti](14C.md).
+
 ## Solo 14B
 
 ```sh
