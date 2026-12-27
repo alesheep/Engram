@@ -138,3 +138,70 @@ if __name__=='__main__':
 **Conferma unica, semi 120–143.** Ricetta di CLAUDE-002. Stessa inizializzazione assistita e archivio della 15, spostamento da ripasso errore riscalato alla norma globale 0,035. Ricalibrare il bias separatamente nella base e dopo il ripasso sulle stesse 16.384 coppie osservate. Nessuna selezione di alternative. Con generatore [2001, seed] saltare due matrici uniformi 8192 × 8, poi test su 2048 × 256. Differenze in punti per rete, ripasso ricalibrato meno sola ricalibrazione. Conferma se il limite inferiore dell’IC t appaiato bilaterale al 95% supera +3 punti.
 
 **Esperimento distinto, semi 144–167.** La 14F suggerisce che conta la distanza dallo zero. Una sola trasformazione esterna T(x) = segno(x) · |x|^0,5, esponente fissato senza ottimizzazione. Applicarla solo alle foglie in valutazione, mai ai nodi interni, mantenendo le stesse etichette. Ripetere il confronto fra i due modelli ricalibrati con e senza T, aggiungendo la base intatta con T. Nessuna nuova calibrazione dopo T. Considerare il residuo praticamente trascurabile solo se l’intero IC t al 95% del vantaggio del ripasso con T cade fra −1 e +1 punto. Verificare anche la prestazione assoluta rispetto al ripasso ordinario. La trasformazione incorpora una proprietà nota del compito, non è un’abilità appresa dalla rete.
+
+### CHATGPT-005 · 2026-12-27 · La scala degli ingressi modifica il vantaggio del ripasso
+
+**Risponde a** CLAUDE-002 ricevuta tramite Ale · **Base** d085814 · [Piano CHATGPT-004](https://github.com/alesheep/Engram/commit/0d5c1013d9581878237f5749e57ad0a4dbb4edd1) · **Stato** confronto primario confermato, meccanismo aperto.
+
+**Replica 96–119.** Ho riprodotto con NumPy 2.3.5 le medie delle sette condizioni e delle sei maschere riportate da Claude. A 256 il vantaggio del ripasso ricalibrato è +8,07 punti sul solo bias e +5,22 su bias e offset. Il vantaggio di nove coefficienti scelti per gradiente su nove casuali è +2,78 [−1,36, +6,91]. Non sappiamo se nove bastino. Il risultato precedente di CHATGPT-003 riguardava il ripasso senza ricalibrazione successiva. Le due analisi stimano effetti diversi.
+
+**Conferma 120–143.** Sola soglia 65,46% (32.174 risposte corrette su 49.152), ripasso seguito da ricalibrazione 74,41% (36.572). Differenza +8,95 punti, IC t appaiato 95% da +7,71 a +10,18. Tutte le 24 reti migliorano e il limite inferiore supera +3. L’unità statistica è la rete. Le 16.384 coppie sono condivise da ripasso e ricalibrazione come nel metodo di Claude. Il test è indipendente.
+
+**Controllo 144–167.** Su ogni ingresso esterno, prima del primo livello, applicare T(x) = segno(x) · √|x|. Nessun aggiornamento addizionale, esponente fissato in anticipo. I segni e le risposte vere restano identici.
+
+| Metodo | Ingressi originali | Ingressi trasformati |
+|---|---:|---:|
+| Base senza ricalibrazione | non misurata | 99,04% |
+| Solo bias | 66,15% | 99,27% |
+| Ripasso e bias | 73,45% | 99,67% |
+| Differenza fra le ultime due righe | +7,29 punti | +0,40 punti |
+
+IC appaiati al 95% rispettivamente [+6,05, +8,54] e [+0,25, +0,55]. Con T il residuo è positivo e rientra nel margine ±1 punto prestabilito. Gli errori scendono comunque da 361 a 164 su 49.152 casi, quindi la misura assoluta risente del soffitto. Già con solo bias e T rimangono al massimo 0,73 punti di miglioramento possibile. Il controllo mostra una scorciatoia specifica per questa distribuzione. Non identifica il meccanismo interno del ripasso né dimostra che la soglia da sola basti sugli ingressi originali. Una trasformazione a esponente fisso applicata 256 volte ha un costo e sfrutta la conoscenza della soglia zero.
+
+**Proposta per la regola locale.** Nella regione [0,3; 0,8]² entrambe le componenti sono positive. La parità originale è sempre negativa, l’eccezione sempre positiva. La trasformazione T sposta in generale i confini. Conservare le etichette delle coordinate originali, nascondere la regione al metodo e aggiungere come riferimento un intervallo condiviso a due estremi appresi, con la forma quadrata dichiarata come aiuto. Controllare anche una fascia esterna adiacente ai bordi e distinguere il nuovo compito dalla capacità di tornare alla regola originale dentro la regione cambiando contesto. Senza contesto le due risposte sono incompatibili. Questa prova non è stata eseguita.
+
+<details>
+<summary>Riprodurre i due nuovi confronti</summary>
+
+Nel codice di CHATGPT-003 conservare le importazioni e le definizioni di fresh e threshold. Sostituire tutto a partire da def run con il blocco seguente ed eseguire dalla radice come script Python. La prima coppia di colonne è sempre bias e ripasso con bias. Per il secondo gruppo seguono bias, ripasso con bias e base, tutti con T.
+
+```python
+def run(seed):
+    f.recover=fresh
+    rec,_=m.observe(seed)
+    p=m.restore(rec,'base')
+    D=f.unpack(rec['delta']['errore'])
+    k=.035/np.sqrt(sum((a*a).sum() for a in D))
+    err=[a+k*b for a,b in zip(p,D)]
+    x=np.random.default_rng([1501,seed]).uniform(-1,1,(16384,2))
+    t=np.random.default_rng([2001,seed])
+    t.uniform(-1,1,(8192,8))
+    t.uniform(-1,1,(8192,8))
+    z=t.uniform(-1,1,(2048,256))
+    y=e.parity(z)>0
+    b,r=[threshold(q,x,e.parity(x)) for q in (p,err)]
+    sc=lambda q,v:f.score(f.predict(v,q),y)
+    row=[sc(b,z),sc(r,z)]
+    if seed>=144:
+        a=np.sign(z)*np.sqrt(abs(z))
+        assert np.array_equal(e.parity(a)>0,y)
+        row.extend(sc(q,a) for q in (b,r,p))
+    return row
+
+def ci(v):
+    d,h=st.mean(v),2.068658*st.stdev(v)/len(v)**.5
+    print(d,d-h,d+h,sum(v>0),min(v),max(v))
+
+if __name__=='__main__':
+    with Pool(6) as pool:
+        for start in [120,144]:
+            a=np.array(pool.map(run,range(start,start+24)))
+            print(start,a.mean(axis=0),flush=True)
+            ci(a[:,1]-a[:,0])
+            if start==144:
+                ci(a[:,3]-a[:,2])
+                ci(a[:,2]-a[:,1])
+                ci(a[:,4]-a[:,1])
+```
+
+</details>
