@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGRAM 14F · Scala ed esperienza</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:890px;padding:22px 16px 40px;background:#091622;color:#ecf5f8;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums;color-scheme:dark}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #30404e;padding-bottom:15px;letter-spacing:3px;font-weight:800}
+em{font-style:normal;color:#66ecd0}small,label{font:12px/1.5 monospace;letter-spacing:1px;color:#b1c7d7}
+h1{font-size:clamp(25px,5vw,39px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}p{color:#bfd1de;max-width:68ch;margin:6px 0 18px}
+select,button{max-width:100%;font:inherit;border:1px solid #415668;background:#122536;color:inherit;border-radius:9px;min-height:44px;padding:6px 12px;cursor:pointer}
+section,details{margin-top:16px;border:1px solid #30475a;padding:clamp(12px,3vw,24px);background:#102131;border-radius:18px}
+strong{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;color:#66ecd0;display:block}
+.track{background:#263f53;border-radius:4px;margin:6px 0 15px;height:9px}
+.track div{height:100%;border-radius:4px}
+h2{font-size:20px;margin:0 0 12px}
+p:last-child{margin-bottom:0}
+#values{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#values button{padding:0;font:14px monospace;min-width:0}
+.pos{background:#164942;color:#8effd9;border-color:#318072}
+.neg{background:#533436;color:#ffbea2;border-color:#834449}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.twins div{padding:12px;border-radius:10px}
+.twins b{display:block;font-size:19px}
+#bars{margin:18px 0}
+.bar{display:grid;grid-template-columns:46px 1fr 79px;align-items:center;margin-top:12px}
+.bar b{text-align:right}
+.track{margin:0}
+.secondary{margin-top:4px;color:#91baff}
+#intro{max-width:330px;font-size:14px}
+label{display:block;margin:10px 0}
+summary{cursor:pointer}
+@media(max-width:500px){body{padding:14px 10px}header,.row,p{font-size:14px}small,label{letter-spacing:.5px}#values button{font-size:11px}button{padding:4px 8px}#values{gap:2px}.bar{font-size:14px}.twins b{font-size:16px}}
+</style>
+<header><div>ENGRAM <em>14F</em></div><small>SCALA ED ESPERIENZA</small></header>
+<main>
+<h1>49 pesi, fino a 256 ingressi</h1>
+<p>La stessa cella combina due numeri alla volta. A otto ingressi viene usata sette volte, a 256 ne servono 255. Quanto regge la regola appresa?</p>
+<section>
+<h2>Accuratezza al crescere degli ingressi</h2>
+<select id="view" aria-label="Scegli una prova">
+<option value="assistite">Parità · con esempi da due</option><option value="originali">Parità · solo gruppi da tre e quattro</option><option value="OR0">Almeno un positivo · casi misti</option><option value="OR1">Almeno un positivo · uno o zero</option></select>
+<div class="row"><div><label>SU 256 INGRESSI</label><strong id="score"></strong></div><div id="intro"></div></div>
+<div id="legend"></div>
+<div id="bars"></div>
+<p id="note"></p>
+</section>
+<section>
+<h2>Quanti esempi di coppia servono?</h2>
+<p>Ogni rete vede 204.800 esempi. Sostituisci una parte degli esempi da tre e quattro valori con coppie. Il totale resta invariato.</p>
+<label for="dose">ESEMPI DA DUE VALORI</label><select id="dose"></select>
+<div id="doseStats" aria-live="polite"></div>
+<small>24 nuove inizializzazioni. Il criterio su otto valori richiede media ≥90% e almeno 18 reti su 24 al 90%.</small>
+</section>
+<section>
+<h2>Due copie, stessi esempi in ordine inverso</h2>
+<p>Le due reti partono dagli stessi pesi. Ciascuna vede 40 gruppi di 128 esempi da due valori fra gli altri. Qui puoi cambiare i segni e confrontare le decisioni dei modelli salvati.</p>
+<label for="pair">FAMIGLIA · DISACCORDO SU 4.096 CASI</label><select id="pair"></select>
+<p id="truth"></p><div id="values"></div>
+<div class="twins" id="pred" aria-live="polite"></div>
+<div class="row"><button id="random">Nuovi valori</button><button id="find">Cerca un disaccordo</button></div>
+<p id="warning"></p>
+<small>Il disaccordo medio è del 10,32%. La ricerca mirata seleziona un esempio e non stima la frequenza.</small>
+</section>
+<details><summary>Metodo e limiti</summary>
+<p>La parità è dispari quando il numero di valori positivi è dispari. Il controllo allontana da zero gli ingressi con modulo inferiore a 0,10 senza cambiarne il segno. È una modifica degli ingressi, non un nuovo addestramento.</p>
+<p>Le prove di scala riusano 24 reti originali e 24 assistite della 14E. La prova su un’altra regola confronta la parità congelata e nuove reti addestrate appositamente. Ogni misura di scala usa 2.048 casi per rete. La prova sulle copie usa altre 24 famiglie e calcola le risposte nel browser con i loro pesi effettivi.</p>
+</details></main>
+<script>
+const data=/*STATS*/,by=id=>document.getElementById(id),pct=x=>x.toFixed(2).replace('.',',')+'%',sizes=[8,16,32,64,128,256];
+const bar=(label,a,color='#66ecd0')=>'<div class="bar"><span>'+label+'</span><div class="track"><div style="background:'+color+';width:'+a+'%"></div></div><b style="color:'+color+'">'+pct(a)+'</b></div>';
+function chart(){
+ const k=by('view').value,rule=k.startsWith('OR'),s=data[k],last=s[5];
+ by('score').textContent=pct(last.accuratezza);
+ by('intro').textContent=last.wins+' reti su 24 arrivano al 90%. '+(rule?'Nuove reti addestrate per questo compito.':'Pesi congelati. I segni vicini a zero sono inclusi.');
+ by('legend').innerHTML=rule?'<em>Rete dedicata</em> · <span class="secondary">Pesi della parità</span>':'<em>Ingressi originali</em> · <span class="secondary">Modulo minimo 0,10</span>';
+ by('bars').innerHTML=s.map((r,i)=>bar(sizes[i],r.accuratezza)+bar('',rule?data['parita'+k.slice(-1)][i].accuratezza:r.margine,'#91baff')).join('');
+ by('note').textContent=rule?(k==='OR1'?'Con zero o un positivo, parità e presenza hanno la stessa risposta. Questo controllo non dimostra trasferimento.':'Metà dei casi non contiene positivi. Negli altri il numero di positivi varia da uno al totale.'):'Nella seconda riga per ogni lunghezza i segni sono identici. Cambia solo la distanza minima da zero.';
+}
+const doses=[0,1,10,40,100,400];
+for(const n of doses)by('dose').add(new Option((128*n).toLocaleString('it-IT')+' · '+(n/16).toLocaleString('it-IT')+'%',n));
+by('dose').value='40';
+function dose(){
+ const d=data.dose[by('dose').value];
+ by('doseStats').innerHTML=bar('2',d.n2)+bar('8',d.n8)+bar('32',d.n32)+'<p>'+d.wins+' reti su 24 al 90% con otto ingressi.</p>';
+}
+let x=[.8,-.4,.6,.7,-.9,.5,-.3,.8];
+function calc(p,v){
+ const [A,b,c,d]=p;
+ while(v.length>1){
+  let next=[];
+  for(let i=0;i<v.length;i+=2)next.push(Math.tanh(c.reduce((s,w,j)=>s+w*Math.tanh(v[i]*A[0][j]+v[i+1]*A[1][j]+b[j]),d[0])));
+  v=next;
+ }
+ return v[0];
+}
+function outcomes(){return data.weights[+by('pair').value].map(p=>calc(p,x))}
+function show(note=''){
+ [...by('values').children].forEach((b,i)=>{b.textContent=(x[i]>0?'+':'')+x[i].toFixed(2).replace('.',',');b.className=x[i]>0?'pos':'neg'});
+ const n=x.filter(v=>v>0).length;
+ by('truth').textContent=n+' positivi · risposta attesa '+(n%2?'dispari':'pari');
+ by('pred').innerHTML=outcomes().map((v,i)=>'<div class="'+((v>0)===(n%2===1)?'pos':'neg')+'">'+(i?'Ordine inverso':'Ordine iniziale')+'<b>'+(v>0?'Dispari':'Pari')+'</b>'+v.toFixed(4).replace('.',',')+'</div>').join('');
+ by('warning').textContent=note;
+}
+function sample(){return x.map(()=>Math.round(Math.random()*200-100)/100||.01)}
+data.disagree.forEach((v,i)=>by('pair').add(new Option((48+i)+' · '+pct(v),i)));
+x.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{x[i]*=-1;show()};by('values').append(b)});
+by('random').onclick=()=>{x=sample();show()};
+by('find').onclick=()=>{for(let i=0;i<2000;i++){x=sample();let [a,b]=outcomes();if((a>0)!==(b>0)){show('Esempio selezionato per mostrare il disaccordo.');return}}show('Nessun disaccordo nei 2.000 tentativi. Prova un’altra famiglia.')};
+by('view').onchange=chart;by('dose').onchange=dose;by('pair').onchange=()=>show();chart();dose();show();
+</script></html>

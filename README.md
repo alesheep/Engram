@@ -15,12 +15,13 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 11–13 | Quando conviene modificare o ricalcolare? | Riutilizzare calcoli accelera alcune revisioni. Quando il mondo cambia, la memoria va ricontrollata. |
 | 14–14D | Possiamo cambiare una sola relazione? | Le reti possono dare risposte corrette anche quando lo scambio di una componente interna fallisce. |
 | 14E | Una regola locale può essere riutilizzata? | Il trasferimento a gruppi più grandi riesce in alcune reti e diventa più stabile con esempi di coppia. |
+| 14F | Cosa cambia con la scala e la storia? | Le copie possono divergere anche con gli stessi esempi. Sulla parità gli errori locali si accumulano. |
 
-## Ultimo esperimento · 14E
+## Ultimo esperimento · 14F
 
-[Prova le 24 reti](Engram-14E.html) · [Risultati](docs/14E.md) · [Piano](docs/14E-protocollo.md) · [Codice](src/14E.py) · [Dati](dati/14E.csv)
+[Monitor e copie interattive](Engram-14F.html) · [Risultati](docs/14F.md) · [Piano](docs/14F-protocollo.md) · [Codice](src/14F.py) · [Dati](dati/README.md)
 
-Può una rete allenata su gruppi di tre e quattro numeri capire se otto numeri contengono una quantità dispari di positivi? **14 reti su 24 raggiungono il 90%**, sotto le 18 richieste. In una prova separata su nuove reti, aggiungere esempi espliciti da due porta tutte e 24 sopra soglia. Il monitor consente di cambiare i segni e vedere gli stati interni reali.
+La stessa cella di 49 pesi passa dal 97,66% su otto valori al 61,80% su 256 nella serie assistita. Due copie con identici pesi iniziali ed esempi in ordine inverso danno risposte diverse nel 10,32% dei casi. Nel monitor puoi confrontarle direttamente.
 
 ## Come esplorare le simulazioni
 
@@ -32,7 +33,8 @@ Scarica il file dal collegamento con **Download raw file** e aprilo in un browse
 4. [Monitor 14C](Engram-14C.html) · Seleziona «Segni» e confronta le dimensioni scelte dalle 12 reti. Apri il controllo sulla seconda direzione.
 5. [Monitor 14D](Engram-14D.html) · Varia la percentuale di scambi tentati e il costo di un errore. Osserva insieme successi persi e fallimenti evitati.
 6. [Monitor 14E](Engram-14E.html) · Confronta le reti 0 e 1 sugli stessi otto ingressi. Cambia un segno ed esamina i passaggi intermedi.
+7. [Monitor 14F](Engram-14F.html) · Confronta gli ingressi originali e quelli lontani dallo zero, poi prova le copie in ordine inverso.
 
 ## Che cosa possiamo concludere
 
-I numeri identificano esperimenti spesso indipendenti. La serie 14 modifica temporaneamente attivazioni. La 06 e la 09 studiano invece aggiornamenti dei pesi. Il trasferimento a un modello linguistico e l’apprendimento permanente integrato restano da verificare. La [revisione critica](docs/revisione.md) documenta anche i casi in cui un metodo semplice ottiene risultati simili o migliori.
+I numeri identificano esperimenti spesso indipendenti. Le prove 14–14D modificano temporaneamente attivazioni. La 14F confronta anche pesi ottenuti con storie differenti. La 06 e la 09 studiano invece aggiornamenti dei pesi. Il trasferimento a un modello linguistico e l’apprendimento permanente integrato restano da verificare. La [revisione critica](docs/revisione.md) documenta anche i casi in cui un metodo semplice ottiene risultati simili o migliori.

@@ -144,3 +144,7 @@ Dalla difficoltà della 14C su cerchio e modulo sono nate due domande. Il rileva
 ## 14E · Dalla parità a tre alla composizione
 
 Il limite del rilevatore della 14D ci ha spinto a isolare una domanda diversa. Dati gli ingressi pertinenti, una rete con una cella condivisa può apprendere la regola da usare in ogni nodo? Alcune reti ci riescono, ma la prova principale manca la soglia stabilita. Su otto valori 14 reti su 24 raggiungono il 90%. Una nuova serie mostra che fornire direttamente esempi della regola di coppia rende il risultato più stabile. Il [monitor](../Engram-14E.html) esegue le 24 celle principali nel browser. [Risultati e limiti](14E.md).
+
+## 14F · La storia delle copie e i limiti della scala
+
+La domanda originaria torna in una prova controllata. Le copie partono dagli stessi pesi e vedono gli stessi batch in ordine inverso. Dopo il ripristino le decisioni divergono mediamente nel 10,32% dei casi. La serie assistita della 14E non supera il criterio su 256 ingressi. Un piccolo errore locale basta a spiegare gran parte della perdita media sulla parità. Cambiando la funzione e allenando una nuova cella per OR si arriva al 96,25%. [Resoconto](14F.md) · [Monitor](../Engram-14F.html).

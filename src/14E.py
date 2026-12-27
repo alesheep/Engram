@@ -42,11 +42,11 @@ def forward(x,p,shape='tree',tape=None,patch=None):
         return y,None
     return visit(0,x.shape[1])[0]
 
-def gradient(x,p,shape):
+def gradient(x,p,shape,target=parity):
     tape=[]
     out=forward(x,p,shape,tape)
     errors=[None]*len(tape)
-    errors[-1]=(out-parity(x))/len(x)
+    errors[-1]=(out-target(x))/len(x)
     g=[np.zeros_like(w) for w in p]
     for k in reversed(range(len(tape))):
         z,h,y,children=tape[k]
@@ -70,11 +70,11 @@ def train(seed,n,shape='tree'):
     optimize(p,shape,batches)
     return p,start
 
-def optimize(p,shape,batches):
+def optimize(p,shape,batches,target=parity):
     m=[np.zeros_like(w) for w in p]
     v=[np.zeros_like(w) for w in p]
     for t,x in enumerate(batches,1):
-        grads=gradient(x,p,shape)
+        grads=gradient(x,p,shape,target)
         for w,M,V,G in zip(p,m,v,grads):
             M*=.9
             M+=.1*G

@@ -14,6 +14,17 @@ source .venv/bin/activate
 python3 -m pip install numpy==2.3.5
 ```
 
+## Solo 14F
+
+```sh
+python3 src/check14E.py
+python3 src/14F.py
+python3 src/check14F.py
+python3 src/build14F.py
+```
+
+Servono i CSV e i pesi della 14E già inclusi. Il primo comando verifica i gradienti condivisi. Il secondo esegue scala, dosi, copie e OR. Il terzo esegue la diagnosi esplorativa a 256 ingressi. L’ultimo ricrea il monitor dai dati salvati. Attesi 61,80% nella scala assistita a 256 e 10,32% di disaccordo medio fra ordini opposti. La ricostruzione delle celle assistite verifica i valori della 14E. Una libreria numerica diversa può cambiare l’ottimizzazione. [Resoconto](14F.md).
+
 ## Solo 14E
 
 ```sh

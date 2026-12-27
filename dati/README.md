@@ -38,3 +38,11 @@ Nella serie 14 il successo netto richiede la risposta bersaglio desiderata e la 
 - [Prova principale](14E.csv) · 24 inizializzazioni. tree e flat indicano addestramento diretto con albero o rete piatta. mix indica la cella addestrata alternando gruppi da tre e quattro. initial8 è il controllo iniziale. split8 e chain8 cambiano l’albero. patch e flip_correct misurano il trapianto su tutti i casi e sugli inizialmente corretti. same_change conta i cambi con parità identica. Le colonne and_ riportano l’accuratezza bilanciata sulla nuova domanda. Valori in percentuale.
 - [Ordine](14E-ordine.csv) · Quattro condizioni per ciascuna delle 24 nuove inizializzazioni. coppie vale 1 se sono inclusi esempi da due.
 - [Pesi](14E-pesi.json) · Per ogni cella mista in ordine di inizializzazione, matrice 2 × 12, bias nascosto, vettore di uscita e bias finale. [Metodo](../docs/14E.md).
+
+## 14F · Scala ed esperienze formative
+
+- [Scala](14F-scala.csv) · 48 reti × 6 lunghezze. Margine riporta l’accuratezza con modulo minimo 0,10.
+- [Dosi](14F-dosi.csv) · 24 famiglie × 8 storie. Batch numerico indica i gruppi da 128 coppie. reverse e repeat sono i controlli a 40 batch.
+- [Copie](14F-copie.csv) · Disaccordo percentuale, differenza in punti e distanza euclidea dei parametri. [Pesi](14F-copie.json) in ordine di famiglia 48–71, prima ordine iniziale, poi inverso. Formato delle celle come nella 14E.
+- [OR](14F-or.csv) · singolo vale 1 quando le sequenze positive hanno un solo positivo. Sensibilità e specificità in percentuale.
+- [Diagnosi](14F-diagnosi.csv) · Controllo esplorativo a 256, con stima indipendente dell’errore di coppia. [Metodo](../docs/14F.md).
