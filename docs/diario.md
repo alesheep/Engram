@@ -140,3 +140,7 @@ Prima della prova abbiamo separato il [catalogo](README.md), la [replica](replic
 ## 14D · Identificazione degli ingressi e astensione
 
 Dalla difficoltà della 14C su cerchio e modulo sono nate due domande. Il rilevatore supervisionato recupera gli ingressi esatti in 96 casi su 96, ma un controllo sulla parità a tre variabili fallisce sempre. La mappa corretta da sola non risolve il trasferimento. Un selettore che ordina un lotto di scambi evita più fallimenti di quanti successi perda al 75% di copertura. Resta aperto il comportamento su un flusso di richieste. [Risultati](14D.md) · [Monitor autonomo](../Engram-14D.html).
+
+## 14E · Dalla parità a tre alla composizione
+
+Il limite del rilevatore della 14D ci ha spinto a isolare una domanda diversa. Dati gli ingressi pertinenti, una rete con una cella condivisa può apprendere la regola da usare in ogni nodo? Alcune reti ci riescono, ma la prova principale manca la soglia stabilita. Su otto valori 14 reti su 24 raggiungono il 90%. Una nuova serie mostra che fornire direttamente esempi della regola di coppia rende il risultato più stabile. Il [monitor](../Engram-14E.html) esegue le 24 celle principali nel browser. [Risultati e limiti](14E.md).

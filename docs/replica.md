@@ -14,6 +14,18 @@ source .venv/bin/activate
 python3 -m pip install numpy==2.3.5
 ```
 
+## Solo 14E
+
+```sh
+python3 src/check14E.py
+python3 src/14E.py
+python3 src/extra14E.py
+python3 src/export14E.py
+python3 src/build14E.py
+```
+
+Il primo comando verifica i gradienti. Il secondo esegue il confronto principale, il terzo esegue il controllo sull’ordine e il quarto ricostruisce le 24 celle del monitor confrontandone le accuratezze a otto con quelle del CSV. L’ultimo comando da solo rigenera Engram-14E.html dai dati salvati. La dicitura pass False indica che il criterio scientifico non è stato raggiunto. Attesi 14 casi sopra soglia e media 74,35%. [Resoconto](14E.md).
+
 ## Solo 14D
 
 ```sh

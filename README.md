@@ -14,12 +14,13 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 07–10 | Come rappresentare e riusare ciò che si sa? | Due reti imparano convenzioni entro vincoli dati. Recuperare un lettore già addestrato riduce le riscritture. |
 | 11–13 | Quando conviene modificare o ricalcolare? | Riutilizzare calcoli accelera alcune revisioni. Quando il mondo cambia, la memoria va ricontrollata. |
 | 14–14D | Possiamo cambiare una sola relazione? | Le reti possono dare risposte corrette anche quando lo scambio di una componente interna fallisce. |
+| 14E | Una regola locale può essere riutilizzata? | Il trasferimento a gruppi più grandi riesce in alcune reti e diventa più stabile con esempi di coppia. |
 
-## Ultimo esperimento · 14D
+## Ultimo esperimento · 14E
 
-[Monitor 14D](Engram-14D.html) · [Risultati](docs/14D.md) · [Piano](docs/14D-protocollo.md) · [Codice](src/14D.py) · [Dati](dati/14D.csv)
+[Prova le 24 reti](Engram-14E.html) · [Risultati](docs/14E.md) · [Piano](docs/14E-protocollo.md) · [Codice](src/14E.py) · [Dati](dati/14E.csv)
 
-Quando una rete tenta di cambiare una risposta lasciando intatte le altre sette, può prevedere in quali casi conviene rinunciare? Su 100 richieste, tentarne 75 evita in media 16,33 fallimenti e sacrifica 8,67 successi. Il selettore ordina un lotto di esempi sintetici. Resta da verificare la scelta in tempo reale.
+Può una rete allenata su gruppi di tre e quattro numeri capire se otto numeri contengono una quantità dispari di positivi? **14 reti su 24 raggiungono il 90%**, sotto le 18 richieste. In una prova separata su nuove reti, aggiungere esempi espliciti da due porta tutte e 24 sopra soglia. Il monitor consente di cambiare i segni e vedere gli stati interni reali.
 
 ## Come esplorare le simulazioni
 
@@ -30,6 +31,7 @@ Scarica il file dal collegamento con **Download raw file** e aprilo in un browse
 3. [Monitor 14B](Engram-14B.html) · Seleziona «Vicinanza» e confronta 1D e 2D. Il monitor esplora misure salvate. Per ripetere l’addestramento usa la [guida](docs/replica.md).
 4. [Monitor 14C](Engram-14C.html) · Seleziona «Segni» e confronta le dimensioni scelte dalle 12 reti. Apri il controllo sulla seconda direzione.
 5. [Monitor 14D](Engram-14D.html) · Varia la percentuale di scambi tentati e il costo di un errore. Osserva insieme successi persi e fallimenti evitati.
+6. [Monitor 14E](Engram-14E.html) · Confronta le reti 0 e 1 sugli stessi otto ingressi. Cambia un segno ed esamina i passaggi intermedi.
 
 ## Che cosa possiamo concludere
 

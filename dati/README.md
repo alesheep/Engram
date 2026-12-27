@@ -32,3 +32,9 @@ Nella serie 14 il successo netto richiede la risposta bersaglio desiderata e la 
 
 - [Ingressi](14D-ingressi.csv) · Una riga per rete, relazione e metodo. Indici a partire da zero separati da spazi. Esatto vale 1 se l’insieme coincide con quello vero. Successi e interferenze sono conteggi su 2.048 prove. n_null conta gli ingressi scelti con etichette mescolate dal solo metodo supervisionato.
 - [Quote](14D.csv) · Una riga per rete, relazione e copertura percentuale. Tutti gli esiti sono conteggi su 2.048 richieste. Persi ed evitati sono successi e fallimenti fra gli scarti. I due punteggi di Brier si riferiscono all’intero lotto e si ripetono per quota. [Resoconto](../docs/14D.md).
+
+## 14E · Composizione e trasferimento
+
+- [Prova principale](14E.csv) · 24 inizializzazioni. tree e flat indicano addestramento diretto con albero o rete piatta. mix indica la cella addestrata alternando gruppi da tre e quattro. initial8 è il controllo iniziale. split8 e chain8 cambiano l’albero. patch e flip_correct misurano il trapianto su tutti i casi e sugli inizialmente corretti. same_change conta i cambi con parità identica. Le colonne and_ riportano l’accuratezza bilanciata sulla nuova domanda. Valori in percentuale.
+- [Ordine](14E-ordine.csv) · Quattro condizioni per ciascuna delle 24 nuove inizializzazioni. coppie vale 1 se sono inclusi esempi da due.
+- [Pesi](14E-pesi.json) · Per ogni cella mista in ordine di inizializzazione, matrice 2 × 12, bias nascosto, vettore di uscita e bias finale. [Metodo](../docs/14E.md).

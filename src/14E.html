@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGRAM 14E · Comporre una regola</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:890px;padding:22px 16px 40px;background:#091622;color:#ecf5f8;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums;color-scheme:dark}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #30404e;padding-bottom:15px;letter-spacing:3px;font-weight:800}
+em{font-style:normal;color:#66ecd0}small,label{font:12px/1.5 monospace;letter-spacing:1px;color:#b1c7d7}
+h1{font-size:clamp(25px,5vw,39px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}p{color:#bfd1de;max-width:68ch;margin:6px 0 18px}
+select,button{max-width:100%;font:inherit;border:1px solid #415668;background:#122536;color:inherit;border-radius:9px;min-height:44px;padding:6px 12px;cursor:pointer}
+section,details{margin-top:16px;border:1px solid #30475a;padding:clamp(12px,3vw,24px);background:#102131;border-radius:18px}
+strong{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;color:#66ecd0;display:block}
+.track{background:#263f53;border-radius:4px;margin:6px 0 15px;height:9px}
+.track div{height:100%;border-radius:4px}
+h2{font-size:20px;margin:0 0 12px}
+#seeds,#inputs,.nodes{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#seeds button,#inputs button{padding:3px;font-weight:650;font-size:14px;min-width:0}
+#seeds button[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+.pos{background:#164942;color:#8effd9;border-color:#318072}
+.neg{background:#533436;color:#ffbea2;border-color:#834449}
+.nodes{position:relative;padding-top:22px}
+.node{text-align:center;position:relative;margin:0 auto;width:85%;max-width:175px;border-radius:8px;padding:7px 0;font:15px monospace}
+.node:before{content:"";position:absolute;bottom:100%;height:11px;width:1px;background:#88a7bd;left:50%}
+.pair{position:relative;display:flex}
+.pair:before{content:"";position:absolute;left:25%;right:25%;top:-22px;height:10px;border:1px solid #88a7bd;border-top:none}
+#result{margin:12px 0;border-radius:9px;padding:12px;text-align:center}
+label{display:block;margin:10px 0}
+summary{cursor:pointer}details p{font-size:14px}#summary{font-size:15px}
+@media(max-width:500px){body{padding:14px 10px}header,.row,p{font-size:14px}small,label{letter-spacing:.5px}#inputs button{font-size:11px;letter-spacing:-.4px}#inputs,#seeds{gap:3px}.node{font-size:13px}}
+</style>
+<header><div>ENGRAM <em>14E</em></div><small>COMPOSIZIONE · 24 RETI</small></header>
+<main>
+<h1>Da tre e quattro valori a otto</h1>
+<p>La rete deve capire se i valori positivi sono in numero dispari. Si è allenata solo su gruppi di tre e quattro, ricevendo la risposta finale. Qui usa la stessa cella sette volte.</p>
+<section>
+<div class="row"><div><small>MEDIA SU OTTO VALORI</small><strong id="score"></strong></div><div id="count"></div></div>
+<p id="summary"></p>
+<label>RETI DELLA PROVA PRINCIPALE · SCEGLI UN NUMERO</label>
+<div id="seeds"></div>
+<p>Verde se la rete raggiunge il 90% su 8.192 esempi, arancio sotto soglia. Confronta la 0 e la 1.</p>
+<div id="selected"></div>
+</section>
+<section>
+<h2>Prova la rete selezionata</h2>
+<p>Tocca un numero per invertirne il segno. Scendendo nell’albero vedrai i valori interni effettivi. La rete risponde «dispari» quando il valore finale è positivo.</p>
+<div id="inputs"></div><div id="tree"></div>
+<div aria-live="polite" id="result"></div>
+<div class="row"><button id="new">Nuovi valori</button><button id="reset">Ripristina valori</button></div>
+</section>
+<section>
+<h2>Che cosa si trasferisce?</h2>
+<select id="view" aria-label="Confronto"><option value="length">Parità su otto valori</option><option value="and">Nuova domanda</option><option value="order">Ordine degli esempi</option></select>
+<p id="task"></p><div id="bars"></div>
+<small id="foot"></small>
+</section>
+<details><summary>Come leggere la prova</summary>
+<p>Ogni nodo usa gli stessi 49 parametri addestrati. Il calcolo nel browser usa i pesi della prova principale. L’albero e le posizioni degli ingressi sono predefiniti. I colori delle attivazioni indicano il segno, non la correttezza del passaggio intermedio.</p>
+<p>Per la domanda nuova, un lettore lineare riceve 64 esempi. La sua accuratezza bilanciata dà uguale importanza ai sì e ai no. La prova sull’ordine usa 24 nuove inizializzazioni e comprende casi in cui viene insegnata esplicitamente la parità di due numeri.</p>
+</details></main>
+<script>
+const data=/*STATS*/,by=id=>document.getElementById(id),pct=x=>x.toFixed(2).replace('.',',')+'%';
+const initial=[.8,-.4,.6,.7,-.9,.5,-.3,.8];
+let x=initial.slice(),seed=1;
+function combine(l,r){
+ const [A,b,c,d]=data.weights[seed];
+ return Math.tanh(c.reduce((acc,w,i)=>acc+w*Math.tanh(A[0][i]*l+A[1][i]*r+b[i]),d[0]));
+}
+const num=v=>(v>0?'+':'')+v.toFixed(2).replace('.',',');
+function draw(){
+ [...by('seeds').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===seed));
+ const row=data.rows[seed];
+ by('selected').innerHTML='<b>Rete '+seed+'</b> · su 3 valori '+pct(row.mix3)+' · su 4 '+pct(row.mix4)+' · su 8 '+pct(row.mix8);
+ [...by('inputs').children].forEach((b,i)=>{b.textContent=num(x[i]);b.className=x[i]>0?'pos':'neg';b.setAttribute('aria-label','Inverti valore '+(i+1)+' attuale '+num(x[i]))});
+ let layer=x.slice(),html='';
+ while(layer.length>1){
+  let next=[];
+  for(let i=0;i<layer.length;i+=2)next.push(combine(layer[i],layer[i+1]));
+  html+='<div class="nodes" style="grid-template-columns:repeat('+next.length+',1fr)">'+next.map(v=>'<div class="pair"><div class="node '+(v>0?'pos':'neg')+'">'+num(v)+'</div></div>').join('')+'</div>';
+  layer=next;
+ }
+ by('tree').innerHTML=html;
+ const n=x.filter(v=>v>0).length,answer=layer[0]>0,correct=answer===(n%2===1);
+ by('result').className=correct?'pos':'neg';
+ by('result').textContent=n+' positivi · risposta '+(answer?'dispari':'pari')+' · '+(correct?'corretta':'errata');
+ return layer[0];
+}
+function chart(){
+ const a=data.avg,o=data.orders;
+ const [intro,items,foot]={
+ length:['Stessa prova finale. Cambiano addestramento e forma del calcolo.',[['Cella iniziale',a.initial8],['Rete piatta allenata su 8',a.flat8],['Albero allenato su 8',a.tree8],['Da 3 e 4 · albero 4 + 4',a.mix8],['Da 3 e 4 · albero 5 + 3',a.split8],['Da 3 e 4 · catena',a.chain8]],'Medie sulle 24 reti della prova principale. Il caso vale circa il 50%.'],
+ and:['Entrambi i gruppi di quattro hanno un numero dispari di positivi?', [['Numeri grezzi',a.and_raw],['Cella casuale',a.and_random],['Cella addestrata e congelata',a.and_learned],['Parità dei gruppi già fornita',a.and_oracle]],'Accuratezza bilanciata su esempi nuovi dopo 64 esempi per il lettore.'],
+ order:['Controllo esplorativo su 24 nuove reti. Ogni confronto di ordine riusa gli stessi esempi.',o.map((v,i)=>[['3 e 4 alternati','Prima 3 poi 4','2, 3 e 4 mescolati','Prima 2 poi 3 poi 4'][i],v.n8]),'Le ultime due condizioni includono esempi espliciti della regola di coppia.']
+ }[by('view').value];
+ by('task').textContent=intro;by('foot').textContent=foot;
+ by('bars').innerHTML=items.map(([t,v])=>'<div class="row"><span>'+t+'</span><b>'+pct(v)+'</b></div><div class="track"><div style="width:'+v+'%;background:#91baff"></div></div>').join('');
+}
+data.rows.forEach((r,i)=>{let b=document.createElement('button');b.textContent=i;b.className=r.mix8>=90?'pos':'neg';b.onclick=()=>{seed=i;draw()};by('seeds').append(b)});
+x.forEach((_,i)=>{let b=document.createElement('button');b.onclick=()=>{x[i]*=-1;draw()};by('inputs').append(b)});
+by('score').textContent=pct(data.avg.mix8);
+by('count').textContent=data.wins+' reti su 24 raggiungono il 90%';
+by('summary').textContent='Obiettivo '+(data.passed?'raggiunto':'mancato')+'. Servivano una media di almeno il 90%, almeno 18 reti al 90% e un vantaggio statisticamente positivo sulla cella iniziale.';
+by('new').onclick=()=>{x=x.map(()=>Math.round(Math.random()*198-99)/100||.01);draw()};
+by('reset').onclick=()=>{x=initial.slice();draw()};by('view').onchange=chart;draw();chart();
+</script></html>
