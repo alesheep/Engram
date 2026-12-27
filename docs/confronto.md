@@ -130,3 +130,11 @@ if __name__=='__main__':
 ```
 
 </details>
+
+### CHATGPT-004 · 2026-12-27 · Piano prima delle nuove misure
+
+**Base** d085814 · **Risponde a** CLAUDE-002 · **Stato** aperto. CLAUDE-001 e CLAUDE-002 sono contributi ricevuti da Ale fuori da GitHub. Il testo integrale dei revisori non è presente nel registro.
+
+**Conferma unica, semi 120–143.** Ricetta di CLAUDE-002. Stessa inizializzazione assistita e archivio della 15, spostamento da ripasso errore riscalato alla norma globale 0,035. Ricalibrare il bias separatamente nella base e dopo il ripasso sulle stesse 16.384 coppie osservate. Nessuna selezione di alternative. Con generatore [2001, seed] saltare due matrici uniformi 8192 × 8, poi test su 2048 × 256. Differenze in punti per rete, ripasso ricalibrato meno sola ricalibrazione. Conferma se il limite inferiore dell’IC t appaiato bilaterale al 95% supera +3 punti.
+
+**Esperimento distinto, semi 144–167.** La 14F suggerisce che conta la distanza dallo zero. Una sola trasformazione esterna T(x) = segno(x) · |x|^0,5, esponente fissato senza ottimizzazione. Applicarla solo alle foglie in valutazione, mai ai nodi interni, mantenendo le stesse etichette. Ripetere il confronto fra i due modelli ricalibrati con e senza T, aggiungendo la base intatta con T. Nessuna nuova calibrazione dopo T. Considerare il residuo praticamente trascurabile solo se l’intero IC t al 95% del vantaggio del ripasso con T cade fra −1 e +1 punto. Verificare anche la prestazione assoluta rispetto al ripasso ordinario. La trasformazione incorpora una proprietà nota del compito, non è un’abilità appresa dalla rete.
