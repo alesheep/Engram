@@ -14,6 +14,16 @@ source .venv/bin/activate
 python3 -m pip install numpy==2.3.5
 ```
 
+## Solo 14D
+
+```sh
+python3 src/14D.py
+python3 src/build14D.py
+python3 src/check14D.py
+```
+
+Il primo comando ricostruisce le 12 reti e scrive i due CSV. Il secondo può essere eseguito da solo sui dati salvati per rigenerare Engram-14D.html. Attesi 288 record per gli ingressi e 384 per le quote di astensione. Al 75% il vantaggio atteso sul riferimento casuale è circa 8,06 punti. Il terzo comando prova separatamente il rilevatore con ingressi permutati, somma e parità a tre variabili. [Risultati e limiti](14D.md).
+
 ## Solo 14C
 
 ```sh

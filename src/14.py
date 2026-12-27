@@ -31,8 +31,9 @@ def fit(job):
     def encode(X):
         h=np.tanh(X@A+a)
         return h,np.tanh(h@B+b)
-    def decode(z,q):
-        return np.tanh(np.column_stack((z,q))@C+c)@D+d>0
+    def decode(z,q,raw=False):
+        logits=np.tanh(np.column_stack((z,q))@C+c)@D+d
+        return logits if raw else logits>0
     m=[np.zeros_like(w) for w in params]
     v=[np.zeros_like(w) for w in params]
     for t in range(1,2501):

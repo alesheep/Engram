@@ -27,3 +27,8 @@ Nella serie 14 il successo netto richiede la risposta bersaglio desiderata e la 
 
 - [Validazione](14C-validazione.csv) · 960 righe, una per rete, relazione, mappa e rango. Il punteggio serve a scegliere le dimensioni prima del test.
 - [Test](14C.csv) · 768 righe, una per rete, relazione e metodo. x e y sono indici stimati da 0 a 15, riportati anche per i controlli con mappa nota. Il metodo casuale aggrega quattro estrazioni. [Definizioni e controlli](../docs/14C.md).
+
+## 14D · Ingressi e astensione
+
+- [Ingressi](14D-ingressi.csv) · Una riga per rete, relazione e metodo. Indici a partire da zero separati da spazi. Esatto vale 1 se l’insieme coincide con quello vero. Successi e interferenze sono conteggi su 2.048 prove. n_null conta gli ingressi scelti con etichette mescolate dal solo metodo supervisionato.
+- [Quote](14D.csv) · Una riga per rete, relazione e copertura percentuale. Tutti gli esiti sono conteggi su 2.048 richieste. Persi ed evitati sono successi e fallimenti fra gli scarti. I due punteggi di Brier si riferiscono all’intero lotto e si ripetono per quota. [Resoconto](../docs/14D.md).

@@ -136,3 +136,7 @@ Ale ha chiesto una visualizzazione autonoma. [Engram-14B.html](../Engram-14B.htm
 ## 14C · Una scelta diversa per ogni relazione
 
 Prima della prova abbiamo separato il [catalogo](README.md), la [replica](replica.md) e l’[indice dei dati](../dati/README.md). La 14B lasciava aperto il ruolo della seconda direzione. Aggiungerne una casuale nella 14C non dà lo stesso vantaggio. Stimando gli ingressi e selezionando il rango per relazione su esempi separati, il successo netto medio passa dal 51,66% al 57,50%. Il recupero dei sensori resta debole su cerchio e modulo. [Resoconto](14C.md) · [Monitor autonomo](../Engram-14C.html).
+
+## 14D · Identificazione degli ingressi e astensione
+
+Dalla difficoltà della 14C su cerchio e modulo sono nate due domande. Il rilevatore supervisionato recupera gli ingressi esatti in 96 casi su 96, ma un controllo sulla parità a tre variabili fallisce sempre. La mappa corretta da sola non risolve il trasferimento. Un selettore che ordina un lotto di scambi evita più fallimenti di quanti successi perda al 75% di copertura. Resta aperto il comportamento su un flusso di richieste. [Risultati](14D.md) · [Monitor autonomo](../Engram-14D.html).

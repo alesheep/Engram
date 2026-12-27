@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGRAM 14D · Quando intervenire</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:890px;padding:22px 16px 40px;background:#091622;color:#ecf5f8;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums;color-scheme:dark}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #30404e;padding-bottom:15px;letter-spacing:3px;font-weight:800}
+em{font-style:normal;color:#66ecd0}small,label{font:12px/1.5 monospace;letter-spacing:1px;color:#b1c7d7}
+h1{font-size:clamp(25px,5vw,39px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 8px}p{color:#bfd1de;max-width:68ch;margin:6px 0 18px}
+select,button{max-width:100%;font:inherit;border:1px solid #415668;background:#122536;color:inherit;border-radius:9px;min-height:44px;padding:6px 12px;cursor:pointer}
+section,details{margin-top:16px;border:1px solid #30475a;padding:clamp(12px,3vw,24px);background:#102131;border-radius:18px}
+strong{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;color:#66ecd0;display:block}
+.track{background:#263f53;border-radius:4px;margin:6px 0 15px;height:9px}
+.track div{height:100%;border-radius:4px}
+h2{font-size:19px;margin:0 0 12px}
+#levels,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+button[aria-pressed=true]{background:#66ecd0;color:#091622;font-weight:700}
+.grid{grid-template-columns:repeat(2,1fr)}
+.grid div{padding:10px 12px;background:#0a1a28;border-radius:10px;color:#bfd1de}
+.grid b{display:block;color:white;font-size:23px}
+#stack{display:flex;height:22px;border-radius:6px;overflow:hidden}
+#delta{max-width:320px}summary{cursor:pointer}details p{font-size:14px}
+#price{accent-color:#66ecd0;width:100%}#money{color:#66ecd0}
+@media(max-width:500px){body{padding:14px 12px}header,.row,p,.grid{font-size:14px}button{padding:6px}small,label{letter-spacing:.5px}}
+</style>
+<header><div>ENGRAM <em>14D</em></div><small>12 RETI · 8 RELAZIONI</small></header>
+<main>
+<h1>Quando conviene intervenire?</h1>
+<p>Il selettore ordina gli scambi previsti dal più promettente al meno promettente. Scegli quale percentuale tentare e osserva anche le occasioni perse.</p>
+<div class="row"><label for="rel">RELAZIONE</label><select id="rel"></select></div>
+<section>
+<label>QUOTA DI INTERVENTI TENTATI</label>
+<div id="levels" role="group" aria-label="Copertura"></div>
+<div class="row" aria-live="polite"><div><small>RIUSCITI FRA I TENTATI</small><strong id="rate"></strong></div><div id="delta"></div></div>
+<p>Per riuscire, lo scambio deve dare la risposta desiderata e lasciare intatte tutte le altre sette.</p>
+<h2>Su 100 richieste</h2>
+<div id="stack" aria-hidden="true"></div>
+<div class="grid" id="results"></div>
+<small>I due valori in basso riguardano le prove sospese. Ne conosciamo l’esito perché la simulazione ha verificato anche quelle.</small>
+</section>
+<section>
+<h2>Quanto costa un errore?</h2>
+<label for="price">VALORE DEL SUCCESSO +1 · ASTENSIONE 0</label>
+<input type="range" min="0" max="4" value="1" step=".25" id="price">
+<div id="money" aria-live="polite"></div>
+<p id="best"></p>
+<small>Questo calcolo esplora i risultati salvati. Confronta le quattro quote disponibili e l’opzione di astenersi sempre.</small>
+</section>
+<section>
+<h2>Quali ingressi contano?</h2>
+<p>Insiemi di ingressi identificati esattamente e successo netto quando si interviene sempre.</p>
+<div id="maps"></div>
+<small>Le prime due strategie osservano come reagisce la rete. La terza usa esempi con risposte corrette note.</small>
+</section>
+<details><summary>Metodo e limiti</summary>
+<p>Il selettore supervisionato confronta variabili singole e coppie. La quota si applica separatamente a ciascuna rete e relazione. Il riferimento casuale corrisponde al valore atteso con la stessa quota. Il test usa 2.048 esempi nuovi per rete e relazione. I valori su 100 richieste sono medie.</p>
+<p>Il confronto principale riguarda il 75% di copertura, sulla media delle otto relazioni. La probabilità stimata usa solo segnali precedenti all’intervento. Il test ordina un lotto e non decide una soglia in tempo reale. Le regole sintetiche e le attivazioni temporanee non misurano la memoria permanente.</p>
+</details></main>
+<script>
+const data=/*STATS*/,by=id=>document.getElementById(id),rel=by('rel'),price=by('price'),levels=[25,50,75,100];
+let coverage=75;
+const fmt=x=>x.toFixed(2).replace('.',','),pct=x=>fmt(x)+'%',signed=x=>(x>0?'+':'')+fmt(x);
+for(const key of Object.keys(data))rel.add(new Option(key==='Tutte'?'Media delle otto':key,key));
+function cost(){
+ const s=data[rel.value],w=Number(price.value),value=k=>k?s[k].successi-w*s[k].failures:0;
+ const best=[0,...levels].reduce((a,b)=>value(b)>value(a)?b:a);
+ by('money').textContent='Costo per errore '+fmt(w)+' · Bilancio su 100 richieste '+signed(value(coverage));
+ by('best').textContent='Il bilancio più alto con questo costo si ottiene al '+best+'% di copertura ('+signed(value(best))+').';
+}
+function draw(){
+ const s=data[rel.value],v=s[coverage];
+ [...by('levels').children].forEach((b,i)=>b.setAttribute('aria-pressed',coverage===levels[i]));
+ by('rate').textContent=pct(v.rate);
+ by('delta').textContent=coverage===100?'Tutte le richieste vengono accettate.':signed(v.delta)+' punti rispetto alla scelta casuale ('+pct(s[100].rate)+').'+(coverage===75&&rel.value==='Tutte'?' IC 95% da '+signed(v.delta-v.err)+' a '+signed(v.delta+v.err)+'.':'');
+ const parts=[['Successi','successi','#66ecd0'],['Fallimenti','failures','#ff9c82'],['Successi persi','persi','#ffe198'],['Fallimenti evitati','evitati','#91baff']];
+ by('stack').innerHTML=parts.map(([t,k,c])=>'<span style="width:'+v[k]+'%;background:'+c+'"></span>').join('');
+ by('results').innerHTML=parts.map(([t,k,c])=>'<div style="border-top:3px solid '+c+'">'+t+'<b>'+fmt(v[k])+'</b></div>').join('');
+ by('maps').innerHTML=[['due','Due ingressi fissi'],['soglia','Soglia di sensibilità'],['supervisionato','Con etichette']].map(([m,t])=>{
+ const a=s[m];return '<div class="row"><span>'+t+'</span><b>'+a.exact+'/'+a.n+' · '+pct(a.net)+'</b></div><div class="track"><div style="width:'+100*a.exact/a.n+'%;background:#91baff"></div></div>'}).join('');
+ cost();
+}
+levels.forEach(k=>{const b=document.createElement('button');b.textContent=k+'%';b.onclick=()=>{coverage=k;draw()};by('levels').append(b)});
+price.oninput=cost;rel.onchange=draw;draw();
+</script></html>

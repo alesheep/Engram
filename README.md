@@ -13,13 +13,13 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 01–06 | Quali esperienze conservare? | Ripassare aiuta il passato e può ostacolare il nuovo. Evitare gli errori può impedire di correggerli. |
 | 07–10 | Come rappresentare e riusare ciò che si sa? | Due reti imparano convenzioni entro vincoli dati. Recuperare un lettore già addestrato riduce le riscritture. |
 | 11–13 | Quando conviene modificare o ricalcolare? | Riutilizzare calcoli accelera alcune revisioni. Quando il mondo cambia, la memoria va ricontrollata. |
-| 14–14C | Possiamo cambiare una sola relazione? | Le reti possono dare risposte corrette anche quando lo scambio di una componente interna fallisce. |
+| 14–14D | Possiamo cambiare una sola relazione? | Le reti possono dare risposte corrette anche quando lo scambio di una componente interna fallisce. |
 
-## Ultimo esperimento · 14C
+## Ultimo esperimento · 14D
 
-[Monitor 14C](Engram-14C.html) · [Risultati](docs/14C.md) · [Piano](docs/14C-protocollo.md) · [Codice](src/14C.py) · [Dati di test](dati/14C.csv)
+[Monitor 14D](Engram-14D.html) · [Risultati](docs/14D.md) · [Piano](docs/14D-protocollo.md) · [Codice](src/14D.py) · [Dati](dati/14D.csv)
 
-Un esempio concreto. Per cambiare la risposta «i due numeri hanno lo stesso segno?» vogliamo lasciare intatte le altre sette. Se ci riusciamo contiamo un successo netto. Scegliendo quante dimensioni usare per ogni relazione, il netto medio sulle otto relazioni sale dal **51,66% al 57,50%** rispetto alla scelta comune per rete. La selezione richiede esempi etichettati e il sistema fatica a trovare gli ingressi giusti per alcune relazioni.
+Quando una rete tenta di cambiare una risposta lasciando intatte le altre sette, può prevedere in quali casi conviene rinunciare? Su 100 richieste, tentarne 75 evita in media 16,33 fallimenti e sacrifica 8,67 successi. Il selettore ordina un lotto di esempi sintetici. Resta da verificare la scelta in tempo reale.
 
 ## Come esplorare le simulazioni
 
@@ -29,6 +29,7 @@ Scarica il file dal collegamento con **Download raw file** e aprilo in un browse
 2. [Monitor storico 07–14](Engram.html) · Scorri fino alla 13 e confronta le decisioni ai passi 513 e 520, dopo il cambio di mappa.
 3. [Monitor 14B](Engram-14B.html) · Seleziona «Vicinanza» e confronta 1D e 2D. Il monitor esplora misure salvate. Per ripetere l’addestramento usa la [guida](docs/replica.md).
 4. [Monitor 14C](Engram-14C.html) · Seleziona «Segni» e confronta le dimensioni scelte dalle 12 reti. Apri il controllo sulla seconda direzione.
+5. [Monitor 14D](Engram-14D.html) · Varia la percentuale di scambi tentati e il costo di un errore. Osserva insieme successi persi e fallimenti evitati.
 
 ## Che cosa possiamo concludere
 

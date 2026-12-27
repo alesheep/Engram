@@ -1,0 +1,289 @@
+seed,relazione,metodo,ingressi,numero,esatto,rango,successi,interferenze,n_null
+0,Limite,due,0 1,2,1,1,1909,115,
+0,Limite,soglia,0 1,2,1,1,1909,115,
+0,Limite,supervisionato,0 1,2,1,1,1909,115,0
+0,Vicinanza,due,2 3,2,1,2,1683,309,
+0,Vicinanza,soglia,2 3,2,1,2,1683,309,
+0,Vicinanza,supervisionato,2 3,2,1,2,1683,309,0
+0,Somma,due,4 5,2,1,1,1518,517,
+0,Somma,soglia,4 5,2,1,1,1518,517,
+0,Somma,supervisionato,4 5,2,1,1,1518,517,0
+0,Segni,due,6 7,2,1,4,919,1121,
+0,Segni,soglia,6 7,2,1,4,919,1121,
+0,Segni,supervisionato,6 7,2,1,4,919,1121,0
+0,Cerchio,due,7 10,2,0,1,633,737,
+0,Cerchio,soglia,2 3 4 5 6 7 10 12 13 14 15,11,0,1,633,737,
+0,Cerchio,supervisionato,8 9,2,1,1,633,737,0
+0,Fascia,due,2 10,2,0,2,1588,410,
+0,Fascia,soglia,10,1,1,2,1590,407,
+0,Fascia,supervisionato,10,1,1,2,1590,407,0
+0,Modulo,due,12 13,2,1,4,916,1114,
+0,Modulo,soglia,12 13,2,1,4,916,1114,
+0,Modulo,supervisionato,12 13,2,1,4,916,1114,0
+0,Picco,due,14 15,2,1,4,1747,270,
+0,Picco,soglia,14 15,2,1,4,1747,270,
+0,Picco,supervisionato,14 15,2,1,4,1747,270,0
+1,Limite,due,0 1,2,1,4,913,1127,
+1,Limite,soglia,0 1,2,1,4,913,1127,
+1,Limite,supervisionato,0 1,2,1,4,913,1127,0
+1,Vicinanza,due,2 3,2,1,2,841,1178,
+1,Vicinanza,soglia,2 3,2,1,2,841,1178,
+1,Vicinanza,supervisionato,2 3,2,1,2,841,1178,0
+1,Somma,due,4 5,2,1,2,1213,819,
+1,Somma,soglia,4 5,2,1,2,1213,819,
+1,Somma,supervisionato,4 5,2,1,2,1213,819,0
+1,Segni,due,6 7,2,1,4,902,1134,
+1,Segni,soglia,6 7,2,1,4,902,1134,
+1,Segni,supervisionato,6 7,2,1,4,902,1134,0
+1,Cerchio,due,2 3,2,0,1,599,852,
+1,Cerchio,soglia,0 1 2 3 4 5 6 7 14 15,10,0,1,599,852,
+1,Cerchio,supervisionato,8 9,2,1,1,599,852,0
+1,Fascia,due,2 7,2,0,1,631,807,
+1,Fascia,soglia,0 1 2 3 4 5 6 7 14 15,10,0,1,631,807,
+1,Fascia,supervisionato,10,1,1,1,631,807,0
+1,Modulo,due,2 3,2,0,1,656,743,
+1,Modulo,soglia,0 1 2 3 4 5 6 7 14 15,10,0,1,656,743,
+1,Modulo,supervisionato,12 13,2,1,1,656,743,0
+1,Picco,due,14 15,2,1,4,950,1088,
+1,Picco,soglia,14 15,2,1,4,950,1088,
+1,Picco,supervisionato,14 15,2,1,4,950,1088,0
+2,Limite,due,0 1,2,1,2,1331,703,
+2,Limite,soglia,0 1,2,1,2,1331,703,
+2,Limite,supervisionato,0 1,2,1,2,1331,703,0
+2,Vicinanza,due,2 3,2,1,4,1334,677,
+2,Vicinanza,soglia,2 3,2,1,4,1334,677,
+2,Vicinanza,supervisionato,2 3,2,1,4,1334,677,0
+2,Somma,due,4 5,2,1,1,1513,522,
+2,Somma,soglia,4 5,2,1,1,1513,522,
+2,Somma,supervisionato,4 5,2,1,1,1513,522,0
+2,Segni,due,6 7,2,1,4,922,1123,
+2,Segni,soglia,6 7,2,1,4,922,1123,
+2,Segni,supervisionato,6 7,2,1,4,922,1123,0
+2,Cerchio,due,6 10,2,0,1,657,765,
+2,Cerchio,soglia,6 10 14 15,4,0,1,657,765,
+2,Cerchio,supervisionato,8 9,2,1,1,657,765,0
+2,Fascia,due,6 10,2,0,2,1089,932,
+2,Fascia,soglia,10,1,1,2,1083,942,
+2,Fascia,supervisionato,10,1,1,2,1083,942,0
+2,Modulo,due,3 10,2,0,1,765,512,
+2,Modulo,soglia,0 1 2 3 7 10 14 15,8,0,1,765,512,
+2,Modulo,supervisionato,12 13,2,1,1,765,512,0
+2,Picco,due,14 15,2,1,4,1095,936,
+2,Picco,soglia,14 15,2,1,4,1095,936,
+2,Picco,supervisionato,14 15,2,1,4,1095,936,0
+3,Limite,due,0 1,2,1,1,1830,207,
+3,Limite,soglia,0 1,2,1,1,1830,207,
+3,Limite,supervisionato,0 1,2,1,1,1830,207,0
+3,Vicinanza,due,2 3,2,1,2,1441,569,
+3,Vicinanza,soglia,2 3,2,1,2,1441,569,
+3,Vicinanza,supervisionato,2 3,2,1,2,1441,569,0
+3,Somma,due,4 5,2,1,1,1338,694,
+3,Somma,soglia,4 5,2,1,1,1338,694,
+3,Somma,supervisionato,4 5,2,1,1,1338,694,0
+3,Segni,due,6 7,2,1,4,1005,1035,
+3,Segni,soglia,6 7,2,1,4,1005,1035,
+3,Segni,supervisionato,6 7,2,1,4,1005,1035,0
+3,Cerchio,due,2 3,2,0,1,609,782,
+3,Cerchio,soglia,2 3 4 5 6 7 10 12 13 14 15,11,0,1,609,782,
+3,Cerchio,supervisionato,8 9,2,1,1,609,782,0
+3,Fascia,due,3 10,2,0,2,1441,426,
+3,Fascia,soglia,10,1,1,2,1683,318,
+3,Fascia,supervisionato,10,1,1,2,1683,318,0
+3,Modulo,due,12 13,2,1,4,1544,492,
+3,Modulo,soglia,12 13,2,1,4,1544,492,
+3,Modulo,supervisionato,12 13,2,1,4,1544,492,0
+3,Picco,due,14 15,2,1,2,1561,395,
+3,Picco,soglia,14 15,2,1,2,1561,395,
+3,Picco,supervisionato,14 15,2,1,2,1561,395,0
+4,Limite,due,0 1,2,1,1,1670,360,
+4,Limite,soglia,0 1,2,1,1,1670,360,
+4,Limite,supervisionato,0 1,2,1,1,1670,360,0
+4,Vicinanza,due,2 3,2,1,2,1563,428,
+4,Vicinanza,soglia,2 3,2,1,2,1563,428,
+4,Vicinanza,supervisionato,2 3,2,1,2,1563,428,0
+4,Somma,due,4 5,2,1,2,1677,348,
+4,Somma,soglia,4 5,2,1,2,1677,348,
+4,Somma,supervisionato,4 5,2,1,2,1677,348,0
+4,Segni,due,6 7,2,1,4,867,1170,
+4,Segni,soglia,6 7,2,1,4,867,1170,
+4,Segni,supervisionato,6 7,2,1,4,867,1170,0
+4,Cerchio,due,3 13,2,0,1,675,697,
+4,Cerchio,soglia,0 1 2 3 4 5 6 7 10 12 13 14 15,13,0,1,675,697,
+4,Cerchio,supervisionato,8 9,2,1,1,675,697,0
+4,Fascia,due,2 10,2,0,2,1741,236,
+4,Fascia,soglia,10,1,1,4,1760,247,
+4,Fascia,supervisionato,10,1,1,4,1760,247,0
+4,Modulo,due,12 13,2,1,4,834,1209,
+4,Modulo,soglia,12 13,2,1,4,834,1209,
+4,Modulo,supervisionato,12 13,2,1,4,834,1209,0
+4,Picco,due,14 15,2,1,1,1733,278,
+4,Picco,soglia,14 15,2,1,1,1733,278,
+4,Picco,supervisionato,14 15,2,1,1,1733,278,0
+5,Limite,due,0 1,2,1,1,1727,306,
+5,Limite,soglia,0 1,2,1,1,1727,306,
+5,Limite,supervisionato,0 1,2,1,1,1727,306,0
+5,Vicinanza,due,2 3,2,1,2,1459,519,
+5,Vicinanza,soglia,2 3,2,1,2,1459,519,
+5,Vicinanza,supervisionato,2 3,2,1,2,1459,519,0
+5,Somma,due,4 5,2,1,2,1256,776,
+5,Somma,soglia,4 5,2,1,2,1256,776,
+5,Somma,supervisionato,4 5,2,1,2,1256,776,0
+5,Segni,due,6 7,2,1,4,1489,548,
+5,Segni,soglia,6 7,2,1,4,1489,548,
+5,Segni,supervisionato,6 7,2,1,4,1489,548,0
+5,Cerchio,due,8 10,2,0,4,663,1197,
+5,Cerchio,soglia,8,1,0,4,1422,203,
+5,Cerchio,supervisionato,8 9,2,1,4,1426,201,0
+5,Fascia,due,6 10,2,0,2,1414,589,
+5,Fascia,soglia,10,1,1,2,1414,589,
+5,Fascia,supervisionato,10,1,1,2,1414,589,0
+5,Modulo,due,4 10,2,0,1,591,860,
+5,Modulo,soglia,0 1 2 3 4 5 7 8 10 14 15,11,0,1,591,860,
+5,Modulo,supervisionato,12 13,2,1,1,591,860,0
+5,Picco,due,14 15,2,1,4,1584,436,
+5,Picco,soglia,14 15,2,1,4,1584,436,
+5,Picco,supervisionato,14 15,2,1,4,1584,436,0
+6,Limite,due,0 1,2,1,2,1574,464,
+6,Limite,soglia,0 1,2,1,2,1574,464,
+6,Limite,supervisionato,0 1,2,1,2,1574,464,0
+6,Vicinanza,due,2 3,2,1,2,1043,953,
+6,Vicinanza,soglia,2 3,2,1,2,1043,953,
+6,Vicinanza,supervisionato,2 3,2,1,2,1043,953,0
+6,Somma,due,4 5,2,1,1,1417,619,
+6,Somma,soglia,4 5,2,1,1,1417,619,
+6,Somma,supervisionato,4 5,2,1,1,1417,619,0
+6,Segni,due,6 7,2,1,4,636,1412,
+6,Segni,soglia,6 7,2,1,4,636,1412,
+6,Segni,supervisionato,6 7,2,1,4,636,1412,0
+6,Cerchio,due,2 10,2,0,1,597,804,
+6,Cerchio,soglia,0 1 2 3 4 5 6 7 10,9,0,1,597,804,
+6,Cerchio,supervisionato,8 9,2,1,1,597,804,0
+6,Fascia,due,7 10,2,0,16,545,1493,
+6,Fascia,soglia,10,1,1,4,1091,932,
+6,Fascia,supervisionato,10,1,1,4,1091,932,0
+6,Modulo,due,6 7,2,0,1,639,781,
+6,Modulo,soglia,2 3 6 7 10,5,0,1,639,781,
+6,Modulo,supervisionato,12 13,2,1,1,639,781,0
+6,Picco,due,14 15,2,1,4,1630,376,
+6,Picco,soglia,14 15,2,1,4,1630,376,
+6,Picco,supervisionato,14 15,2,1,4,1630,376,0
+7,Limite,due,0 1,2,1,4,612,1428,
+7,Limite,soglia,0 1,2,1,4,612,1428,
+7,Limite,supervisionato,0 1,2,1,4,612,1428,0
+7,Vicinanza,due,7 10,2,0,1,517,978,
+7,Vicinanza,soglia,0 1 4 5 6 7 10 14 15,9,0,1,517,978,
+7,Vicinanza,supervisionato,2 3,2,1,1,517,978,0
+7,Somma,due,4 5,2,1,1,1081,954,
+7,Somma,soglia,4 5,2,1,1,1081,954,
+7,Somma,supervisionato,4 5,2,1,1,1081,954,0
+7,Segni,due,6 7,2,1,4,730,1315,
+7,Segni,soglia,6 7,2,1,4,730,1315,
+7,Segni,supervisionato,6 7,2,1,4,730,1315,0
+7,Cerchio,due,1 10,2,0,1,753,555,
+7,Cerchio,soglia,0 1 4 5 6 7 10 14 15,9,0,1,753,555,
+7,Cerchio,supervisionato,8 9,2,1,1,753,555,0
+7,Fascia,due,1 10,2,0,2,907,1116,
+7,Fascia,soglia,10,1,1,2,910,1114,
+7,Fascia,supervisionato,10,1,1,2,910,1114,0
+7,Modulo,due,14 15,2,0,1,704,669,
+7,Modulo,soglia,0 1 4 5 6 7 10 14 15,9,0,1,704,669,
+7,Modulo,supervisionato,12 13,2,1,1,704,669,0
+7,Picco,due,14 15,2,1,1,822,925,
+7,Picco,soglia,14 15,2,1,1,822,925,
+7,Picco,supervisionato,14 15,2,1,1,822,925,0
+8,Limite,due,0 1,2,1,2,1872,156,
+8,Limite,soglia,0 1,2,1,2,1872,156,
+8,Limite,supervisionato,0 1,2,1,2,1872,156,0
+8,Vicinanza,due,2 3,2,1,2,1647,348,
+8,Vicinanza,soglia,2 3,2,1,2,1647,348,
+8,Vicinanza,supervisionato,2 3,2,1,2,1647,348,0
+8,Somma,due,4 5,2,1,2,1387,645,
+8,Somma,soglia,4 5,2,1,2,1387,645,
+8,Somma,supervisionato,4 5,2,1,2,1387,645,0
+8,Segni,due,6 7,2,1,4,1079,963,
+8,Segni,soglia,6 7,2,1,4,1079,963,
+8,Segni,supervisionato,6 7,2,1,4,1079,963,0
+8,Cerchio,due,4 7,2,0,1,659,742,
+8,Cerchio,soglia,2 3 4 5 6 7 10 12 13 14 15,11,0,1,659,742,
+8,Cerchio,supervisionato,8 9,2,1,1,659,742,0
+8,Fascia,due,2 10,2,0,2,1563,445,
+8,Fascia,soglia,10,1,1,2,1580,431,
+8,Fascia,supervisionato,10,1,1,2,1580,431,0
+8,Modulo,due,12 13,2,1,4,1236,787,
+8,Modulo,soglia,12 13,2,1,4,1236,787,
+8,Modulo,supervisionato,12 13,2,1,4,1236,787,0
+8,Picco,due,14 15,2,1,4,1704,314,
+8,Picco,soglia,14 15,2,1,4,1704,314,
+8,Picco,supervisionato,14 15,2,1,4,1704,314,0
+9,Limite,due,0 1,2,1,2,1541,493,
+9,Limite,soglia,0 1,2,1,2,1541,493,
+9,Limite,supervisionato,0 1,2,1,2,1541,493,0
+9,Vicinanza,due,2 3,2,1,2,1642,364,
+9,Vicinanza,soglia,2 3,2,1,2,1642,364,
+9,Vicinanza,supervisionato,2 3,2,1,2,1642,364,0
+9,Somma,due,4 5,2,1,1,1494,540,
+9,Somma,soglia,4 5,2,1,1,1494,540,
+9,Somma,supervisionato,4 5,2,1,1,1494,540,0
+9,Segni,due,6 7,2,1,4,1123,921,
+9,Segni,soglia,6 7,2,1,4,1123,921,
+9,Segni,supervisionato,6 7,2,1,4,1123,921,0
+9,Cerchio,due,8 9,2,1,4,1389,252,
+9,Cerchio,soglia,9,1,0,4,1404,255,
+9,Cerchio,supervisionato,8 9,2,1,4,1389,252,0
+9,Fascia,due,6 10,2,0,2,1801,211,
+9,Fascia,soglia,10,1,1,2,1796,219,
+9,Fascia,supervisionato,10,1,1,2,1796,219,0
+9,Modulo,due,7 14,2,0,1,749,531,
+9,Modulo,soglia,0 1 2 3 4 5 6 7 9 10 14 15,12,0,1,749,531,
+9,Modulo,supervisionato,12 13,2,1,1,749,531,0
+9,Picco,due,14 15,2,1,4,1535,489,
+9,Picco,soglia,14 15,2,1,4,1535,489,
+9,Picco,supervisionato,14 15,2,1,4,1535,489,0
+10,Limite,due,0 1,2,1,4,1419,613,
+10,Limite,soglia,0 1,2,1,4,1419,613,
+10,Limite,supervisionato,0 1,2,1,4,1419,613,0
+10,Vicinanza,due,2 3,2,1,2,1581,411,
+10,Vicinanza,soglia,2 3,2,1,2,1581,411,
+10,Vicinanza,supervisionato,2 3,2,1,2,1581,411,0
+10,Somma,due,4 5,2,1,1,1730,296,
+10,Somma,soglia,4 5,2,1,1,1730,296,
+10,Somma,supervisionato,4 5,2,1,1,1730,296,0
+10,Segni,due,6 7,2,1,4,1163,882,
+10,Segni,soglia,6 7,2,1,4,1163,882,
+10,Segni,supervisionato,6 7,2,1,4,1163,882,0
+10,Cerchio,due,0 1,2,0,1,636,778,
+10,Cerchio,soglia,0 1 2 3 4 5 6 7 10 12 13 14 15,13,0,1,636,778,
+10,Cerchio,supervisionato,8 9,2,1,1,636,778,0
+10,Fascia,due,6 10,2,0,4,860,1159,
+10,Fascia,soglia,10,1,1,2,1681,312,
+10,Fascia,supervisionato,10,1,1,2,1681,312,0
+10,Modulo,due,12 13,2,1,4,1029,1004,
+10,Modulo,soglia,12 13,2,1,4,1029,1004,
+10,Modulo,supervisionato,12 13,2,1,4,1029,1004,0
+10,Picco,due,14 15,2,1,4,1468,553,
+10,Picco,soglia,14 15,2,1,4,1468,553,
+10,Picco,supervisionato,14 15,2,1,4,1468,553,0
+11,Limite,due,0 1,2,1,2,1126,910,
+11,Limite,soglia,0 1,2,1,2,1126,910,
+11,Limite,supervisionato,0 1,2,1,2,1126,910,0
+11,Vicinanza,due,2 3,2,1,2,1489,517,
+11,Vicinanza,soglia,2 3,2,1,2,1489,517,
+11,Vicinanza,supervisionato,2 3,2,1,2,1489,517,0
+11,Somma,due,4 5,2,1,1,859,1185,
+11,Somma,soglia,4 5,2,1,1,859,1185,
+11,Somma,supervisionato,4 5,2,1,1,859,1185,0
+11,Segni,due,14 15,2,0,1,622,820,
+11,Segni,soglia,0 1 2 3 4 5 8 9 10 14 15,11,0,1,622,820,
+11,Segni,supervisionato,6 7,2,1,1,622,820,0
+11,Cerchio,due,8 9,2,1,8,1439,528,
+11,Cerchio,soglia,8 9,2,1,8,1439,528,
+11,Cerchio,supervisionato,8 9,2,1,8,1439,528,0
+11,Fascia,due,5 10,2,0,8,840,1193,
+11,Fascia,soglia,10,1,1,2,1671,342,
+11,Fascia,supervisionato,10,1,1,2,1671,342,0
+11,Modulo,due,4 5,2,0,1,593,844,
+11,Modulo,soglia,0 1 2 3 4 5 8 9 10 14 15,11,0,1,593,844,
+11,Modulo,supervisionato,12 13,2,1,1,593,844,0
+11,Picco,due,14 15,2,1,4,958,1076,
+11,Picco,soglia,14 15,2,1,4,958,1076,
+11,Picco,supervisionato,14 15,2,1,4,958,1076,0
