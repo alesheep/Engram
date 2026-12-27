@@ -1,0 +1,3 @@
+# 14 · Diagnosi esplorativa
+
+Dopo aver visto il crollo della vicinanza a due relazioni, prima del controllo, fissiamo tre confronti. In isolamento addestriamo ciascuna delle otto relazioni da sola, con gli stessi ingressi e le stesse inizializzazioni del primo livello. A otto ripetiamo la misura senza cambio di scala del donatore e con una direzione diversa (regressione lineare regolarizzata della verità sullo stato centrato, penalità 1 sulla somma dei quadrati dei coefficienti, dati di calibrazione invariati). Stessi criteri. Se fallisce anche da sola, la competizione non è necessaria per spiegare il fallimento. Se cambia con la direzione o la scala, l'esito dipende anche dal metodo. Prove successive alla prima osservazione, non confermative.
