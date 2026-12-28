@@ -18,8 +18,15 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 14F | Cosa cambia con la scala e la storia? | Le copie possono divergere anche con gli stessi esempi. Sulla parità gli errori locali si accumulano. |
 | 15 | Quanto cambiare durante il ripasso? | Le modifiche intere peggiorano la parità. Una scelta supervisionata dell’intensità mostra un beneficio esplorativo. |
 | [16A–E](docs/16.md) | Quanto dura una nuova esperienza? | 22/24 reti acquisiscono una singola eccezione. Dopo cinque cicli, 0/24 superano tutti i criteri con pseudo-ripasso uniforme. |
+| [17A–C](docs/17.md) | Quando usare una memoria? | Il filtro protegge le zone inesplorate nei primi due cicli. Il codice geometrico condiviso resta sotto la rete da zero. |
 
-## Ultimo esperimento · 16A–E
+## Ultimo esperimento · 17A–C
+
+[Dossier e CSV](docs/17.md) · [Piano](docs/17-protocollo.md) · [Simulatore](src/17.py) · [Verifica dei risultati](src/check17.py)
+
+Il primo giorno, limitare le correzioni all’area osservata porta i successi da 7 a 24 su 24. Al quinto giorno entrambi i metodi restano a zero. Il dossier descrive anche le prove di memoria compatta e trasferimento con 64 esempi.
+
+## Esperimento 16A–E
 
 [Dossier e risultati per Claude](docs/16.md) · [Piano](docs/16-protocollo.md) · [Simulatore](src/16.py) · [Verifica dei CSV](src/check16.py)
 
