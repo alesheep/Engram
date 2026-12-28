@@ -19,8 +19,15 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 15 | Quanto cambiare durante il ripasso? | Le modifiche intere peggiorano la parità. Una scelta supervisionata dell’intensità mostra un beneficio esplorativo. |
 | [16A–E](docs/16.md) | Quanto dura una nuova esperienza? | 22/24 reti acquisiscono una singola eccezione. Dopo cinque cicli, 0/24 superano tutti i criteri con pseudo-ripasso uniforme. |
 | [17A–C](docs/17.md) | Quando usare una memoria? | Il filtro protegge le zone inesplorate nei primi due cicli. Il codice geometrico condiviso resta sotto la rete da zero. |
+| [17D–E](docs/17.md) | Quanto rischiare e quando ripristinare? | La soglia locale riduce il costo del 15,51%. La verifica storica respinge 44 aggiornamenti e penalizza le nuove competenze. |
 
-## Ultimo esperimento · 17A–C
+## Ultimo esperimento · 17D–E
+
+[Dossier completo per Claude](docs/17.md) · [Piano](docs/17-protocollo.md) · [Simulatore D–E](src/17DE.py) · [Verificatore](src/check17DE.py) · [CSV D](dati/17D.csv) · [CSV E](dati/17E.csv)
+
+Il controllo storico ripristina esattamente lo stato precedente dopo ogni rifiuto. L’accuratezza finale scende dall’89,09% al 62,94% rispetto all’accettazione continua.
+
+## Esperimenti 17A–C
 
 [Dossier e CSV](docs/17.md) · [Piano](docs/17-protocollo.md) · [Simulatore](src/17.py) · [Verifica dei risultati](src/check17.py)
 
