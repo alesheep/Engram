@@ -1,0 +1,474 @@
+{
+  "metadata": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.3",
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "quick": true,
+    "layers": 28,
+    "token_ids": [
+      32,
+      33
+    ]
+  },
+  "summary": {
+    "14-literal-color": {
+      "n": 4,
+      "base": 100.0,
+      "explicit": 100.0,
+      "target": 0.0,
+      "changed": 0.0,
+      "control_changed": 0.0,
+      "self_changed": 0.0
+    },
+    "14-literal-shape": {
+      "n": 4,
+      "base": 100.0,
+      "explicit": 100.0,
+      "target": 100.0,
+      "changed": 0.0,
+      "control_changed": 0.0,
+      "self_changed": 0.0
+    },
+    "14-neutral-color": {
+      "n": 4,
+      "base": 100.0,
+      "explicit": 100.0,
+      "target": 0.0,
+      "changed": 0.0,
+      "control_changed": 0.0,
+      "self_changed": 0.0
+    },
+    "14-neutral-shape": {
+      "n": 4,
+      "base": 100.0,
+      "explicit": 100.0,
+      "target": 100.0,
+      "changed": 0.0,
+      "control_changed": 0.0,
+      "self_changed": 0.0
+    }
+  },
+  "rows": [
+    {
+      "case": [
+        "red",
+        "blue",
+        "circle",
+        "square",
+        false
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "literal",
+      "want": 0,
+      "target": 1,
+      "margins": {
+        "base": -24.5,
+        "explicit": 24.25,
+        "patch": -24.75,
+        "control": -24.5,
+        "self": -24.5
+      },
+      "base": 0,
+      "explicit": 1,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "red",
+        "blue",
+        "circle",
+        "square",
+        false
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "neutral",
+      "want": 0,
+      "target": 1,
+      "margins": {
+        "base": -24.5,
+        "explicit": 24.25,
+        "patch": -25.0,
+        "control": -24.75,
+        "self": -24.5
+      },
+      "base": 0,
+      "explicit": 1,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "red",
+        "blue",
+        "circle",
+        "square",
+        false
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "literal",
+      "want": 0,
+      "target": 0,
+      "margins": {
+        "base": -24.25,
+        "explicit": -24.75,
+        "patch": -24.75,
+        "control": -24.5,
+        "self": -24.25
+      },
+      "base": 0,
+      "explicit": 0,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "red",
+        "blue",
+        "circle",
+        "square",
+        false
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "neutral",
+      "want": 0,
+      "target": 0,
+      "margins": {
+        "base": -24.25,
+        "explicit": -24.75,
+        "patch": -24.25,
+        "control": -24.25,
+        "self": -24.25
+      },
+      "base": 0,
+      "explicit": 0,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "green",
+        "yellow",
+        "star",
+        "triangle",
+        true
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "literal",
+      "want": 1,
+      "target": 0,
+      "margins": {
+        "base": 25.0,
+        "explicit": -25.5,
+        "patch": 24.75,
+        "control": 25.25,
+        "self": 25.0
+      },
+      "base": 1,
+      "explicit": 0,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    },
+    {
+      "case": [
+        "green",
+        "yellow",
+        "star",
+        "triangle",
+        true
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "neutral",
+      "want": 1,
+      "target": 0,
+      "margins": {
+        "base": 25.0,
+        "explicit": -25.5,
+        "patch": 25.25,
+        "control": 25.0,
+        "self": 25.0
+      },
+      "base": 1,
+      "explicit": 0,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    },
+    {
+      "case": [
+        "green",
+        "yellow",
+        "star",
+        "triangle",
+        true
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "literal",
+      "want": 1,
+      "target": 1,
+      "margins": {
+        "base": 22.0,
+        "explicit": 22.25,
+        "patch": 22.25,
+        "control": 22.25,
+        "self": 22.0
+      },
+      "base": 1,
+      "explicit": 1,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    },
+    {
+      "case": [
+        "green",
+        "yellow",
+        "star",
+        "triangle",
+        true
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "neutral",
+      "want": 1,
+      "target": 1,
+      "margins": {
+        "base": 22.0,
+        "explicit": 22.25,
+        "patch": 22.25,
+        "control": 22.0,
+        "self": 22.0
+      },
+      "base": 1,
+      "explicit": 1,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    },
+    {
+      "case": [
+        "white",
+        "black",
+        "heart",
+        "diamond",
+        false
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "literal",
+      "want": 0,
+      "target": 1,
+      "margins": {
+        "base": -25.0,
+        "explicit": 22.75,
+        "patch": -25.25,
+        "control": -25.5,
+        "self": -25.0
+      },
+      "base": 0,
+      "explicit": 1,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "white",
+        "black",
+        "heart",
+        "diamond",
+        false
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "neutral",
+      "want": 0,
+      "target": 1,
+      "margins": {
+        "base": -25.0,
+        "explicit": 22.75,
+        "patch": -25.25,
+        "control": -25.25,
+        "self": -25.0
+      },
+      "base": 0,
+      "explicit": 1,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "white",
+        "black",
+        "heart",
+        "diamond",
+        false
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "literal",
+      "want": 0,
+      "target": 0,
+      "margins": {
+        "base": -24.0,
+        "explicit": -24.25,
+        "patch": -24.75,
+        "control": -24.0,
+        "self": -24.0
+      },
+      "base": 0,
+      "explicit": 0,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "white",
+        "black",
+        "heart",
+        "diamond",
+        false
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "neutral",
+      "want": 0,
+      "target": 0,
+      "margins": {
+        "base": -24.0,
+        "explicit": -24.25,
+        "patch": -24.0,
+        "control": -24.25,
+        "self": -24.0
+      },
+      "base": 0,
+      "explicit": 0,
+      "patch": 0,
+      "control": 0,
+      "self": 0
+    },
+    {
+      "case": [
+        "orange",
+        "pink",
+        "cross",
+        "oval",
+        true
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "literal",
+      "want": 1,
+      "target": 0,
+      "margins": {
+        "base": 25.5,
+        "explicit": -26.5,
+        "patch": 25.5,
+        "control": 25.5,
+        "self": 25.5
+      },
+      "base": 1,
+      "explicit": 0,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    },
+    {
+      "case": [
+        "orange",
+        "pink",
+        "cross",
+        "oval",
+        true
+      ],
+      "question": "color",
+      "layer": 14,
+      "site": "neutral",
+      "want": 1,
+      "target": 0,
+      "margins": {
+        "base": 25.5,
+        "explicit": -26.5,
+        "patch": 25.25,
+        "control": 25.5,
+        "self": 25.5
+      },
+      "base": 1,
+      "explicit": 0,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    },
+    {
+      "case": [
+        "orange",
+        "pink",
+        "cross",
+        "oval",
+        true
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "literal",
+      "want": 1,
+      "target": 1,
+      "margins": {
+        "base": 23.5,
+        "explicit": 23.75,
+        "patch": 23.75,
+        "control": 23.75,
+        "self": 23.5
+      },
+      "base": 1,
+      "explicit": 1,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    },
+    {
+      "case": [
+        "orange",
+        "pink",
+        "cross",
+        "oval",
+        true
+      ],
+      "question": "shape",
+      "layer": 14,
+      "site": "neutral",
+      "want": 1,
+      "target": 1,
+      "margins": {
+        "base": 23.5,
+        "explicit": 23.75,
+        "patch": 23.5,
+        "control": 23.5,
+        "self": 23.5
+      },
+      "base": 1,
+      "explicit": 1,
+      "patch": 1,
+      "control": 1,
+      "self": 1
+    }
+  ]
+}
