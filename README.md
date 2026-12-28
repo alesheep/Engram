@@ -20,8 +20,15 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | [16A–E](docs/16.md) | Quanto dura una nuova esperienza? | 22/24 reti acquisiscono una singola eccezione. Dopo cinque cicli, 0/24 superano tutti i criteri con pseudo-ripasso uniforme. |
 | [17A–C](docs/17.md) | Quando usare una memoria? | Il filtro protegge le zone inesplorate nei primi due cicli. Il codice geometrico condiviso resta sotto la rete da zero. |
 | [17D–E](docs/17.md) | Quanto rischiare e quando ripristinare? | La soglia locale riduce il costo del 15,51%. La verifica storica respinge 44 aggiornamenti e penalizza le nuove competenze. |
+| [18A–C](docs/18.md) | Che cosa conservano otto numeri? | Il codice appreso interpola una traslazione. Il vantaggio diminuisce quando cambia la distribuzione spaziale. |
 
-## Ultimo esperimento · 17D–E
+## Ultimo esperimento · 18A–C
+
+[Dossier e CSV](docs/18.md) · [Piano](docs/18-protocollo.md) · [Simulatore](src/18.py) · [Verificatore](src/check18.py) · [Controlli esplorativi](src/inspect18.py)
+
+Su rettangoli nuovi l’encoder ottiene il 94,50% di accuratezza bilanciata. Senza coordinate negative il risultato è quasi identico. Spostando le forme in periferia il punteggio scende all’87,33%, sotto una regola geometrica semplice. Il dossier separa le prove pianificate dai controlli successivi.
+
+## Esperimenti 17D–E
 
 [Dossier completo per Claude](docs/17.md) · [Piano](docs/17-protocollo.md) · [Simulatore D–E](src/17DE.py) · [Verificatore](src/check17DE.py) · [CSV D](dati/17D.csv) · [CSV E](dati/17E.csv)
 
