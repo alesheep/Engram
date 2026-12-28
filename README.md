@@ -17,8 +17,15 @@ La ricerca nasce da una conversazione sulla responsabilità di chi sviluppa IA e
 | 14E | Una regola locale può essere riutilizzata? | Il trasferimento a gruppi più grandi riesce in alcune reti e diventa più stabile con esempi di coppia. |
 | 14F | Cosa cambia con la scala e la storia? | Le copie possono divergere anche con gli stessi esempi. Sulla parità gli errori locali si accumulano. |
 | 15 | Quanto cambiare durante il ripasso? | Le modifiche intere peggiorano la parità. Una scelta supervisionata dell’intensità mostra un beneficio esplorativo. |
+| [16A–E](docs/16.md) | Quanto dura una nuova esperienza? | 22/24 reti acquisiscono una singola eccezione. Dopo cinque cicli, 0/24 superano tutti i criteri con pseudo-ripasso uniforme. |
 
-## Ultimo esperimento · 15
+## Ultimo esperimento · 16A–E
+
+[Dossier e risultati per Claude](docs/16.md) · [Piano](docs/16-protocollo.md) · [Simulatore](src/16.py) · [Verifica dei CSV](src/check16.py)
+
+Le risposte dei gemelli persistono in 24 coppie su 24 dopo la riapertura. La distinzione tra storie supera i criteri in 16 coppie su 24. Il dossier raccoglie i cinque CSV e le istruzioni di replica.
+
+## Esperimento 15
 
 [Monitor 15](Engram-15.html) · [Risultati](docs/15.md) · [Piano](docs/15-protocollo.md) · [Codice](src/15.py) · [CSV](dati/15.csv)
 
